@@ -1,0 +1,317 @@
+﻿"use client";
+
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowLeft, ArrowRight, Atom, ChartNoAxesColumn, Check, Copy, Download,
+  Ghost, Layers3, Lightbulb, ListChecks, MessageSquareOff, ShieldAlert, ShieldCheck,
+} from "lucide-react";
+import type { AuditIssue, AuditMetrics, AuditResult, CraftGrade, Severity } from "@/types/audit";
+
+interface ResultsProps {
+  result: AuditResult | null;
+  previous?: Pick<AuditResult, "slopScore" | "craftGrade">;
+  original: string;
+  isLoading: boolean;
+  onTry: () => void;
+  onApply: (code: string) => void;
+}
+
+const features = [
+  [Ghost, "Hallucinations", "Invented imports and APIs", "bg-violet-400/10 text-violet-300"],
+  [ShieldAlert, "Security Flaws", "Leaked keys and unsafe input", "bg-rose-400/10 text-rose-400"],
+  [Layers3, "Over-Engineering", "Unnecessary complexity", "bg-amber-400/10 text-amber-300"],
+  [MessageSquareOff, "Dead Comments", "Redundant notes and clutter", "bg-sky-400/10 text-sky-300"],
+] as const;
+
+const metricLabels: [keyof AuditMetrics, string][] = [
+  ["readability", "Readability"], ["security", "Security"],
+  ["maintainability", "Maintainability"], ["idiomaticCraft", "Idiomatic Craft"],
+];
+
+const grades: Record<CraftGrade, string> = {
+  S: "bg-emerald-400/10 text-emerald-300",
+  A: "bg-green-400/10 text-green-300",
+  B: "bg-cyan-400/10 text-cyan-300",
+  C: "bg-amber-400/10 text-amber-300",
+  D: "bg-rose-400/10 text-rose-300",
+};
+const severityColors: Record<Severity, string> = {
+  high: grades.D, medium: grades.C, low: grades.B,
+};
+const action = "inline-flex items-center justify-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-3 py-2 text-xs font-medium text-slate-200 hover:bg-white/10";
+
+function exportReport(result: AuditResult) {
+  const fence = "`".repeat((result.refactoredCode.match(/`+/g) ?? []).reduce((n, run) => Math.max(n, run.length + 1), 3));
+  const report = [
+    "# SlopGuard AI — Audit Report",
+    result.isDemoResult ? "**Demo Result**" : "**OpenAI Audit**",
+    `**Slop Score:** ${result.slopScore}/100 · **Craft Grade:** ${result.craftGrade}`,
+    "## " + result.verdictTitle, result.summary,
+    "## Metrics",
+    metricLabels.map(([key, label]) => `- ${label}: ${result.metrics[key]}/100`).join("\n"),
+    `## Audit Report (${result.issues.length})`,
+    ...result.issues.map((issue, i) => [
+      `### ${i + 1}. ${issue.title}`,
+      `**${issue.severity.toUpperCase()}** · ${issue.category} · ${issue.lineHint}`,
+      issue.explanation, "**How to Fix:** " + issue.fixSuggestion,
+    ].join("\n\n")),
+    "## Refactored Code",
+    [fence, result.refactoredCode, fence].join("\n"),
+  ].join("\n\n");
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([report], { type: "text/markdown;charset=utf-8" }));
+  link.download = "slopguard-audit-report.md";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+
+function EmptyState({ onTry }: Pick<ResultsProps, "onTry">) {
+  return (
+    <div className="m-auto flex w-full max-w-[620px] flex-col items-center px-4 py-6 text-center sm:px-7">
+      <div aria-hidden="true" className="relative mb-4 grid h-36 w-full place-items-center">
+        <div className="absolute inset-0 bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:14px_14px] [mask-image:radial-gradient(ellipse,black,transparent_72%)]" />
+        <svg viewBox="0 0 200 160" className="absolute h-40 text-emerald-300">
+          <defs>
+            <radialGradient id="halo">
+              <stop stopColor="#34d399" stopOpacity=".22" />
+              <stop offset="1" stopColor="#34d399" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <circle cx="100" cy="80" r="80" fill="url(#halo)" />
+          <g fill="none" stroke="currentColor">
+            <circle cx="100" cy="80" r="74" strokeOpacity=".2" strokeDasharray="3 5" />
+            <circle cx="100" cy="80" r="58" strokeOpacity=".22" />
+            <circle cx="100" cy="80" r="42" strokeOpacity=".35" fill="#12302e" />
+          </g>
+          <g fill="currentColor">
+            <circle cx="50" cy="51" r="3" /><circle cx="155" cy="99" r="2.5" />
+            <circle cx="148" cy="24" r="2" /><circle cx="39" cy="122" r="2" />
+          </g>
+        </svg>
+        <ShieldCheck size={46} strokeWidth={1.7} className="relative text-emerald-300" />
+      </div>
+      <h3 className="text-2xl font-semibold tracking-tight">Ready to audit</h3>
+      <p className="mt-2 text-sm text-slate-400">Run an audit to see your Slop Score, issues, and refactored code.</p>
+      <div className="my-7 grid w-full gap-3 text-left min-[500px]:grid-cols-2">
+        {features.map(([Icon, label, detail, color]) => (
+          <div key={label} className="flex items-center gap-3 rounded-xl border border-white/[.08] bg-white/[.022] p-3.5">
+            <span className={`rounded-lg p-2 ${color}`}><Icon size={19} /></span>
+            <div>
+              <h4 className="text-sm font-medium">{label}</h4>
+              <p className="mt-0.5 text-xs text-slate-400">{detail}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <button onClick={onTry} className="flex items-center gap-2 rounded-lg border border-emerald-400/30 bg-emerald-400/[.06] px-4 py-2.5 text-sm font-medium text-emerald-300 hover:bg-emerald-400/15">
+        <Atom size={17} />Try Sample React Slop<ArrowRight size={15} />
+      </button>
+    </div>
+  );
+}
+
+function Scores({ result }: { result: AuditResult }) {
+  return (
+    <div className="rounded-xl border border-white/10 bg-white/[.025] p-4">
+      <div className="flex items-center gap-3">
+        <div className="flex-1">
+          <div className="flex items-baseline gap-2">
+            <span className="text-sm font-medium text-slate-300">Slop Score</span>
+            <span className="text-2xl text-white font-bold tabular-nums">{result.slopScore}<span className="text-sm font-normal text-slate-400"> / 100</span></span>
+          </div>
+          <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-700">
+            <div className={`h-full ${grades[result.craftGrade]}`} style={{ width: result.slopScore + "%" }}>
+              <div className="h-full rounded-full bg-current" />
+            </div>
+          </div>
+        </div>
+        <span className={`flex items-center gap-2 rounded-lg px-3 py-1 text-xs font-medium ${grades[result.craftGrade]}`}>
+          Craft Grade <strong className="text-2xl">{result.craftGrade}</strong>
+        </span>
+      </div>
+      <h3 className="mt-4 font-semibold">{result.verdictTitle}</h3>
+      <p className="mt-1 text-sm leading-relaxed text-slate-400">{result.summary}</p>
+      <div className="mt-4 grid grid-cols-2 gap-x-5 gap-y-3 border-t border-white/10 pt-4">
+        {metricLabels.map(([key, label]) => (
+          <div key={key}>
+            <div className="mb-1 flex justify-between gap-1 text-xs text-slate-300">{label}<span className="font-mono">{result.metrics[key]}</span></div>
+            <div className="h-1.5 rounded-full bg-slate-700">
+              <div className="h-full rounded-full bg-emerald-400" style={{ width: result.metrics[key] + "%" }} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const priority: Record<Severity, number> = { high: 0, medium: 1, low: 2 };
+
+function ActionPlan({ result, onApply }: { result: AuditResult } & Pick<ResultsProps, "onApply">) {
+  if (!result.issues.length) return null;
+
+  const steps = [...result.issues]
+    .sort((a, b) => priority[a.severity] - priority[b.severity])
+    .slice(0, 3);
+
+  return (
+    <section className="mt-3 rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="flex items-center gap-2 text-sm font-semibold text-emerald-200">
+          <ListChecks size={17} />Recommended Action Plan
+        </h3>
+        <button onClick={() => onApply(result.refactoredCode)}
+          className="inline-flex items-center gap-1.5 rounded-md bg-emerald-400 px-2.5 py-1.5 text-xs font-semibold text-slate-950 hover:bg-emerald-300">
+          <ArrowLeft size={14} />Apply All Fixes
+        </button>
+      </div>
+      <ul className="mt-2 list-disc space-y-1 pl-4 text-xs leading-relaxed text-slate-200 marker:text-emerald-400">
+        {steps.map((issue) => (
+          <li key={issue.id}>{issue.fixSuggestion.trim().split(/(?<=[.!?])\s+/, 1)[0]}</li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function IssueList({ issues }: { issues: AuditIssue[] }) {
+  const [filter, setFilter] = useState<Severity | "all">("all");
+  const visible = issues.filter((issue) => filter === "all" || issue.severity === filter);
+  return (
+    <div className="space-y-3">
+      <div className="flex gap-2">
+        {(["all", "high", "medium", "low"] as const).map((level) => (
+          <button key={level} aria-pressed={filter === level} onClick={() => setFilter(level)}
+            className="rounded-full border border-white/10 px-3 py-1 text-xs font-medium text-slate-300 capitalize hover:bg-white/5 aria-pressed:border-emerald-400/30 aria-pressed:bg-emerald-400/10 aria-pressed:text-emerald-300">{level}</button>
+        ))}
+      </div>
+      {!visible.length && <p className="py-6 text-center text-sm text-slate-400">No {filter === "all" ? "" : filter + " severity "}issues found.</p>}
+      {visible.map((issue) => (
+        <article key={issue.id} className="rounded-xl border border-white/10 bg-white/[.02] p-4 text-sm leading-relaxed">
+          <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
+            <span className={`rounded px-2 py-1 font-semibold capitalize ${severityColors[issue.severity]}`}>{issue.severity}</span>
+            <span className="rounded-full bg-white/5 px-2 py-1 text-slate-300">{issue.category}</span>
+            <span className="ml-auto font-mono text-slate-400">{issue.lineHint}</span>
+          </div>
+          <h4 className="font-bold">{issue.title}</h4>
+          <p className="mt-1 text-slate-400">{issue.explanation}</p>
+          <div className="mt-3 rounded-lg border border-emerald-500/30 bg-emerald-950/20 p-3 text-emerald-200">
+            <strong className="mb-1 flex items-center gap-1.5 text-xs text-emerald-300"><Lightbulb size={14} />Recommended Improvement:</strong>
+            {issue.fixSuggestion}
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+function CleanCode({ code, onApply }: { code: string } & Pick<ResultsProps, "onApply">) {
+  const [copy, setCopy] = useState<"idle" | "copied" | "error">("idle");
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  async function copyCode() {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopy("copied");
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => setCopy("idle"), 2000);
+    } catch {
+      setCopy("error");
+    }
+  }
+
+  return (
+    <>
+      <div className="mb-3 flex flex-wrap gap-2">
+        <button className={action} onClick={copyCode}>
+          {copy === "copied" ? <><Check size={14} />Copied!</> : <><Copy size={14} />Copy Clean Code</>}
+        </button>
+        <button className={action} onClick={() => onApply(code)}><ArrowLeft size={14} />Apply to Editor</button>
+      </div>
+      {copy === "error" && <p role="alert" className="mb-3 text-sm text-amber-300">Clipboard unavailable. Select the code and copy it manually.</p>}
+      <pre className="overflow-x-auto rounded-lg bg-black/25 p-4 font-mono text-xs leading-relaxed text-slate-200">{code}</pre>
+    </>
+  );
+}
+
+function Comparison({ original, cleaned }: { original: string; cleaned: string }) {
+  const before = original.split("\n").length;
+  const after = cleaned.split("\n").length;
+  const delta = after - before;
+  return (
+    <div className="grid grid-cols-2 gap-2">
+      {[original, cleaned].map((source, i) => (
+        <div key={i} className="flex min-w-0 flex-col rounded-lg border border-white/10 bg-black/20">
+          <div className="flex-1 border-b border-white/10 p-2 text-xs">
+            <h4 className={i ? "text-emerald-300" : "text-rose-300"}>{i ? "Production Refactored Code" : "Original Sloppy Code"}</h4>
+            <span className="text-slate-400">{i ? after : before} {(i ? after : before) === 1 ? "line" : "lines"}</span>
+            {i === 1 && <span className="ml-2 rounded bg-white/10 px-1.5 py-0.5 font-mono">{delta > 0 ? "+" : ""}{delta}</span>}
+          </div>
+          <pre className="h-96 overflow-auto p-3 font-mono text-xs leading-relaxed">{source}</pre>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Report({ result, original, previous, onApply }: Pick<ResultsProps, "original" | "previous" | "onApply"> & { result: AuditResult }) {
+  const [tab, setTab] = useState(0);
+  return (
+    <div className="w-full p-3 [overflow-wrap:anywhere] sm:p-5">
+      {previous && (
+        <div role="status" className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-slate-300 tabular-nums">
+          <span className="font-semibold text-slate-100">Re-audit complete</span>
+          <span>Slop Score {previous.slopScore} → <strong className="text-white">{result.slopScore}</strong></span>
+          <span>Grade {previous.craftGrade} → <strong className="text-white">{result.craftGrade}</strong></span>
+        </div>
+      )}
+      <Scores result={result} />
+      <ActionPlan result={result} onApply={onApply} />
+      <nav aria-label="Audit views" className="my-4 flex justify-between gap-2 border-b border-white/10 text-xs font-medium sm:text-sm">
+        {[`Audit Report (${result.issues.length})`, "Refactored Code", "Side-by-Side Diff"].map((label, i) => (
+          <button key={label} aria-pressed={tab === i} onClick={() => setTab(i)}
+            className="border-b-2 border-transparent pb-3 text-slate-400 hover:text-white aria-pressed:border-emerald-300 aria-pressed:text-emerald-300">{label}</button>
+        ))}
+      </nav>
+      {tab === 0 && <IssueList issues={result.issues} />}
+      {tab === 1 && <CleanCode code={result.refactoredCode} onApply={onApply} />}
+      {tab === 2 && <Comparison original={original} cleaned={result.refactoredCode} />}
+    </div>
+  );
+}
+
+export default function AuditResultsPane({ result, original, previous, isLoading, onTry, onApply }: ResultsProps) {
+  return (
+    <section aria-label="Audit results" aria-busy={isLoading} className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#10141d]">
+      <div className="flex min-h-15 shrink-0 flex-wrap items-center gap-2 border-b border-white/10 px-3 py-2 sm:px-5">
+        <h2 className="flex items-center gap-2 text-sm font-semibold sm:text-base"><ChartNoAxesColumn className="text-emerald-300" size={20} />Audit Results</h2>
+        {!isLoading && result ? (
+          <>
+            {result.isDemoResult && <span className="rounded-full bg-cyan-400/10 px-2 py-1 text-[11px] text-cyan-300">Demo Result</span>}
+            <button onClick={() => exportReport(result)} className={action + " ml-auto"}><Download size={14} />Export Report (.md)</button>
+          </>
+        ) : (
+          <span role="status" className="ml-auto flex items-center gap-2 text-xs text-slate-400">
+            <span className={`size-1.5 rounded-full ${isLoading ? "animate-pulse bg-emerald-300" : "bg-slate-500"}`} />
+            {isLoading ? (previous ? "Re-auditing applied code…" : "Auditing") : "Awaiting audit"}
+          </span>
+        )}
+      </div>
+      <div key={isLoading ? "loading" : "results"} className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+        {isLoading ? (
+          <div className="space-y-4 p-5 motion-safe:animate-pulse">
+            {[1, 2, 3].map((id) => (
+              <div key={id} className="space-y-4 rounded-xl border border-white/10 p-5">
+                <div className="h-6 w-1/3 rounded bg-white/10" />
+                <div className="h-3 rounded bg-white/5" />
+                <div className="h-3 w-3/4 rounded bg-white/5" />
+                <div className="h-12 rounded bg-white/5" />
+              </div>
+            ))}
+          </div>
+        ) : result ? <Report result={result} original={original} previous={previous} onApply={onApply} /> : <EmptyState onTry={onTry} />}
+      </div>
+    </section>
+  );
+}
