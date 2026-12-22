@@ -46,7 +46,7 @@ const action = "inline-flex items-center justify-center gap-1.5 rounded-md borde
 
 function reportText(result:AuditResult,json=false){
  const safe={...result,refactoredCode:undefined,issues:result.issues.map(({rule,line,category,severity,source,points})=>({rule,line,category,severity,source,points})),
- verification:result.verification&&{...result.verification,resolved:result.verification.resolved.length,remaining:result.verification.remaining.length,introduced:result.verification.introduced.length},
+ verification:result.verification&&{...result.verification,warning:result.verification.warning?"Manual review required":"",resolved:result.verification.resolved.length,remaining:result.verification.remaining.length,introduced:result.verification.introduced.length},
  summary:undefined,verdictTitle:undefined,imports:undefined,files:result.files?.map(redact),
  limitations:"Server static review. No runtime tests. External packages unverified.",
  scoring:"24 high, 12 medium, 5 low divided by occurrence number, rounded, capped at 100."};

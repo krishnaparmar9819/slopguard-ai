@@ -1,9 +1,9 @@
 import {chromium} from "playwright-core";
 import {spawn} from "node:child_process";
-import {mkdir} from "node:fs/promises";
+import {mkdir,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 import assert from "node:assert/strict";
-const dir=join(process.env.LOCALAPPDATA||process.env.HOME,"SlopGuard_Evidence","Step06-"+Date.now());
+const dir=join(process.env.LOCALAPPDATA||process.env.HOME,"SlopGuard_Evidence","FinalQA-"+Date.now());
 await mkdir(dir,{recursive:true});
 console.log(dir);
 const browser=await chromium.launch({channel:"chrome"});
@@ -21,6 +21,25 @@ const shot=name=>p.screenshot({path:join(dir,name+".png"),fullPage:true});
 try{
 await new Promise(r=>setTimeout(r,2500));
 await p.goto("http://127.0.0.1:31927");
+await editor.waitFor();
+for(const theme of ["light","dark"]){
+ await p.emulateMedia({colorScheme:theme});
+ assert(await p.locator("h1").evaluate(el=>Number(getComputedStyle(el).color.match(/\d+/)?.[0])>180),"brand contrast");
+}
+await shot("home");
+await click("Clear workspace");await click("Run Audit");
+await p.getByText(/Enter code to audit/).waitFor();
+await sample(5);await p.getByText("No matching findings").first().waitFor();
+await sample(0);await shot("react");
+await sample(2);await click("Verification");await p.getByText(/Types UNSUPPORTED/).waitFor();
+await p.route("**/api/audit",async route=>{
+ await new Promise(resolve=>setTimeout(resolve,800));
+ await route.abort().catch(()=>{});
+},{times:1});
+await click("Run Audit");await p.getByText(/Cancel audit/).click();
+await p.getByText(/Cancel audit/).waitFor({state:"hidden"});
+await p.locator("summary").filter({hasText:"History"}).click();
+await click("Clear session");await p.getByText("History (0)").click();
 await sample(4);
 for(const [width,height] of [[390,844],[768,1024],[1920,1080],[1366,768],[1440,900]]){
  await p.setViewportSize({width,height});
@@ -35,6 +54,10 @@ for(const [width,height] of [[390,844],[768,1024],[1920,1080],[1366,768],[1440,9
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"overflow "+width);
 }
 console.log("layouts passed");
+await p.getByText("Score breakdown & coverage").click();await shot("score");
+await p.getByText("Score breakdown & coverage").click();
+await p.getByText("Benchmark",{exact:true}).click();await shot("benchmark");
+await p.getByText("Benchmark",{exact:true}).click();
 await click("Proposed Fixes");
 const change=p.getByRole("checkbox").first();
 await change.uncheck();await change.check();
@@ -72,6 +95,43 @@ await p.locator('input[type=file]').setInputFiles(["a.ts","b.ts"].map((name,i)=>
 await click("b.ts");await audit();await p.getByText("Dependencies",{exact:true}).click();await shot("dependencies");
 await p.getByText("Dependencies",{exact:true}).click();
 await label("Analysis mode").selectOption("ai");await click("Run Audit");await click("Switch to static");await audit();
+// Two trusted sources, math.ts exports sum(number), use.ts calls sum(true).
+const zip="UEsDBBQAAAAIANYAl13Bc7DhIgAAACAAAAAHAAAAbWF0aC50c0utKMgvKlFIzs8rLlEoLs211aiwyivNTUot0rS1q9A2BABQSwMEFAAAAAgA1gCXXYeSYlwlAAAAJAAAAAYAAAB1c2UudHPLzC3ILypRqC4uza1VSCvKz1VQ19PPTSzJULcGCmmUFJWmagIAUEsBAhQAFAAAAAgA1gCXXcFzsOEiAAAAIAAAAAcAAAAAAAAAAAAAAIABAAAAAG1hdGgudHNQSwECFAAUAAAACADWAJddh5JiXCUAAAAkAAAABgAAAAAAAAAAAAAAgAFHAAAAdXNlLnRzUEsFBgAAAAACAAIAaQAAAJAAAAAAAA==";
+await p.locator("input[type=file]").setInputFiles({name:"project.zip",mimeType:"application/zip",buffer:Buffer.from(zip,"base64")});
+await click("use.ts");await audit();await p.getByText(/not assignable/).first().waitFor();await shot("project");
+await p.setViewportSize({width:390,height:844});
+await click("Verification");await click("Compare");await click("Overview");
+await p.setViewportSize({width:1440,height:900});
+if(process.env.RECORD_DEMO){
+ const recorder=await browser.newPage();
+ await recorder.evaluate(()=>{
+  const canvas=document.createElement("canvas");canvas.width=1440;canvas.height=900;
+  const stream=canvas.captureStream(8),chunks=[];
+  const media=new MediaRecorder(stream,{mimeType:"video/webm"});
+  media.ondataavailable=e=>chunks.push(e.data);
+  window.frame=async data=>{const img=new Image();img.src=data;await img.decode();canvas.getContext("2d").drawImage(img,0,0)};
+  window.finish=()=>new Promise(resolve=>{
+   media.onstop=()=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.readAsDataURL(new Blob(chunks))};
+   media.stop();
+  });
+  media.start();
+ });
+ const capture=async()=>{
+  const data=await p.screenshot({type:"jpeg"});
+  await recorder.evaluate(src=>window.frame(src),"data:image/jpeg;base64,"+data.toString("base64"));
+  await new Promise(resolve=>setTimeout(resolve,1800));
+ };
+ await label("Load example").selectOption("4");await capture();
+ await audit();await capture();
+ await p.getByRole("navigation").getByText(/Findings/).click();await capture();
+ await click("Compare");await capture();await click("Verification");await capture();
+ await click("Proposed Fixes");await p.getByText("I reviewed this revision").click();await capture();
+ await audit(()=>click("Apply to Editor"));await capture();
+ await p.getByText("Benchmark",{exact:true}).click();await capture();
+ const url=await recorder.evaluate(()=>window.finish());
+ await writeFile(join(dir,"controlled-review.webm"),Buffer.from(url.split(",")[1],"base64"));
+ await recorder.close();
+}
 console.log("browser suite passed");
 }catch(e){console.log((await p.locator("body").innerText()).slice(0,850));await shot("failure");throw e}
 }finally{server.kill();await browser.close()}

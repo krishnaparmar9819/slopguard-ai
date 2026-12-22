@@ -138,7 +138,12 @@ export default function Home(){
  Recorded development run · 52 fixtures
  <p className="my-2 text-white">34 TP · 18 TN · 0 FP · 0 FN</p>
  Precision 1.00 · Recall 1.00 · F1 1.00
- <p className="mt-2">Static checks passed for 5 of 22 changed proposals. Targeted fixtures only.</p></div></details>
+ <p className="mt-2">Strict static passes · 5/22 original proposals</p>
+ <p className="mt-3 border-t border-slate-700 pt-2 text-white">Synthetic evaluation · 36 cases</p>
+ <p>18 TP · 15 TN · 0 FP · 3 FN</p>
+ <p>Precision 1.00 · Recall 0.86 · F1 0.92</p>
+ <p>Median 14.59 ms · 4/5 drafts passed static checks</p>
+ <p className="mt-2 text-cyan-200">Targeted fixtures only. Runtime behavior untested.</p></div></details>
  <details className="relative ml-auto"><summary className="cursor-pointer text-slate-300">History ({history.length})</summary><div className="absolute right-0 z-20 w-64 rounded-lg bg-slate-800 p-3 shadow-xl">{history.map((h,i)=><p className="py-1" key={i}>{h}</p>)}<button className={button} onClick={()=>setHistory([])}>Clear session</button></div></details>
  </div>
  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
