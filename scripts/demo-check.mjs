@@ -15,7 +15,7 @@ try{
   if(await fetch(base).then(r=>r.ok).catch(()=>false))break;
   await new Promise(resolve=>setTimeout(resolve,500));
  }
- browser=await chromium.launch({channel:"chrome"});
+ browser=await chromium.launch(process.env.CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.CHROMIUM_EXECUTABLE_PATH}:{channel:"chrome"});
  const page=await browser.newPage();
  await page.goto(base);
  await page.getByText(/Public demo/).waitFor({timeout:8000});

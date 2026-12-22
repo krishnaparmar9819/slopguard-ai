@@ -7,8 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx tests/benchmark.ts && tsx tests/project.ts && tsx tests/verification.ts",
-    "evaluate": "tsx tests/evaluation.ts"
+    "test": "tsx tests/benchmark.ts && tsx tests/project.ts && tsx tests/verification.ts && tsx tests/excellence.ts",
+    "evaluate": "tsx tests/evaluation.ts",
+    "fresh": "tsx tests/fresh.ts",
+    "browser": "node scripts/browser-smoke.mjs"
   },
   "dependencies": {
     "@lezer/common": "^1.5.7",

@@ -158,12 +158,15 @@ async function audit(req: Request) {
   if(mode!=="ai"&&mode!=="static"&&mode!=="combined")return errorResponse("Unknown mode",400);
   const file=body.file??("editor."+({typescript:"ts",javascript:"js",react:"tsx",python:"py"})[lang]);
   const project=body.files??{};
+  const retry=body.retry;
+  if(retry!==undefined&&(!Number.isInteger(retry)||typeof retry!=="number"||retry<1||retry>3||mode!=="ai"||body.candidate!==undefined))
+    return errorResponse("AI retry must be attempt 1, 2 or 3.",400);
   const candidate=body.candidate;
   if(typeof file!=="string"||!validFile(file)||!isRecord(project)||
     (candidate!==undefined&&(typeof candidate!=="string"||!candidate.trim())))return errorResponse("Invalid file or proposal",400);
   const files={...project,[file]:code};
   if(Object.keys(files).length>6||Object.entries(files).some(([n,v])=>!validFile(n)||typeof v!=="string"||v.includes("\0")||v.length>20000)||
-    (typeof candidate==="string"&&candidate.length>24000))return errorResponse("Unsupported source or file limit exceeded",413);
+    (typeof candidate==="string"&&(candidate.length>24000||candidate.includes("\0"))))return errorResponse("Unsupported source or file limit exceeded",413);
   if(file.endsWith(".py")!==(lang==="python"))return errorResponse("Language and file disagree",400);
   const run=(ai?:AuditResult)=>{
     try{return NextResponse.json(verify(files as Record<string,string>,file,lang,candidate,ai,mode),{headers:{"Cache-Control":"no-store"}})}
@@ -176,18 +179,19 @@ async function audit(req: Request) {
 
   try {
     const openai = new OpenAI({ apiKey: resolvedKey, timeout: 20000, maxRetries: 0 });
+    const diagnostics=retry?verify(files as Record<string,string>,file,lang).issues.slice(0,8).map(i=>({rule:i.rule,line:i.line,category:i.category})):undefined;
     const completion = await openai.chat.completions.create({
       model: "gpt-4o-mini",
       temperature: 0.2,
       response_format: { type: "json_object" },
       messages: [
         { role: "system", content: systemPrompt },
-        { role: "user", content: JSON.stringify({ language:lang, code:redact(code) }) },
+        { role: "user", content: JSON.stringify({ language:lang, code:redact(code),retry,diagnostics }) },
       ],
     }, {signal:req.signal});
     if(completion.choices[0]?.message.refusal)return errorResponse("Model declined this request. Try Static Analysis.",422);
     const parsedResult = parseAudit(completion.choices[0]?.message.content ?? null);
-    if(parsedResult.refactoredCode.length>24000)return errorResponse("AI proposal too large",422);
+    if(parsedResult.refactoredCode.includes("\0")||parsedResult.refactoredCode.length>24000)return errorResponse("AI proposal too large",422);
     parsedResult.issues.forEach((i,n)=>{i.source="AI suggested";i.id="ai-"+n});
     return run(parsedResult);
   } catch (error) {

@@ -262,12 +262,12 @@ function wrapWideLines(code: string, parser: typeof python, labels: Set<string>)
   return applyEdits(code, edits, labels);
 }
 
-export function demoAudit(source: string, language?: SupportedLanguage): AuditResult {
+export function demoAudit(source: string, language?: SupportedLanguage, propose=true): AuditResult {
   const code = source.replace(/\r\n?/g, "\n");
   const parser = parserFor(code, language);
   const labels = new Set<string>();
   const initial = scanCode(code, parser, labels, language);
-  if (!initial.issues.length) return { ...initial, refactoredCode: code };
+  if (!propose || !initial.issues.length) return { ...initial, refactoredCode: code };
 
   // Outer edits may subsume inner ones. Reparse the new source before editing it again.
   let output = initial.refactoredCode;
@@ -296,7 +296,7 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
   const tree = parser.parse(code);
   const text = (node: SyntaxNode) => code.slice(node.from, node.to);
   const edits: Edit[] = [];
-  const findings = new Map<string, { rule: RuleId; line: number }>();
+  const findings = new Map<string, { rule: RuleId; line: number; column:number }>();
   const starts: number[] = [];
   let offset = 0;
   for (const line of lines) {
@@ -319,7 +319,8 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
 
   function report(rule: RuleId, position: number) {
     const line = lineAt(position);
-    findings.set(rule + "-" + line, { rule, line });
+    const column=position-starts[line-1]+1;
+    findings.set(rule+"-"+line+"-"+column,{rule,line,column});
   }
 
   function replace(node: SyntaxNode, replacement: string, label: string) {
@@ -861,7 +862,7 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
   const counts = new Map<RuleId, number>();
   let score = 0;
   const issues: AuditIssue[] = [];
-  for (const [id, { rule, line }] of findings) {
+  for (const [id, { rule, line, column }] of findings) {
     const { metric, ...issue } = rules[rule];
     // Repeated occurrences remain visible without dominating the score.
     const count = (counts.get(rule) ?? 0) + 1;
@@ -869,7 +870,7 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
     const penalty = weights[issue.severity] / count;
     score += penalty;
     metrics[metric] = clamp(metrics[metric] - 2 * penalty);
-    issues.push({ ...issue, rule, line, id, lineHint: "Line " + line });
+    issues.push({ ...issue, rule, line, column, id, lineHint: "Line " + line });
   }
   issues.sort((a, b) => weights[b.severity] - weights[a.severity] ||
     Number(a.lineHint.slice(5)) - Number(b.lineHint.slice(5)));

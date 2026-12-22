@@ -1,3 +1,4 @@
+import {semantic} from "../lib/analysis/category";
 import {verify} from "../lib/analysis/engine";
 import type {SupportedLanguage} from "../types/audit";
 // Frozen before evaluation. Empty target means no findings. Positive targets require a matching rule.
@@ -39,6 +40,7 @@ const corpus:[string,string,string,Record<string,string>?][]=[
  ["ts","export const f=()=>{try{work()}catch{}}","empty-catch"],
  ["ts","export const t=()=>{const z=8;return z}",""]
 ];
+let semanticTP=0;
 let tp=0,fp=0,fn=0,tn=0,changed=0,accepted=0,unsupported=0;
 const times:number[]=[];
 for(const [ext,code,target,project] of corpus){
@@ -48,6 +50,7 @@ for(const [ext,code,target,project] of corpus){
  const result=verify({...project,[file]:code},file,lang);
  times.push(performance.now()-start);
  const hit=target?result.issues.some(i=>i.rule===target):result.issues.length>0;
+ if(target&&result.issues.some(i=>semantic(i.rule??"")===semantic(target)))semanticTP++;
  if(target){if(hit)tp++;else fn++}else if(hit)fp++;else tn++;
  if(!!target!==hit) console.log("Mismatch",times.length,target,result.issues.map(i=>i.rule));
  const v=result.verification!;
@@ -58,4 +61,4 @@ for(const [ext,code,target,project] of corpus){
  }
 }
 times.sort((a,b)=>a-b);
-console.log({count:times.length,tp,tn,fp,fn,precision:tp/(tp+fp),recall:tp/(tp+fn),f1:2*tp/(2*tp+fp+fn),medianMs:(times[17]+times[18])/2,accepted,changed,unsupported});
+console.log({semanticTP,semanticFN:tp+fn-semanticTP,p95Ms:times[Math.ceil(times.length*.95)-1],count:times.length,tp,tn,fp,fn,precision:tp/(tp+fp),recall:tp/(tp+fn),f1:2*tp/(2*tp+fp+fn),medianMs:(times[17]+times[18])/2,accepted,changed,unsupported});

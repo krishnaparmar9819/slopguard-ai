@@ -1,3 +1,5 @@
+import {structural,pythonHints} from "./structure";
+import {classification,semantic} from "./category";
 import ts from "typescript";
 import path from "node:path";
 import type { AuditIssue } from "@/types/audit";
@@ -16,19 +18,27 @@ export function diagnose(files:Sources, file:string) {
   const issues:AuditIssue[]=[];
   const imports:string[]=[];
   function add(rule:string,line:number,column:number,title:string,fix:string,source:string,endLine=line) {
-    issues.push({rule,id:rule+"-"+line+"-"+column,file,line,endLine,column,lineHint:"Line "+line,
+    issues.push({rule,classification:classification(rule),semantic:semantic(rule),id:rule+"-"+line+"-"+column,file,line,endLine,column,lineHint:"Line "+line,
       severity:rule==="TS6133"||rule==="TS6192"?"low":rule==="TS2307"?"medium":"high",
       category:"Hallucination",title,explanation:title,fixSuggestion:fix,source});
   }
+  function report(rule:string,offset:number,title:string,fix:string){
+    const before=files[file].slice(0,offset);
+    add(rule,before.split("\n").length,offset-before.lastIndexOf("\n"),title,fix,"Structural check");
+    issues[issues.length-1].category=rule==="duplicate-body"?"Over-Engineering":"Error Handling";
+    issues[issues.length-1].severity=rule==="duplicate-body"?"low":"medium";
+  }
   if(file.endsWith(".py")){
     const code=files[file];
-    parserFor(code,"python").parse(code).iterate({enter(n){
+    const tree=parserFor(code,"python").parse(code);
+    tree.iterate({enter(n){
       if(n.type.isError){
         const before=code.slice(0,n.from);
         add("syntax",before.split("\n").length,n.from-before.lastIndexOf("\n"),"Incomplete Python syntax","Check the expression, delimiters and indentation.","Lezer parser");
       }
     }});
-    return {issues,imports};
+    const suggestions=issues.length?"":pythonHints(tree.topNode,code,report);
+    return {issues,imports,suggestions};
   }
   const sources=new Map<string,ts.SourceFile>();
   for(const [name,code] of Object.entries(files)){
@@ -71,5 +81,33 @@ export function diagnose(files:Sources, file:string) {
       dependents.push(name.slice(1)+" TS"+diagnostic.code+" "+ts.flattenDiagnosticMessageText(diagnostic.messageText," "));
     }
   }
-  return {issues,imports,dependents};
+  const suggestions=syntax.length?"":structural(unit,program.getTypeChecker(),report);
+  let alternative:string|undefined;
+  let strategy="";
+  for(const statement of unit.statements){
+    if(ts.isImportDeclaration(statement)&&ts.isStringLiteral(statement.moduleSpecifier)){
+      const ref=statement.moduleSpecifier.text;
+      if(!/^\.\/[\w-]+$/.test(ref))continue;
+      const matches=Object.keys(files).filter(n=>n.replace(/\.[jt]sx?$/,"").toLowerCase()===ref.slice(2).toLowerCase()&&!n.endsWith(".py"));
+      if(matches.length===1&&issues.some(i=>i.rule==="TS2307"&&i.line===unit.getLineAndCharacterOfPosition(statement.moduleSpecifier.getStart()).line+1)){
+        const target="./"+matches[0].replace(/\.[jt]sx?$/,"");
+        if(target!==ref){
+         alternative=unit.text.slice(0,statement.moduleSpecifier.getStart())+JSON.stringify(target)+unit.text.slice(statement.moduleSpecifier.end);
+         strategy="Match the case of a unique local module";
+         break;
+        }
+      }
+    }
+    if(ts.isVariableStatement(statement)&&statement.declarationList.declarations.length===1){
+      const decl=statement.declarationList.declarations[0];
+      if(!decl.type||!decl.initializer||!ts.isIdentifier(decl.name)||statement.modifiers?.length)continue;
+      const inferred=ts.isStringLiteral(decl.initializer)?"string":ts.isNumericLiteral(decl.initializer)?"number":"";
+      if(inferred&&["string","number","any"].includes(decl.type.getText())&&inferred!==decl.type.getText()&&
+        (statement.declarationList.flags&ts.NodeFlags.Const)){
+        alternative=unit.text.slice(0,decl.type.getStart())+inferred+unit.text.slice(decl.type.end);
+        strategy="Align a local constant annotation with its literal";
+      }
+    }
+  }
+  return {issues,imports,dependents,suggestions,alternative,strategy};
 }

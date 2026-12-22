@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 const dir=join(process.env.LOCALAPPDATA||process.env.HOME,"SlopGuard_Evidence","FinalQA-"+Date.now());
 await mkdir(dir,{recursive:true});
 console.log(dir);
-const browser=await chromium.launch({channel:"chrome"});
+const browser=await chromium.launch(process.env.CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.CHROMIUM_EXECUTABLE_PATH}:{channel:"chrome"});
 const server=spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p","31927"],{stdio:"inherit",env:{...process.env,OPENAI_API_KEY:""}});
 try{
 const p=await browser.newPage();

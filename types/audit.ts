@@ -3,6 +3,8 @@ export type CraftGrade = "S" | "A" | "B" | "C" | "D";
 export type SupportedLanguage = "typescript" | "javascript" | "python" | "react";
 
 export interface AuditIssue {
+  classification?:string;
+  semantic?:string;
   file?: string;
   line?: number;
   endLine?: number;
@@ -47,6 +49,7 @@ export interface AuditResult {
   mode?: string;
   quality?: Record<string,number>;
   imports?: string[];
+  suggestions?:string;
   verification?: Verification;
   isDemoResult?: boolean;
 }
@@ -60,6 +63,9 @@ export interface SamplePreset {
   demoResult: AuditResult;
 }
 export interface Verification {
+  attempts?:{strategy:string;outcome:string;remaining:number;introduced:number;reason:string}[];
+  unknown?:string[];
+  evidence?:string[];
   status: string;
   score: number;
   resolved: string[];

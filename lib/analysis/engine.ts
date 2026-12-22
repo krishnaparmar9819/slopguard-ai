@@ -4,9 +4,9 @@ import { demoAudit } from "./scanner";
 import { grade, score } from "./score";
 import { redact } from "../privacy";
 
-function analyze(files:Sources,file:string,language:SupportedLanguage,extra:AuditIssue[]=[]){
+function analyze(files:Sources,file:string,language:SupportedLanguage,extra:AuditIssue[]=[],propose=true){
   const source=files[file],lines=source.split("\n");
-  const base=demoAudit(source,language);
+  const base=demoAudit(source,language,propose);
   const checks=diagnose(files,file);
   const seen=new Set<string>();
   const issues:AuditIssue[]=[];
@@ -28,23 +28,35 @@ function analyze(files:Sources,file:string,language:SupportedLanguage,extra:Audi
     "Type safety":metric(i=>i.rule==="explicit-any"||!!i.rule?.startsWith("TS")),
     Complexity:metric(i=>i.category==="Over-Engineering")
   };
-  return {...base,dependents:checks.dependents??[],imports:checks.imports,issues,slopScore,craftGrade:grade(slopScore),quality,
+  const suggestions=checks.suggestions||(language==="python"?
+    "# pytest review plan\n# Compare normal, empty and boundary inputs with the original implementation.\n# Verify invalid inputs against the documented exception contract.":
+    "// Regression plan\n// Compare normal, empty and boundary inputs with the original implementation.\n// Check invalid inputs against the documented error contract.");
+  return {...base,suggestions,alternative:checks.alternative,strategy:checks.strategy,dependents:checks.dependents??[],imports:checks.imports,issues,slopScore,craftGrade:grade(slopScore),quality,
     metrics:{readability:quality.Readability,maintainability:quality.Maintainability,security:metric(i=>i.category==="Security"),idiomaticCraft:quality.Complexity},
     verdictTitle:issues[0]?.title??"No matching findings",
     summary:issues.length+" findings in "+file+". Static checks cannot establish runtime correctness."};
 }
 
 export function verify(files:Sources,file:string,language:SupportedLanguage,proposal?:string,ai?:AuditResult,mode="static"):AuditResult{
-  const {dependents,...original}=analyze(files,file,language,mode==="combined"?ai?.issues:[]);
+  const auto=proposal===undefined&&!ai;
+  const {dependents,alternative,strategy,...original}=analyze(files,file,language,mode==="combined"?ai?.issues:[],auto);
   const manual=original.issues.find(i=>[
     "dynamic-eval","dynamic-function","sql-interpolation","debug-log","debug-print",
-    "dom-html","react-html","unfinished-comment","empty-catch","bare-except",
+    "dom-html","react-html","unfinished-comment","empty-catch","bare-except","render-update","duplicate-body","effect-dependencies",
   ].includes(i.rule??"") || i.source==="TypeScript syntax" || i.source==="Lezer parser" ||
     (i.source==="TypeScript compiler"&&i.severity==="high"));
-  const auto=proposal===undefined&&!ai;
-  const candidate=proposal??ai?.refactoredCode??(manual?files[file]:original.refactoredCode);
+  const source=files[file];
+  const candidates=new Map<string,string>();
+  if(!auto)candidates.set(proposal??ai!.refactoredCode,proposal!==undefined?"Manual draft":"AI draft");
+  else{
+    if(!manual&&original.refactoredCode!==source)candidates.set(original.refactoredCode,"Syntax-aware rewrite");
+    if(alternative&&alternative!==source&&!candidates.has(alternative))candidates.set(alternative,strategy??"Local correction");
+    if(!candidates.size)candidates.set(source,"Preserve original");
+  }
+  const attempts:NonNullable<NonNullable<AuditResult["verification"]>["attempts"]>=[];
+  function assess(candidate:string){
   const changed=candidate!==files[file];
-  const after=changed||ai?analyze({...files,[file]:candidate},file,language):{...original,dependents};
+  const after=changed||ai?analyze({...files,[file]:candidate},file,language,[],false):{...original,dependents};
   const prior=[...dependents];
   const regressions=after.dependents.filter(message=>{
     const index=prior.indexOf(message);
@@ -63,16 +75,34 @@ export function verify(files:Sources,file:string,language:SupportedLanguage,prop
   const types=language==="python"?"UNSUPPORTED":regressions.length||after.issues.some(i=>i.source==="TypeScript compiler"&&i.severity==="high")?"FAILED":
     after.issues.some(i=>i.source==="Unverified import")?"PARTIALLY VERIFIED":"PASSED";
   const stripped=candidate.replace(/^\s*(?:\/\/|#).*$/gm,"").trim();
-  const warning=auto&&manual?"Manual review required. "+manual.fixSuggestion:
+  const unknown=after.issues.filter(i=>i.source==="Unverified import"||i.classification==="MISSING TYPE INFORMATION").map(i=>i.title);
+  const warning=auto&&!changed&&manual?"Manual review required. "+manual.fixSuggestion:
     auto&&!changed&&original.issues.length?"No safe automatic revision. "+original.issues[0].fixSuggestion:
+    changed&&candidate.length>20000?"The draft exceeds the editor limit.":
     changed&&/@ts-(?:nocheck|ignore|expect-error)\b/.test(candidate)?"Review compiler suppressions before applying.":
     changed&&language==="python"?"Python types are unsupported. Test this revision independently.":
+    changed&&unknown.length?"Resolve missing imports or declarations and check the draft again.":
+    changed&&syntax==="PASSED"&&types==="PASSED"&&!resolved.length&&!unmatched.length?"This change did not resolve a measured finding.":
     !stripped||stripped.length<files[file].trim().length*.45||/disabled|Bind SQL|Supply credentials/.test(candidate)
     ?"Potential functionality loss. Review removed or disabled behavior.":"";
   const status=warning||syntax==="FAILED"||types==="FAILED"||unmatched.some(i=>i.severity==="high"||i.source==="Unverified import"||i.source==="TypeScript compiler")?"FAILED":
     candidate===files[file]?"NOT RUN":"PARTIALLY VERIFIED";
   return {...original,mode,isDemoResult:!ai,refactoredCode:candidate,
     summary:ai?ai.summary:original.summary,
-    verification:{status,score:after.slopScore,syntax,types,tests:"NOT RUN",warning,resolved,remaining,
+    verification:{status,score:after.slopScore,syntax,types,tests:"NOT RUN",warning,resolved,remaining,unknown,
+      evidence:after.issues.slice(0,20).map(i=>i.lineHint+" · "+i.rule+" · "+i.title),
       introduced:[...regressions,...unmatched.map(i=>i.title)]}};
+  }
+  let selected:ReturnType<typeof assess>|undefined;
+  for(const [text,label] of candidates){
+    const checked=assess(text);
+    const v=checked.verification;
+    const reason=v.warning||v.introduced[0]|| (v.status==="FAILED"?v.evidence[0]:"")||
+      (v.status==="NOT RUN"?"No change needed.":"Review this revision before applying.");
+    attempts.push({strategy:label,outcome:v.status,remaining:v.remaining.length,introduced:v.introduced.length,reason});
+    selected=checked;
+    if(v.status!=="FAILED")break;
+  }
+  const result=selected!;
+  return {...result,verification:{...result.verification,attempts}};
 }

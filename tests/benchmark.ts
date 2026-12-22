@@ -84,7 +84,7 @@ async function main(){
  }
  console.log({count:cases.length,tp,fp,fn,precision:tp/(tp+fp),recall:tp/(tp+fn),f1:2*tp/(2*tp+fp+fn),changed,passed,ms:Math.round(performance.now()-start)});
  times.sort((a,b)=>a-b);
- console.log({strict,original:cohort.length,medianMs:(times[25]+times[26])/2});
+ console.log({p95Ms:times[Math.ceil(times.length*.95)-1],strict,original:cohort.length,medianMs:(times[25]+times[26])/2});
  assert.equal(grade(79),"D");
  const files={"a.ts":"export const a=1"};
  assert.equal(verify(files,"a.ts","typescript").slopScore,0);
