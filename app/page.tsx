@@ -1,132 +1,141 @@
-﻿"use client";
+"use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Check, CircleAlert, X } from "lucide-react";
+import {useEffect,useRef,useState} from "react";
 import Header from "@/components/Header";
 import CodeEditorPane from "@/components/CodeEditorPane";
 import AuditResultsPane from "@/components/AuditResultsPane";
-import { SAMPLE_PRESETS } from "@/lib/samples";
-import type { AuditResult, SamplePreset, SupportedLanguage } from "@/types/audit";
+import {SAMPLE_PRESETS} from "@/lib/samples";
+import {validFile} from "@/lib/privacy";
+import type {AuditResult,SupportedLanguage} from "@/types/audit";
 
-const reactSample = SAMPLE_PRESETS.find((preset) => preset.language === "react")!;
-
-export default function Home() {
-  const [code, setCode] = useState(reactSample.sloppyCode);
-  const [language, setLanguage] = useState<SupportedLanguage>(reactSample.language);
-  const [apiKey, setApiKey] = useState("");
-  const [demoMode, setDemoMode] = useState(true);
-  const [audit, setAudit] = useState<{ result: AuditResult; original: string } | null>(null);
-  const [isLoading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [applied, setApplied] = useState(false);
-  const [previous, setPrevious] = useState<Pick<AuditResult, "slopScore" | "craftGrade">>();
-  const active = useRef<AbortController | null>(null);
-
-  useEffect(() => {
-    if (!applied) return;
-    const timer = setTimeout(() => setApplied(false), 2000);
-    return () => clearTimeout(timer);
-  }, [applied]);
-
-  function updateEditor(source: string, nextLanguage = language) {
-    active.current?.abort();
-    active.current = null;
-    setLoading(false);
-    setApplied(false);
-    setPrevious(undefined);
-    setAudit(null);
-    setError("");
-    setCode(source);
-    setLanguage(nextLanguage);
+const examples=[
+ ...SAMPLE_PRESETS.map(p=>({label:p.label,code:p.sloppyCode,language:p.language})),
+ {label:"Invalid TypeScript API",code:"export const total = [1,2,3].sumAll();",language:"typescript"},
+ {label:"Floating request",code:'fetch("/api/tasks");',language:"javascript"},
+ {label:"Clean control",code:"export const double = (n: number) => n * 2;",language:"typescript"},
+ {label:"Rejected fix · unsafe evaluation",code:"export function calculate(input: string) { return eval(input); }",language:"typescript"}
+] as const;
+function languageOf(file:string):SupportedLanguage{
+ return file.endsWith(".py")?"python":file.endsWith("x")?"react":file.endsWith(".js")?"javascript":"typescript";
+}
+const ext={react:"tsx",typescript:"ts",javascript:"js",python:"py"};
+type Project=Record<string,string>;
+type Results=Record<string,AuditResult>;
+const initial={"profile.tsx":examples[0].code};
+const button="rounded-md border border-slate-700 px-2 py-1.5 text-xs hover:border-cyan-400 disabled:opacity-40";
+export default function Home(){
+ const [files,setFiles]=useState<Project>(initial);
+ const [file,select]=useState("profile.tsx");
+ const original=useRef<Project>(initial);
+ const [undo,setUndo]=useState<Project>();
+ const [results,setResults]=useState<Results>({});
+ const [previous,setPrevious]=useState<AuditResult>();
+ const [history,setHistory]=useState<string[]>([]);
+ const [mode,setMode]=useState("static");
+ const [apiKey,setKey]=useState("");
+ const [error,setError]=useState("");
+ const [busy,setBusy]=useState("");
+ const active=useRef<AbortController|null>(null);
+ const code=files[file],result=results[file];
+ const language=languageOf(file);
+ function cancel(){
+  active.current?.abort();active.current=null;setBusy("");
+ }
+ function update(project:Project,name=file,reset=false){
+  cancel();setError("");setFiles(project);select(name);setResults({});setPrevious(undefined);
+  if(reset){original.current=project;setUndo(undefined)}
+ }
+ function example(index:number){
+  const e=examples[index],name="example."+ext[e.language];
+  update({[name]:e.code},name,true);
+  return {name,source:{[name]:e.code}};
+ }
+ async function run(project=files,name=file,candidate?:string,before?:AuditResult){
+  if(active.current)return;
+  const controller=new AbortController();
+  active.current=controller;setError("");setPrevious(before);
+  const selected=candidate===undefined?mode:"static";
+  const reports:Results={};
+  try{
+   for(const key of candidate===undefined?Object.keys(project):[name]){
+    setBusy(key);
+    const response=await fetch("/api/audit",{method:"POST",headers:{"Content-Type":"application/json"},
+     signal:AbortSignal.any([controller.signal,AbortSignal.timeout(30000)]),
+     body:JSON.stringify({code:project[key],file:key,files:project,language:languageOf(key),mode:selected,candidate,
+      apiKey:selected==="static"?undefined:apiKey})});
+    const data=await response.json();
+    if(controller.signal.aborted)return;
+    if(!response.ok){setError(data.error||"Audit failed");return}
+    reports[key]={...data,analyzedAt:new Date().toISOString(),language:languageOf(key),files:Object.keys(project)};
+   }
+   setResults(old=>candidate===undefined?reports:{...old,...reports});
+   setHistory(old=>[new Date().toLocaleTimeString()+" · "+selected+" · "+Object.keys(reports).length+" files · "+reports[name].slopScore+"/100 active",...old].slice(0,10));
+  }catch(e){if(!controller.signal.aborted)setError(e instanceof DOMException&&e.name==="TimeoutError"?"Audit timed out":"Audit service unavailable")}
+  finally{if(active.current===controller){active.current=null;setBusy("")}}
+ }
+ useEffect(()=>{
+  function shortcut(e:KeyboardEvent){if((e.ctrlKey||e.metaKey)&&e.key==="Enter"&&!e.repeat){e.preventDefault();void run()}}
+  window.addEventListener("keydown",shortcut);return()=>window.removeEventListener("keydown",shortcut)
+ });
+ useEffect(()=>()=>active.current?.abort(),[]);
+ async function upload(list:File[]){
+  cancel();
+  if(!list.length||list.length>6||list.some(f=>!validFile(f.name)||f.size>20000)||new Set(list.map(f=>f.name)).size!==list.length){
+   setError("Choose up to six uniquely named JS, JSX, TS, TSX or Python files, 20 KB each.");return
   }
-
-  function loadPreset(preset: SamplePreset) {
-    updateEditor(preset.sloppyCode, preset.language);
-  }
-
-  const runAudit = useCallback(async (source: string, selected: SupportedLanguage, before?: AuditResult) => {
-    if (active.current) return;
-    const controller = new AbortController();
-    active.current = controller;
-    setApplied(!!before);
-    setPrevious(before && { slopScore: before.slopScore, craftGrade: before.craftGrade });
-    setLoading(true);
-    setAudit(null);
-    setError("");
-    try {
-      const response = await fetch("/api/audit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code: source, language: selected, demoMode, apiKey: demoMode ? undefined : apiKey }),
-        signal: controller.signal,
-      });
-      const data = await response.json();
-      if (controller.signal.aborted) return;
-      if (!response.ok) {
-        setError(typeof data.error === "string" ? data.error : "Audit failed. Please try again.");
-        return;
-      }
-      setAudit({ result: data, original: source });
-    } catch {
-      if (!controller.signal.aborted) setError("Could not reach the audit service. Please try again.");
-    } finally {
-      if (active.current === controller) {
-        active.current = null;
-        setLoading(false);
-      }
-    }
-  }, [apiKey, demoMode]);
-
-  function onApplyRefactoredCode(clean: string) {
-    if (!audit || active.current) return;
-    setCode(clean);
-    void runAudit(clean, language, audit.result);
-  }
-
-  useEffect(() => {
-    function shortcut(event: KeyboardEvent) {
-      if ((event.ctrlKey || event.metaKey) && event.key === "Enter" && !event.isComposing) {
-        event.preventDefault();
-        if (!event.repeat) void runAudit(code, language);
-      }
-    }
-    window.addEventListener("keydown", shortcut);
-    return () => window.removeEventListener("keydown", shortcut);
-  }, [code, language, runAudit]);
-
-  useEffect(() => () => active.current?.abort(), []);
-
-  return (
-    <div className="flex min-h-dvh flex-col bg-[#090c13] font-sans [color-scheme:dark] [scrollbar-color:#334155_transparent] [scrollbar-width:thin] lg:h-dvh lg:min-h-[620px] [&_button]:cursor-pointer [&_button]:transition-colors [&_button:disabled]:cursor-wait [&_select]:cursor-pointer">
-      <Header code={code} apiKey={apiKey} demoMode={demoMode} onPreset={loadPreset}
-        onToggle={() => { setDemoMode(!demoMode); setError(""); }}
-        onKeyChange={(key) => {
-          setApiKey(key);
-          if (!key.trim()) setDemoMode(true);
-          else if (/^sk-\S+/.test(key.trim())) setDemoMode(false);
-          setError("");
-        }} />
-      <main className="mx-auto flex w-full max-w-[1800px] flex-1 flex-col gap-4 p-4 sm:p-6 lg:min-h-0 xl:px-8">
-        {applied && (
-          <div role="status" className="pointer-events-none fixed bottom-6 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-950 px-4 py-2 text-sm font-medium whitespace-nowrap text-emerald-200 shadow-lg">
-            <Check size={16} />Applied to Editor!
-          </div>
-        )}
-        {error && (
-          <div role="alert" className="flex items-center gap-3 rounded-lg border border-rose-400/25 bg-rose-400/10 px-4 py-3 text-sm text-rose-200">
-            <CircleAlert size={18} className="shrink-0" />{error}
-            <button aria-label="Dismiss error" className="ml-auto" onClick={() => setError("")}><X size={18} /></button>
-          </div>
-        )}
-        <div className="grid flex-1 gap-5 lg:min-h-0 lg:grid-cols-2 lg:grid-rows-1 xl:gap-6">
-          <CodeEditorPane code={code} language={language} isLoading={isLoading}
-            onCode={updateEditor} onLanguage={(next) => updateEditor(code, next)}
-            onRun={() => runAudit(code, language)} />
-          <AuditResultsPane result={audit?.result ?? null} original={audit?.original ?? ""} isLoading={isLoading}
-            onTry={() => { loadPreset(reactSample); void runAudit(reactSample.sloppyCode, reactSample.language); }}
-            previous={previous} onApply={onApplyRefactoredCode} />
-        </div>
-      </main>
-    </div>
-  );
+  const controller=new AbortController();active.current=controller;
+  try{
+   const project:Project={};
+   for(const f of list){
+    const content=new TextDecoder("utf-8",{fatal:true}).decode(await f.arrayBuffer());
+    if(content.includes("\0")||!content.trim())throw Error();
+    project[f.name]=content;
+   }
+   if(!controller.signal.aborted)update(project,list[0].name,true);
+  }catch{if(!controller.signal.aborted)setError("Choose nonempty UTF-8 source files.")}
+  finally{if(active.current===controller)active.current=null}
+ }
+ function jump(line:number){
+  const area=document.querySelector<HTMLTextAreaElement>('textarea[aria-label="Code to audit"]');
+  if(!area)return;
+  const rows=code.split("\n"),start=rows.slice(0,line-1).reduce((n,s)=>n+s.length+1,0);
+  area.focus();area.setSelectionRange(start,start+(rows[line-1]?.length??0));
+  area.scrollTop=Math.max(0,(line-4)*parseFloat(getComputedStyle(area).lineHeight));
+ }
+ const ranked=Object.keys(files).sort((a,b)=>(results[b]?.slopScore??0)-(results[a]?.slopScore??0));
+ return <div className="flex min-h-dvh flex-col bg-[#080d17] font-sans [color-scheme:dark] lg:h-dvh lg:min-h-[720px] [&_button]:cursor-pointer [&_button:focus-visible]:outline-cyan-300">
+ <Header apiKey={apiKey} onKeyChange={setKey} mode={mode} onMode={v=>{cancel();setMode(v);setError("")}}
+ onRun={()=>void run()} busy={!!busy}/>
+ <main className="mx-auto flex w-full max-w-[1800px] min-h-0 flex-1 flex-col gap-3 p-3 sm:px-6">
+ <div className="flex flex-wrap items-center gap-2 text-xs">
+ <select className={button+" max-w-full bg-slate-900"} aria-label="Load example" value="" onChange={e=>example(+e.target.value)}>
+ <option disabled value="">Load example</option>{examples.map((x,i)=><option key={i} value={i}>{x.label}</option>)}</select>
+ <label className={button+" cursor-pointer focus-within:ring"}>Open files<input className="sr-only" type="file" multiple accept=".ts,.tsx,.js,.jsx,.py" onChange={e=>{void upload(Array.from(e.target.files??[]));e.target.value=""}}/></label>
+ <button className={button} disabled={!undo} onClick={()=>{if(undo)update(undo,file in undo?file:Object.keys(undo)[0]);setUndo(undefined)}}>Undo apply</button>
+ <button className={button} onClick={()=>update(original.current,Object.keys(original.current)[0],true)}>Restore original</button>
+ <button className={button} onClick={()=>update({"editor.ts":""},"editor.ts",true)}>Clear workspace</button>
+ <details className="relative ml-auto"><summary className="cursor-pointer text-slate-300">History ({history.length})</summary><div className="absolute right-0 z-20 w-64 rounded-lg bg-slate-800 p-3 shadow-xl">{history.map((h,i)=><p className="py-1" key={i}>{h}</p>)}<button className={button} onClick={()=>setHistory([])}>Clear session</button></div></details>
+ </div>
+ <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+ {ranked.map(name=><div key={name} className="flex items-center gap-1"><button className={button+" max-w-52 truncate aria-pressed:border-cyan-400 aria-pressed:text-cyan-300"} aria-pressed={file===name} onClick={()=>{cancel();select(name);setPrevious(undefined)}}>{name} {results[name]&&" · "+results[name].issues.length+" findings"}</button>
+ {ranked.length>1&&<button aria-label={"Remove "+name} onClick={()=>{const next={...files};delete next[name];update(next,file===name?Object.keys(next)[0]:file)}}>×</button>}</div>)}
+ <span>{Object.values(results).reduce((n,r)=>n+r.issues.length,0)} findings · highest score first</span>
+ {busy&&<button className={button+" text-amber-300"} onClick={cancel}>Cancel audit · {busy}</button>}
+ </div>
+ {error&&<div role="alert" className="text-sm text-rose-300">{error} <button className={button} onClick={()=>run()}>Retry</button> <button className={button} onClick={()=>{setMode("static");setError("")}}>Switch to static</button></div>}
+ <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-2 lg:grid-rows-1">
+ <CodeEditorPane code={code} language={language} isLoading={!!busy} onRun={()=>run()}
+ onCode={v=>update({...files,[file]:v})} onLanguage={l=>{
+ const name=file.replace(/\.[^.]+$/,"."+ext[l]);
+ if(name!==file&&name in files){setError("File name already in use");return}
+ const next={...files};delete next[file];next[name]=code;update(next,name)
+ }}/>
+ <AuditResultsPane key={file} result={result??null} original={code} previous={previous} isLoading={!!busy}
+ onTry={()=>{const sample=example(0);void run(sample.source,sample.name)}}
+ onJump={jump} onVerify={value=>run(files,file,value)}
+ onApply={value=>{
+ if(!result||busy||value!==result.refactoredCode||result.verification?.status!=="PARTIALLY VERIFIED")return;
+ const next={...files,[file]:value};setUndo(files);setFiles(next);setResults({});void run(next,file,undefined,result)
+ }}/>
+ </div></main></div>
 }

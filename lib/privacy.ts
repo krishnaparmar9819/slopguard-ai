@@ -4,4 +4,4 @@ export function redact(value: string) {
     .replace(/((?:password|passwd|secret|token|api[_-]?key|authorization)["']?\s*[:=]\s*)(?:"[^"\n]*"|'[^'\n]*'|[^\s,;]+)/gi,"$1[redacted]")
     .replace(/[\w.+-]+@[\w.-]+\.\w+/g,"[email removed]");
 }
-export const validFile = (name:string) => /^[\w-][\w.-]{0,79}\.(?:[jt]sx?|py)$/i.test(name) && !/credential|secret|password|private.key|^env\./i.test(name);
+export const validFile = (name:string) => /^[\w-][\w.-]{0,79}\.(?:[jt]sx?|py)$/.test(name) && !/credential|secret|password|private.key|^env\.|\.d\.ts$|^lib\./i.test(name);

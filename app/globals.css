@@ -24,3 +24,15 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@media print {
+  body * { visibility: hidden; }
+  body:has(#print-report) * { overflow: visible !important; height: auto !important; }
+  #print-report, #print-report pre {
+    visibility: visible;
+    background: white;
+    color: black;
+  }
+  #print-report { position: absolute; inset: 0; }
+  #print-report button { display: none; }
+}

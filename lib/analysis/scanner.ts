@@ -1,4 +1,3 @@
-import { NextResponse } from "next/server";
 import type { SyntaxNode } from "@lezer/common";
 import { parser as javascript } from "@lezer/javascript";
 import { parser as python } from "@lezer/python";

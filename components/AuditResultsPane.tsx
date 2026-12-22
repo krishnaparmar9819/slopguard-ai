@@ -1,10 +1,11 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft, ArrowRight, Atom, ChartNoAxesColumn, Check, Copy, Download,
   Ghost, Layers3, Lightbulb, ListChecks, MessageSquareOff, ShieldAlert, ShieldCheck,
 } from "lucide-react";
+import {redact} from "@/lib/privacy";
 import type { AuditIssue, AuditMetrics, AuditResult, CraftGrade, Severity } from "@/types/audit";
 
 interface ResultsProps {
@@ -12,6 +13,8 @@ interface ResultsProps {
   previous?: Pick<AuditResult, "slopScore" | "craftGrade">;
   original: string;
   isLoading: boolean;
+  onVerify:(value:string)=>void;
+  onJump:(line:number)=>void;
   onTry: () => void;
   onApply: (code: string) => void;
 }
@@ -40,29 +43,23 @@ const severityColors: Record<Severity, string> = {
 };
 const action = "inline-flex items-center justify-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-3 py-2 text-xs font-medium text-slate-200 hover:bg-white/10";
 
-function exportReport(result: AuditResult) {
-  const fence = "`".repeat((result.refactoredCode.match(/`+/g) ?? []).reduce((n, run) => Math.max(n, run.length + 1), 3));
-  const report = [
-    "# SlopGuard AI — Audit Report",
-    result.isDemoResult ? "**Demo Result**" : "**OpenAI Audit**",
-    `**Slop Score:** ${result.slopScore}/100 · **Craft Grade:** ${result.craftGrade}`,
-    "## " + result.verdictTitle, result.summary,
-    "## Metrics",
-    metricLabels.map(([key, label]) => `- ${label}: ${result.metrics[key]}/100`).join("\n"),
-    `## Audit Report (${result.issues.length})`,
-    ...result.issues.map((issue, i) => [
-      `### ${i + 1}. ${issue.title}`,
-      `**${issue.severity.toUpperCase()}** · ${issue.category} · ${issue.lineHint}`,
-      issue.explanation, "**How to Fix:** " + issue.fixSuggestion,
-    ].join("\n\n")),
-    "## Refactored Code",
-    [fence, result.refactoredCode, fence].join("\n"),
-  ].join("\n\n");
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(new Blob([report], { type: "text/markdown;charset=utf-8" }));
-  link.download = "slopguard-audit-report.md";
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+function reportText(result:AuditResult,json=false){
+ const safe={...result,refactoredCode:undefined,issues:result.issues.map(({rule,line,category,severity,source,points})=>({rule,line,category,severity,source,points})),
+ verification:result.verification&&{...result.verification,resolved:result.verification.resolved.length,remaining:result.verification.remaining.length,introduced:result.verification.introduced.length},
+ summary:undefined,verdictTitle:undefined,imports:undefined,files:result.files?.map(redact),
+ limitations:"Server static review. No runtime tests. External packages unverified.",
+ scoring:"24 high, 12 medium, 5 low divided by occurrence number, rounded, capped at 100."};
+ if(json)return JSON.stringify({product:"SlopGuard AI",...safe},null,2);
+ return ["# SlopGuard AI",result.analyzedAt,result.mode,result.language,safe.files?.join(", "),
+ "Score "+result.slopScore+" / 100 · "+result.craftGrade,safe.scoring,
+ ...safe.issues.map(i=>"- Line "+i.line+" · "+i.severity+" · "+i.category+" · "+(i.rule??i.source)+" +"+i.points),
+ "## SlopGuard Verify",JSON.stringify(safe.verification,null,2),safe.limitations].join("\n\n");
+}
+function exportReport(result:AuditResult,json=false){
+ const link=document.createElement("a");
+ link.href=URL.createObjectURL(new Blob([reportText(result,json)],{type:json?"application/json":"text/markdown"}));
+ link.download="slopguard-audit-report."+(json?"json":"md");
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 }
 
 function EmptyState({ onTry }: Pick<ResultsProps, "onTry">) {
@@ -162,7 +159,7 @@ function ActionPlan({ result, onApply }: { result: AuditResult } & Pick<ResultsP
         </h3>
         <button onClick={() => onApply(result.refactoredCode)}
           className="inline-flex items-center gap-1.5 rounded-md bg-emerald-400 px-2.5 py-1.5 text-xs font-semibold text-slate-950 hover:bg-emerald-300">
-          <ArrowLeft size={14} />Apply All Fixes
+          <ArrowLeft size={14} />Review fixes
         </button>
       </div>
       <ul className="mt-2 list-disc space-y-1 pl-4 text-xs leading-relaxed text-slate-200 marker:text-emerald-400">
@@ -174,12 +171,19 @@ function ActionPlan({ result, onApply }: { result: AuditResult } & Pick<ResultsP
   );
 }
 
-function IssueList({ issues }: { issues: AuditIssue[] }) {
+function IssueList({ issues,onJump }: { issues: AuditIssue[] } & Pick<ResultsProps,"onJump">) {
+  const [query,search]=useState("");
+  const [category,choose]=useState("");
+  const [feedback,notify]=useState("");
   const [filter, setFilter] = useState<Severity | "all">("all");
-  const visible = issues.filter((issue) => filter === "all" || issue.severity === filter);
+  const visible = issues.filter(i=>(filter==="all"||i.severity===filter)&&(!category||i.category===category)&&[i.title,i.rule,i.explanation].join(" ").toLowerCase().includes(query.toLowerCase()));
   return (
     <div className="space-y-3">
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
+        <input className={action} aria-label="Search findings" placeholder="Search findings" value={query} onChange={e=>search(e.target.value)}/>
+        <select aria-label="Category" className="rounded-md bg-slate-800 text-xs" value={category} onChange={e=>choose(e.target.value)}><option value="">All categories</option>{[...new Set(issues.map(i=>i.category))].map(c=><option key={c}>{c}</option>)}</select>
+        <button className={action} onClick={()=>{search("");choose("");setFilter("all")}}>Reset</button>
+      </div><span role="status">{feedback}</span><div className="flex flex-wrap gap-2">
         {(["all", "high", "medium", "low"] as const).map((level) => (
           <button key={level} aria-pressed={filter === level} onClick={() => setFilter(level)}
             className="rounded-full border border-white/10 px-3 py-1 text-xs font-medium text-slate-300 capitalize hover:bg-white/5 aria-pressed:border-emerald-400/30 aria-pressed:bg-emerald-400/10 aria-pressed:text-emerald-300">{level}</button>
@@ -191,10 +195,11 @@ function IssueList({ issues }: { issues: AuditIssue[] }) {
           <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
             <span className={`rounded px-2 py-1 font-semibold capitalize ${severityColors[issue.severity]}`}>{issue.severity}</span>
             <span className="rounded-full bg-white/5 px-2 py-1 text-slate-300">{issue.category}</span>
-            <span className="ml-auto font-mono text-slate-400">{issue.lineHint}</span>
+            <button className="ml-auto font-mono text-cyan-300" onClick={()=>onJump(issue.line??1)}>{issue.lineHint} ↗</button>
           </div>
           <h4 className="font-bold">{issue.title}</h4>
-          <p className="mt-1 text-slate-400">{issue.explanation}</p>
+          <details><summary className="cursor-pointer text-xs text-slate-400">{issue.source} · {issue.rule} · +{issue.points}</summary>{issue.explanation}<pre className="overflow-auto">{issue.excerpt}</pre></details>
+          <button className="text-xs text-cyan-300" onClick={async()=>{try{await navigator.clipboard.writeText(issue.fixSuggestion);notify("Suggestion copied")}catch{notify("Clipboard unavailable")}}}>Copy suggestion</button>
           <div className="mt-3 rounded-lg border border-emerald-500/30 bg-emerald-950/20 p-3 text-emerald-200">
             <strong className="mb-1 flex items-center gap-1.5 text-xs text-emerald-300"><Lightbulb size={14} />Recommended Improvement:</strong>
             {issue.fixSuggestion}
@@ -205,7 +210,7 @@ function IssueList({ issues }: { issues: AuditIssue[] }) {
   );
 }
 
-function CleanCode({ code, onApply }: { code: string } & Pick<ResultsProps, "onApply">) {
+function CleanCode({ code, onApply,allowed }: { code: string;allowed:boolean } & Pick<ResultsProps, "onApply">) {
   const [copy, setCopy] = useState<"idle" | "copied" | "error">("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -227,7 +232,7 @@ function CleanCode({ code, onApply }: { code: string } & Pick<ResultsProps, "onA
         <button className={action} onClick={copyCode}>
           {copy === "copied" ? <><Check size={14} />Copied!</> : <><Copy size={14} />Copy Clean Code</>}
         </button>
-        <button className={action} onClick={() => onApply(code)}><ArrowLeft size={14} />Apply to Editor</button>
+        <button disabled={!allowed} className={action+" disabled:opacity-40"} onClick={() => onApply(code)}><ArrowLeft size={14} />Apply to Editor</button>
       </div>
       {copy === "error" && <p role="alert" className="mb-3 text-sm text-amber-300">Clipboard unavailable. Select the code and copy it manually.</p>}
       <pre className="overflow-x-auto rounded-lg bg-black/25 p-4 font-mono text-xs leading-relaxed text-slate-200">{code}</pre>
@@ -244,7 +249,7 @@ function Comparison({ original, cleaned }: { original: string; cleaned: string }
       {[original, cleaned].map((source, i) => (
         <div key={i} className="flex min-w-0 flex-col rounded-lg border border-white/10 bg-black/20">
           <div className="flex-1 border-b border-white/10 p-2 text-xs">
-            <h4 className={i ? "text-emerald-300" : "text-rose-300"}>{i ? "Production Refactored Code" : "Original Sloppy Code"}</h4>
+            <h4 className={i ? "text-emerald-300" : "text-rose-300"}>{i ? "Proposed code" : "Original code"}</h4>
             <span className="text-slate-400">{i ? after : before} {(i ? after : before) === 1 ? "line" : "lines"}</span>
             {i === 1 && <span className="ml-2 rounded bg-white/10 px-1.5 py-0.5 font-mono">{delta > 0 ? "+" : ""}{delta}</span>}
           </div>
@@ -255,8 +260,12 @@ function Comparison({ original, cleaned }: { original: string; cleaned: string }
   );
 }
 
-function Report({ result, original, previous, onApply }: Pick<ResultsProps, "original" | "previous" | "onApply"> & { result: AuditResult }) {
+function Report({ result, original, previous, onApply,onVerify,onJump }: Pick<ResultsProps, "original" | "previous" | "onApply" | "onVerify" | "onJump"> & { result: AuditResult }) {
   const [tab, setTab] = useState(0);
+  const [draft,edit]=useState(result.refactoredCode);
+  const v=result.verification;
+  const allowed=v?.status==="PARTIALLY VERIFIED"&&draft===result.refactoredCode;
+  const [reviewed,review]=useState(false);
   return (
     <div className="w-full p-3 [overflow-wrap:anywhere] sm:p-5">
       {previous && (
@@ -266,29 +275,52 @@ function Report({ result, original, previous, onApply }: Pick<ResultsProps, "ori
           <span>Grade {previous.craftGrade} → <strong className="text-white">{result.craftGrade}</strong></span>
         </div>
       )}
-      <Scores result={result} />
-      <ActionPlan result={result} onApply={onApply} />
-      <nav aria-label="Audit views" className="my-4 flex justify-between gap-2 border-b border-white/10 text-xs font-medium sm:text-sm">
-        {[`Audit Report (${result.issues.length})`, "Refactored Code", "Side-by-Side Diff"].map((label, i) => (
-          <button key={label} aria-pressed={tab === i} onClick={() => setTab(i)}
-            className="border-b-2 border-transparent pb-3 text-slate-400 hover:text-white aria-pressed:border-emerald-300 aria-pressed:text-emerald-300">{label}</button>
-        ))}
+      {v&&<section className="rounded-xl border border-slate-700 bg-[#162033] p-3 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2"><strong className="text-sm text-cyan-300">SlopGuard Verify</strong>
+        <button onClick={()=>setTab(3)} className={v.status==="FAILED"?"text-red-300":"text-amber-300"}>{v.status} ↗</button></div>
+        <p className="mt-2">Score {result.slopScore} → {v.score} · {v.resolved.length} resolved · {v.remaining.length} remain · {v.introduced.length} new</p>
+        <p className="mt-1 text-slate-400">Runtime tests {v.tests} · {result.mode} review</p>
+      </section>}
+      <nav aria-label="Audit views" className="my-4 flex flex-wrap gap-x-4 gap-y-2 border-b border-white/10 text-xs font-medium">
+        {["Overview","Findings ("+result.issues.length+")","Proposed Fixes","Verification","Compare","Report"].map((label,i)=>
+        <button key={label} aria-pressed={tab===i} onClick={()=>setTab(i)} className="border-b-2 border-transparent pb-2 text-slate-400 aria-pressed:border-cyan-300 aria-pressed:text-cyan-300">{label}</button>)}
       </nav>
-      {tab === 0 && <IssueList issues={result.issues} />}
-      {tab === 1 && <CleanCode code={result.refactoredCode} onApply={onApply} />}
-      {tab === 2 && <Comparison original={original} cleaned={result.refactoredCode} />}
+      {tab===0&&<>
+        <Scores result={result}/>
+        <details className="my-3 text-sm"><summary className="cursor-pointer text-cyan-300">Score breakdown & coverage</summary>
+        <p className="my-2">High +24, medium +12, low +5. Divide by occurrence number and round. Total capped at 100. Metrics estimate quality from 100 minus related deductions.</p>
+        {Object.entries(result.quality??{}).map(([label,value])=><p key={label}>{label} · {value}</p>)}
+        {result.issues.map(i=><p key={i.id}>{i.category} · {i.title} +{i.points}</p>)}
+        <p>Imports {result.imports?.join(", ")||"none detected"}. External versions unverified.</p></details>
+        <ActionPlan result={result} onApply={()=>setTab(2)}/>
+      </>}
+      {tab===1&&<IssueList issues={result.issues} onJump={onJump}/>}
+      {tab===2&&<div className="space-y-3 text-sm">
+        <p>Edit the proposal to keep selected changes. Verify any edits before applying.</p>
+        <textarea className="h-56 w-full rounded-lg bg-black/30 p-3 font-mono text-xs" aria-label="Proposed revision" value={draft} onChange={e=>{edit(e.target.value);review(false)}}/>
+        <button className={action} disabled={!draft.trim()} onClick={()=>onVerify(draft)}>Verify candidate</button>
+        <label className="block"><input type="checkbox" checked={reviewed} onChange={e=>review(e.target.checked)}/> I reviewed this revision</label>
+        {!allowed&&<p className="text-amber-300">Application blocked. Inspect verification or revise the code.</p>}
+        <CleanCode code={draft} onApply={onApply} allowed={allowed&&reviewed}/>
+      </div>}
+      {tab===3&&v&&<div className="space-y-3 text-sm"><p>Score improvement {result.slopScore-v.score} points</p>
+        <p>Syntax {v.syntax} · Types {v.types} · Tests {v.tests}</p>
+        <p className="text-amber-300">{v.warning} Runtime behavior, external packages and AI suggestions are unverified.</p>
+        {Object.entries({Resolved:v.resolved,Remaining:v.remaining,New:v.introduced}).map(([label,list])=><section key={label}><h3 className="font-semibold">{label} ({list.length})</h3>{list.map((s,i)=><p key={i}>{s}</p>)}</section>)}</div>}
+      {tab===4&&<Comparison original={original} cleaned={draft}/>}
+      {tab===5&&<div id="print-report"><button className={action} onClick={()=>exportReport(result,true)}>Export JSON</button> <button className={action} onClick={()=>window.print()}>Print / Save PDF</button><pre className="mt-4 whitespace-pre-wrap text-xs">{reportText(result)}</pre></div>}
     </div>
   );
 }
 
-export default function AuditResultsPane({ result, original, previous, isLoading, onTry, onApply }: ResultsProps) {
+export default function AuditResultsPane({ result, original, previous, isLoading, onTry, onApply,onVerify,onJump }: ResultsProps) {
   return (
     <section aria-label="Audit results" aria-busy={isLoading} className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#10141d]">
       <div className="flex min-h-15 shrink-0 flex-wrap items-center gap-2 border-b border-white/10 px-3 py-2 sm:px-5">
         <h2 className="flex items-center gap-2 text-sm font-semibold sm:text-base"><ChartNoAxesColumn className="text-emerald-300" size={20} />Audit Results</h2>
         {!isLoading && result ? (
           <>
-            {result.isDemoResult && <span className="rounded-full bg-cyan-400/10 px-2 py-1 text-[11px] text-cyan-300">Demo Result</span>}
+            {result.isDemoResult && <span className="rounded-full bg-cyan-400/10 px-2 py-1 text-[11px] text-cyan-300">Server static</span>}
             <button onClick={() => exportReport(result)} className={action + " ml-auto"}><Download size={14} />Export Report (.md)</button>
           </>
         ) : (
@@ -310,7 +342,7 @@ export default function AuditResultsPane({ result, original, previous, isLoading
               </div>
             ))}
           </div>
-        ) : result ? <Report result={result} original={original} previous={previous} onApply={onApply} /> : <EmptyState onTry={onTry} />}
+        ) : result ? <Report onVerify={onVerify} onJump={onJump} result={result} original={original} previous={previous} onApply={onApply} /> : <EmptyState onTry={onTry} />}
       </div>
     </section>
   );

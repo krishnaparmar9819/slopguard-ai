@@ -85,5 +85,19 @@ async function main(){
  assert.equal((await call({code:"a".repeat(21000)})).status,413);
  for(const sample of SAMPLE_PRESETS)assert((await (await call({code:sample.sloppyCode,language:sample.language})).json()).verification);
  assert.equal(fn+fp,0);
+ // Separate evaluation set, fixed after development checks.
+ const evaluation=[
+   ['export const s = "sample".toUpperCase()',false],
+   ['export const bytes = new Uint8Array(2); bytes.missing()',true],
+   ['export function named(s:string){return s.trim()}',false],
+   ['export const ok:boolean=42',true],
+   ['export const map = new Map<string,number>(); map.set("a",2)',false],
+   ['export function increment(x:number){return x+1} increment(false)',true]
+ ] as const;
+ for(const [source,expected] of evaluation){
+   const found=verify({"held.ts":source},"held.ts","typescript").issues.some(i=>i.source==="TypeScript compiler");
+   assert.equal(found,expected,source);
+ }
+ console.log("6 separate compiler controls and integration assertions passed");
 }
 void main();

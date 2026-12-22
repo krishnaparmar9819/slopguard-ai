@@ -41,6 +41,9 @@ export interface AuditResult {
   metrics: AuditMetrics;
   issues: AuditIssue[];
   refactoredCode: string;
+  analyzedAt?:string;
+  files?:string[];
+  language?:SupportedLanguage;
   mode?: string;
   quality?: Record<string,number>;
   imports?: string[];

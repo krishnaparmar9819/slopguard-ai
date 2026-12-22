@@ -1,61 +1,25 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
-import { Atom, Braces, Eye, EyeOff, Hexagon, KeyRound, ShieldCheck } from "lucide-react";
-import { SAMPLE_PRESETS } from "@/lib/samples";
-import type { SamplePreset } from "@/types/audit";
-
-interface HeaderProps {
-  code: string;
-  apiKey: string;
-  demoMode: boolean;
-  onPreset: (preset: SamplePreset) => void;
-  onKeyChange: (key: string) => void;
-  onToggle: () => void;
-}
-
-const samples = {
-  react: ["React", Atom, "text-sky-300"],
-  typescript: ["Node.js", Hexagon, "text-lime-400"],
-  javascript: ["JavaScript", Braces, "text-yellow-300"],
-  python: ["Python", Braces, "text-amber-300"],
-} as const;
-
-export default function Header({ code, apiKey, demoMode, onPreset, onKeyChange, onToggle }: HeaderProps) {
+import {Eye, EyeOff, KeyRound, ShieldCheck} from "lucide-react";
+export default function Header({apiKey,onKeyChange,mode,onMode,onRun,busy}:{
+ apiKey:string;onKeyChange:(v:string)=>void;mode:string;onMode:(v:string)=>void;onRun:()=>void;busy:boolean
+}){
   const [visible, setVisible] = useState(false);
 
   return (
     <header className="border-b border-white/10 bg-[#10141d]">
       <div className="mx-auto flex max-w-[1800px] flex-wrap items-center gap-4 px-4 py-4 sm:px-6 xl:gap-7 xl:px-8">
         <h1 className="flex items-center gap-2 whitespace-nowrap text-xl font-bold tracking-tight">
-          <ShieldCheck className="size-8 text-emerald-300" strokeWidth={2.2} />
-          <span>SlopGuard <span className="text-emerald-300">AI</span></span>
+          <ShieldCheck className="size-8 text-cyan-300" strokeWidth={2.2} />
+          <span>SlopGuard <span className="text-cyan-300">AI</span></span>
           <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 font-mono text-[11px] font-normal tracking-normal text-slate-400">v1.0</span>
         </h1>
 
-        <div className="order-3 flex w-full items-center gap-2 text-xs min-[1100px]:order-none min-[1100px]:w-auto min-[1100px]:border-l min-[1100px]:border-white/10 min-[1100px]:pl-5 xl:pl-7">
-          <span className="mr-1 hidden text-sm text-slate-400 min-[400px]:inline">Samples</span>
-          {SAMPLE_PRESETS.map((preset) => {
-            const [label, Icon, color] = samples[preset.language];
-            return (
-              <button key={preset.id} title={preset.label} onClick={() => onPreset(preset)}
-                aria-pressed={code === preset.sloppyCode}
-                className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[.035] px-2.5 py-2 font-medium text-slate-200 hover:bg-white/10 aria-pressed:border-sky-400/40 aria-pressed:bg-sky-400/10 sm:px-3 sm:text-[13px]">
-                <Icon size={16} className={color} />{label}
-              </button>
-            );
-          })}
-        </div>
-
-        <button role="switch" aria-checked={demoMode} onClick={onToggle}
-          className="ml-auto flex items-center gap-2 whitespace-nowrap text-xs font-medium text-slate-200 sm:text-sm">
-          Demo Mode
-          <span className={`flex h-5 w-9 rounded-full p-[3px] transition-colors ${demoMode ? "bg-emerald-400" : "bg-slate-600"}`}>
-            <span className={`size-3.5 rounded-full bg-white shadow transition-transform ${demoMode ? "translate-x-4" : ""}`} />
-          </span>
-        </button>
-
-        <div className="relative flex w-full items-center sm:w-60 xl:w-64">
+        <p className="hidden text-xs text-slate-400 xl:block">Generate Faster. Verify Smarter. Ship with Confidence.</p>
+        <select aria-label="Analysis mode" className="ml-auto rounded-lg border border-slate-700 bg-slate-900 p-2 text-sm" value={mode} onChange={e=>onMode(e.target.value)}>
+        <option value="static">Static Analysis · server</option><option value="ai">AI-Assisted Analysis</option><option value="combined">Combined Analysis</option></select>
+        {mode!=="static"&&<div className="relative flex w-full items-center sm:w-60 xl:w-64">
           <KeyRound size={15} className="pointer-events-none absolute left-3 text-slate-400" />
           <input aria-label="OpenAI API Key" type={visible ? "text" : "password"} autoComplete="off"
             spellCheck={false} autoCapitalize="none" value={apiKey} onChange={(e) => onKeyChange(e.target.value)}
@@ -65,7 +29,9 @@ export default function Header({ code, apiKey, demoMode, onPreset, onKeyChange, 
             {visible ? <EyeOff size={17} /> : <Eye size={17} />}
           </button>
         </div>
-      </div>
-    </header>
+}
+        <button disabled={busy} onClick={onRun} className="rounded-lg bg-cyan-300 px-4 py-2 text-sm font-semibold text-slate-950">Run Audit</button>
+        {mode!=="static"&&<p className="w-full text-right text-xs text-amber-300">Run and Apply send each file to OpenAI using your key. Remove secrets first. Redaction is best effort. Charges may apply.</p>}
+      </div></header>
   );
 }
