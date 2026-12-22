@@ -22,11 +22,37 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+@media screen {
+  :root { color-scheme: dark; accent-color: #67e8f9; }
+  main > .grid > section {
+    background: linear-gradient(155deg, #101c2d, #0c131f 60%);
+    box-shadow: 0 12px 36px #02061744;
+  }
+  main > .grid > section:focus-within { border-color: #22d3ee66; }
+  button, select, summary { transition: background-color .15s, color .15s; }
+  button:enabled:hover, summary:hover { filter: brightness(1.16); }
+  :focus-visible:not(textarea) { outline: 2px solid #67e8f9; outline-offset: 2px; }
+  nav[aria-label="Audit views"] button[aria-pressed="true"] {
+    color: #a5f3fc;
+    border-color: #22d3ee;
+  }
+  section[aria-label="Audit results"] { overflow-wrap: anywhere; }
+  section[aria-label="Audit results"] input, section[aria-label="Audit results"] select { max-width: 100%; }
+  details.relative > div { max-height: 45dvh; overflow: auto; overflow-wrap: anywhere; }
+  @media (max-width: 1023px) {
+    main > div:has(> details) { position: relative; }
+    main details.relative { position: static; }
+    main details.relative > div { inset: 100% 0 auto; width: 100%; }
+  }
 }
 
 @media print {
+  body:has(#print-report) *:not(:has(#print-report), #print-report, #print-report *) { display: none !important; }
   body * { visibility: hidden; }
+  body:has(#print-report) *:has(#print-report) { display: block !important; position: static; padding: 0; }
   body:has(#print-report) * { overflow: visible !important; height: auto !important; }
   #print-report, #print-report pre {
     visibility: visible;

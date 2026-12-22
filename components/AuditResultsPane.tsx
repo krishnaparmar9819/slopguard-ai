@@ -280,7 +280,7 @@ function Report({ result, original, previous, onApply,onVerify,onJump }: Pick<Re
       )}
       {v&&<section className="rounded-xl border border-slate-700 bg-[#162033] p-3 text-xs">
         <div className="flex flex-wrap items-center justify-between gap-2"><strong className="text-sm text-cyan-300">SlopGuard Verify</strong>
-        <button onClick={()=>setTab(3)} className={v.status==="FAILED"?"text-red-300":"text-amber-300"}>{v.status} ↗</button></div>
+        <button onClick={()=>setTab(3)} className={"rounded-full border px-2.5 py-1 text-xs font-semibold "+(v.status==="FAILED"?"border-rose-400/40 bg-rose-400/10 text-rose-200":"border-amber-400/40 bg-amber-400/10 text-amber-200")}>{v.status} ↗</button></div>
         <p className="mt-2">Score {result.slopScore} → {v.score} · {v.resolved.length} resolved · {v.remaining.length} remain · {v.introduced.length} new</p>
         <p className="mt-1 text-slate-400">Runtime tests {v.tests} · {result.mode} review</p>
       </section>}
