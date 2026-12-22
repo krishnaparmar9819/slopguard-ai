@@ -20,3 +20,7 @@ Local Chrome coverage now available. Hosted CI, public repository and demo URL, 
 ## Final review
 
 Synthetic evaluation and an actual Chrome demonstration are now available. External validation, model history, approved public release, hosted checks, live URL and narrated submission remain open. The remote main branch was reachable at 1f35df4.
+
+## Excellence review
+
+The 44-case measurement is internal. Full Python typing, independent evaluation, hosted CI, public demo, author metadata decision, narration and competition submission still need attention. The private recovery and screenshot folders are excluded. No project score is forecast.

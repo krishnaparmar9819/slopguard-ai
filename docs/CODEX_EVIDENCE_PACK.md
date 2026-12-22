@@ -14,3 +14,7 @@ Starting at 3957ad1, Codex isolated a compiler regression (a79030b), added proje
 ## Final review
 
 See [eight-stage record](FINAL_LIFECYCLE.md), [case review](FIX_VERIFICATION_ANALYSIS.md) and [test report](TEST_REPORT.md). The final brief required keeping hard cases and public approval gates. Codex committed expectations before measuring, checked callers and reran Chrome after correcting contrast. No historical prompts reconstructed.
+
+## Excellence review
+
+The review ideas came from the user’s description of a ChatGPT review. No matching update ZIP or REVIEW_UPDATE.md was present. Codex implemented the structural checks and tested them locally. e574595 froze expectations, 828bd4c implemented compiler and retry work, 1eb6827 integrated UI and cfa1902 tightened eligibility. See [first-run evidence](FRESH_EVALUATION_RESULTS.md). Historical model and effort settings remain Not Recorded. Existing Copilot co-author trailers belong to earlier history.

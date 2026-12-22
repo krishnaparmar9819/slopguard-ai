@@ -22,3 +22,7 @@ Guarded environment access removed a new diagnostic. New unresolved imports bloc
 ## Final review
 
 A replay showed that an automatic dependency array repeated an unresolved name. Codex withheld unsafe candidates, added consumer diagnostics and tested mocked SDK outcomes. Screenshot inspection caught a default text color inherited from the light theme. See 7cbaab2 and a906915.
+
+## Excellence review
+
+Started from 8309a51 with six pending public-demo files. Preserved a bundle and patch externally. Regression discovery at 828bd4c showed line-only deduplication hid the second any annotation, so the scanner now records columns. Browser QA at 1eb6827 narrowed an ambiguous alert selector. At cfa1902, review of attempted drafts led to rejecting new findings and preserving existing request signals. No public changes.

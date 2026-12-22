@@ -30,3 +30,7 @@ The replay at b3c7c90 uses one-based positions in tests/benchmark.ts. The pass c
 Final engine 7cbaab2. Strict passes remain 5/22 (22.7%, zero percentage point gain). Of 17 rejected cases, 15 retain original text and two contain blocked drafts. Three lack Python type support. Introduced findings fell from one to zero. The seven changed drafts alone are a different denominator. No case was removed.
 
 The compiler compares diagnostic messages as a multiset across dependent files. The active file matches by rule and title, so identical findings can move without detection. Import declarations outside the supplied project can remain unresolved. The isolated host cannot infer full React or third-party APIs. Lezer syntax checks do not replace Python compilation. Neither mypy nor Pyright was available in the checked environment. Running external tools against uploads requires isolation and resource controls.
+
+## Excellence review
+
+Rechecked all 22 original positions. The prior table’s decisions stand. Cases 9, 14, 15, 17, 21, 22, 33 and 34 lack context. Cases 19, 20 and 25 require behavior or dependency decisions. Cases 26, 27 and 31 lack Python typing. Cases 30 and 31 risk lost output. Case 32 needs a human decision and case 35 still lacks executable evidence. No new diagnostic appeared in those 22 comparisons. The new retry regression covers an additional safe alternative outside this denominator.

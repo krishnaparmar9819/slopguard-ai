@@ -90,7 +90,7 @@ The browser bounds decompression and entry counts. The server also limits source
 
 ### 23. What did the evaluation miss?
 
-A diagnostic-code mismatch, a render-time state update and duplicate function bodies.
+The first 44-case run missed three exact codes. All three returned TS2551 instead of TS2339. The prior 36-case replay now detects the render update and duplicate bodies.
 
 ### 24. Are these external results?
 
@@ -106,4 +106,4 @@ No. Mocks covered malformed proposals and rate limits. Live AI was not run.
 
 ### 27. How can I reproduce the evidence?
 
-Use Node 24, npm ci, npm test, npm run evaluate, npm run build and node scripts/browser-smoke.mjs with Chrome installed.
+Use Node 24, npm ci, npm test, npm run evaluate, npm run fresh, npm run build and node scripts/browser-smoke.mjs with Chrome installed.

@@ -18,7 +18,7 @@ A patch can make a warning disappear by deleting behavior. A changed function ca
 
 ## Solution and innovation
 
-SlopGuard brings a compiler and pattern checks into a revision review workspace. Start with JavaScript, TypeScript, React or Python. Open a compact ZIP or individual files. Inspect a line, compare the draft and select change blocks. Manual edits require another check. The verifier compares remaining and new findings, including changed diagnostics in supplied consumers. A rejected draft stays out of the editor. Applying an eligible reviewed draft triggers another audit. Reviewers can undo, restore or export a report.
+SlopGuard brings a compiler and pattern checks into a revision review workspace. Start with JavaScript, TypeScript, React or Python. Open a compact ZIP or individual files. Inspect a line, compare the draft and select change blocks. Manual edits require another check. The verifier compares remaining and new findings, including changed diagnostics in supplied consumers. A rejected draft stays out of the editor. Applying an eligible reviewed draft triggers another audit. Reviewers can inspect a narrower retry, edit suggested tests, view project health and compare audit history. They can undo, restore or export a report.
 
 The distinctive design choice is to measure a suggestion against the original and expose unresolved risks even when the score improves. Developers can use this before opening a pull request and carry the findings into code review.
 
@@ -30,7 +30,7 @@ The project progressed from an audit contract and interactive editor through det
 
 ## Evidence and limitations
 
-All 52 development expectations and six compiler controls passed. On 36 separately authored synthetic cases, precision was 1.000, recall 0.857 and F1 0.923. These are targeted checks. Five of 22 original proposals passed strict static review. Human review and runtime tests remain necessary. Python typing, arbitrary nested projects and comprehensive package validation remain unsupported. Next steps include isolated type checking, independent repository evaluations and stronger resource controls.
+All 52 development expectations and six compiler controls passed. Exact F1 reached 0.976 on 36 regression cases. On the first run of 44 new synthetic cases, precision was 1.000, recall 0.885 and F1 0.939. These are targeted checks. Five of 22 original proposals passed strict static review. Human review and runtime tests remain necessary. Python typing, arbitrary nested projects and comprehensive package validation remain unsupported. Next steps include isolated type checking, independent repository evaluations and stronger resource controls.
 
 ## Access
 
@@ -38,7 +38,7 @@ Configured repository verified through Git remote branch main at the start of fi
 
 The final changes await publication. Public access to this version is unverified. Live URL is Not Recorded.
 
-Extract SlopGuard_Final_Source.zip, open a terminal in the project root and run the following with Node 24.
+Extract SlopGuard_Excellence_Source.zip, open a terminal in the project root and run the following with Node 24.
 
 ```sh
 npm ci
@@ -46,4 +46,4 @@ npm run build
 npm start
 ```
 
-Open http://localhost:3000 and choose Static Analysis. Use npm test and npm run evaluate to reproduce measurements. See docs/EVIDENCE_INDEX.md, docs/FINAL_COMPLETION_REPORT.md and docs/FIX_VERIFICATION_ANALYSIS.md.
+Open http://localhost:3000 and choose Static Analysis. Use npm test, npm run evaluate and npm run fresh to reproduce measurements. See docs/EVIDENCE_INDEX.md, docs/EXCELLENCE_FINAL_REPORT.md and docs/FIX_VERIFICATION_ANALYSIS.md.

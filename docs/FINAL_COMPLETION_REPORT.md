@@ -34,3 +34,7 @@
 |Submission readiness|PARTIAL|Runnable local demonstration and prepared materials. Public checks pending.|
 
 The historical reports describe earlier states. The release manifest and checklist accompany the external archives. No uploaded program was executed. Local checks cannot establish runtime equivalence or universal accuracy.
+
+## Excellence review
+
+Historical snapshot above. See [Excellence final report](EXCELLENCE_FINAL_REPORT.md) for current status and [fresh evaluation](FRESH_EVALUATION_RESULTS.md) for distinct held expectations.

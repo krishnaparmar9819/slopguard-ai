@@ -40,7 +40,7 @@ The syntax check failed. Apply stays disabled. I’ll reload the working example
 
 *Open Benchmark. Load the prepared ZIP, select use.ts and run the audit.*
 
-Our separate synthetic evaluation matched eighteen of twenty-one targets. Now watch what happens when a caller in one file passes true to a function expecting a number in another. The compiler checks the two files together.
+Our new synthetic evaluation matched twenty-three of twenty-six exact diagnostic targets. Now watch what happens when a caller in one file passes true to a function expecting a number in another. The compiler checks the two files together.
 
 ## 02:40
 

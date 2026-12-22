@@ -24,9 +24,9 @@ The syntax check failed. Apply stays disabled. I’ll reload the working example
 
 The strict benchmark still accepts five of the original twenty-two proposals. Fifteen cases now preserve the input, and two further drafts stay blocked. A missing declaration is a request for more context. Inventing a declaration just to satisfy the compiler would undermine the review.
 
-Our separate synthetic evaluation matched eighteen of twenty-one targets. Now watch what happens when a caller in one file passes true to a function expecting a number in another. The compiler checks the two files together.
+Our new synthetic evaluation matched twenty-three of twenty-six exact diagnostic targets. Now watch what happens when a caller in one file passes true to a function expecting a number in another. The compiler checks the two files together.
 
-There were fifteen negative controls and no false positives under our scoring rule. One missed target produced a related diagnostic. The others involved duplicate bodies and state updates. These internally written examples tell us where to improve. They say little about performance across unfamiliar production repositories.
+None of eighteen negative controls raised a finding. The three misses produced related missing-property diagnostics. The earlier thirty-six examples now serve as regression checks. These internally written examples tell us where to improve. They say little about performance across unfamiliar production repositories.
 
 Codex helped replay failures, add cross-file regression tests and exercise the production build in Chrome. The commit history preserves the work and the test results include the misses.
 

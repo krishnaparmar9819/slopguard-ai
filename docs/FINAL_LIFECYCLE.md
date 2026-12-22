@@ -14,3 +14,7 @@ This is a project mapping derived from available instructions and Git history. E
 |8 Automate evidence|Codex extended CI with lock comparisons and evaluation reporting.|.github/workflows/ci.yml at a906915 and scripts/check-installed.mjs at 7cbaab2|Local checks passed. Hosted CI not run for final revision.|
 
 The release manifest identifies the final commit without embedding a self-referential hash. Private captures and Git recovery material stay separate.
+
+## Excellence review
+
+The existing eight-stage mapping is historical. New review and testing evidence includes a frozen internal check set (e574595), structured checks (828bd4c), Chrome journeys and consent (1eb6827), then cross-file and reliability checks (cfa1902). See EXCELLENCE_PROGRESS.md and EXCELLENCE_FINAL_REPORT.md. Public deployment remains unapproved.

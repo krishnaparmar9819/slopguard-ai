@@ -12,7 +12,7 @@
 
 **01:55** The syntax check failed. Apply stays disabled. I’ll reload the working example, review the proposed handler and apply it. SlopGuard now audits the revised text automatically. The original finding is gone, and runtime tests still say they haven’t run. I can undo that change.
 
-**02:20** Our separate synthetic evaluation matched eighteen of twenty-one targets. Now watch what happens when a caller in one file passes true to a function expecting a number in another. The compiler checks the two files together.
+**02:20** Our new synthetic evaluation matched twenty-three of twenty-six exact diagnostic targets. Now watch what happens when a caller in one file passes true to a function expecting a number in another. The compiler checks the two files together.
 
 **02:40** Codex helped replay failures, add cross-file regression tests and exercise the production build in Chrome. The commit history preserves the work and the test results include the misses.
 
