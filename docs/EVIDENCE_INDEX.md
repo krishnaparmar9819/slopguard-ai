@@ -12,3 +12,6 @@
 | 08 Automate | `scripts/collect-evidence.ps1`, `.github/workflows/ci.yml` | `SUBMISSION_CHECKLIST.md` | VERIFIED |
 
 Official workshop stage naming was not independently available, so this mapping is provisional.
+## Stage 05 update
+
+[Report](STEP_05_FINAL_REPORT.md) · [Benchmark](BENCHMARK_RESULTS.md) · [Demo](DEMO_SCRIPT.md)

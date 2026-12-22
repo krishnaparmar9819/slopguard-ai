@@ -11,3 +11,6 @@ This timeline is based on the available conversation and existing evidence pack.
 7. **Automate improvement** — Added deterministic refactoring and automatic re-audit after applying revised code.
 
 The official eight workshop stage names were not present in the available project records. Mapping to eight stages is therefore provisional and documented in `EVIDENCE_INDEX.md`.
+## Stage 05 update
+
+2026-12-22 session · Recovery checkpoint, compiler checks, fixtures, review UI, production checks and documentation.

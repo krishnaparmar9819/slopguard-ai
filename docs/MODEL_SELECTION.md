@@ -17,3 +17,6 @@ Commands run and results:
 Known limitations:
 Evidence paths:
 ```
+## Stage 05 update
+
+Exact historical model, effort and selection rationale remain Not Recorded. The runtime API configuration is separate from development model evidence.

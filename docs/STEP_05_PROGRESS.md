@@ -5,3 +5,6 @@ Clean main at 1f35df48b4ed125399da2bad039795c9699e9ff4. Recovery branch recovery
 Engine extracted. Compiler controls exercised. Next run npm test and validate workspace interactions.
 
 Engine milestone 5f06c91. Added project navigation and the review gate. Initial 52 fixture assertions passed. Removed an unused import found by lint. Next validate production and capture evidence.
+## Stage 05 update
+
+Validation completed. Resume with browser QA. See STEP_05_FINAL_REPORT.md for remaining gaps.

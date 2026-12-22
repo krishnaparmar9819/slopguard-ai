@@ -11,32 +11,19 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). The React sample is loaded and **Demo Mode** is on. No API key is needed.
+Open [localhost:3000](http://localhost:3000). Select Static Analysis for server-side checks without a key. Examples populate the editor and run through the same checks as pasted code.
 
-## Try the demo in 60 seconds
+## Verify a change
 
-1. Click **Run Slop Audit** or press **Ctrl+Enter** (**Cmd+Enter** on macOS).
-2. Open **Audit Report** and filter by **High**. The React sample shows how a slow request can display the wrong customer.
-3. Choose **Side-by-Side Diff** to compare the original component with the version that cancels stale requests.
-4. Under **Refactored Code**, choose **Apply to Editor** and run the audit again. Lower Slop Scores are better.
-5. Try the Node.js login route or Python invoice pipeline from the header. Use **Export Report (.md)** to download the findings and revised code.
+Load Floating request, run the audit and review Findings. Compare the proposal with the original. Edit the proposal for selective changes and verify it again. Review and apply an eligible revision to re-audit. Undo restores the previous application. See the [three-minute demo](docs/DEMO_SCRIPT.md).
 
-## What the audit shows
+Open up to six flat UTF-8 source files of 20 KB each. Reports cover the active file and omit raw source. Session history stays in memory.
 
-- **Slop Score and Craft Grade** — The score runs from 0 (pure craft) to 100 (pure slop). Grades range from S to D.
-- **Quality metrics** — Readability, security, maintainability, and idiomatic craft each score out of 100. Higher is better.
-- **Actionable findings** — Filter by severity, review the suggested fixes, then copy or apply the revised code. The editor supports TypeScript, JavaScript, React, and Python.
+## AI options
 
-## Choose an audit mode
+AI-Assisted uses a model proposal and static diagnostics. Combined adds model findings. Both send each file through the server to OpenAI using your own key. Applying triggers another audit and may incur charges. The server does not supply a key. Redaction is best effort.
 
-| Mode | Setup | How it works |
-| --- | --- | --- |
-| Demo Mode | Leave the switch on. | The app sends code to its own `/api/audit` route. Matching samples use prepared reports. Other snippets use deterministic pattern checks and conservative edits. No OpenAI call is made. |
-| Bring your own key (BYOK) | Paste an OpenAI API key beginning with `sk-` into the header. Demo Mode switches off automatically. | The server uses the supplied key to send the snippet to `gpt-4o-mini` through the OpenAI SDK. Usage may incur charges. |
-
-The browser keeps the key in React state only. Reloading clears it. You can turn Demo Mode back on at any time. Demo requests omit the key.
-
-For a private development setup, you can instead set `OPENAI_API_KEY` in `.env.local`, restart the server, and switch Demo Mode off. A key entered in the header takes precedence. Keep the environment file out of version control. On a public deployment, leave the server key unset unless you have added access controls and usage limits to the audit endpoint.
+Run `npm test` for fixtures and integration checks. See [measured results](docs/BENCHMARK_RESULTS.md) and [limitations](docs/STEP_05_FINAL_REPORT.md).
 
 Remove secrets from snippets before submission. Review and test proposed changes before merging. A low demo score only means the pattern checks found few matches.
 

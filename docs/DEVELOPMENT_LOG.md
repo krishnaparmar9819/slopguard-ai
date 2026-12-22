@@ -11,3 +11,6 @@ Only recorded evidence is included here. Historical timestamps beyond session da
 | Recommendations | Action plan and improvement display | Priority and callback checks passed |
 | Scanner | 21 deterministic rules | 21 rules and 37 regression cases passed |
 | Re-audit | Apply actions submit revised code | Plan, viewer, stale-response, and error simulations passed |
+## Stage 05 update
+
+5f06c91 introduced lib/analysis, privacy filters, shared types, API changes and fixtures. fb1395b added file navigation, verification UI, print CSS and CI checks.

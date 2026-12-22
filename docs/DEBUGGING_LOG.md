@@ -5,3 +5,6 @@
 - Google Fonts failed during a restricted build. Geist was installed locally and the subsequent build passed without external font downloads.
 - Earlier evidence collection reported no Git repository. This workspace instead contained an initialized `main` branch with no commits; the discrepancy is retained as an evidence limitation.
 - Git initially rejected inspection because `.git` had a different owner. After verifying the project path and ownership context, a safe-directory exception was added only for this project.
+## Stage 05 update
+
+Fixed missing NextResponse import, diagnostic comparison typing and an unused import after scanner extraction. Browser sandbox failed during startup.

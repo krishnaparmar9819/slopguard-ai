@@ -8,3 +8,6 @@ These are implementation decisions visible in the recorded work. Hidden model re
 - Refactoring reparses edited code and repeats until the scanner reaches a clean result or stops changing.
 - Apply actions preserve the previous score and immediately request a new audit so the UI shows the transition.
 - Local Geist fonts removed a production-build dependency on Google Fonts network access.
+## Stage 05 update
+
+Independent candidate checks prevent a lower score alone from authorizing broken edits. Whole revision review avoids overlapping patches. The scanner caps rewriting at four passes.
