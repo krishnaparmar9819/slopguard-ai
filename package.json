@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx tests/benchmark.ts && tsx tests/project.ts"
+    "test": "tsx tests/benchmark.ts && tsx tests/project.ts && tsx tests/verification.ts",
+    "evaluate": "tsx tests/evaluation.ts"
   },
   "dependencies": {
     "@lezer/common": "^1.5.7",

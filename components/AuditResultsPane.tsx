@@ -317,7 +317,8 @@ function Report({ result, original, previous, onApply,onVerify,onJump }: Pick<Re
         <CleanCode code={draft} onApply={onApply} allowed={allowed&&reviewed}/>
       </div>}
       {tab===3&&v&&<div className="space-y-3 text-sm"><p>Score improvement {result.slopScore-v.score} points</p>
-        <p>Syntax {v.syntax} · Types {v.types} · Tests {v.tests}</p>
+        <p>Syntax {v.syntax} · Types {v.types} · Runtime tests {v.tests}</p>
+        <p>Static review only. Check behavior with trusted tests before merging.</p>
         <p className="text-amber-300">{v.warning} Runtime behavior, external packages and AI suggestions are unverified.</p>
         {Object.entries({Resolved:v.resolved,Remaining:v.remaining,New:v.introduced}).map(([label,list])=><section key={label}><h3 className="font-semibold">{label} ({list.length})</h3>{list.map((s,i)=><p key={i}>{s}</p>)}</section>)}</div>}
       {tab===4&&<Comparison original={original} cleaned={draft}/>}

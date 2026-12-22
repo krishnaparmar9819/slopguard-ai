@@ -8,7 +8,7 @@ const options: ts.CompilerOptions = {
   target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext,
   moduleResolution: ts.ModuleResolutionKind.Bundler, jsx: ts.JsxEmit.Preserve,
   allowJs:true, checkJs:true, strict:true, noImplicitAny:false, noUnusedLocals:true,
-  allowUnreachableCode:false, skipLibCheck:true, noEmit:true, types:[], moduleDetection:ts.ModuleDetectionKind.Force
+  allowUnreachableCode:false, noUncheckedSideEffectImports:true, skipLibCheck:true, noEmit:true, types:[], moduleDetection:ts.ModuleDetectionKind.Force
 };
 const libs = new Map<string,ts.SourceFile>();
 const lib = path.dirname(ts.getDefaultLibFilePath(options));
@@ -64,5 +64,12 @@ export function diagnose(files:Sources, file:string) {
       d.code===2554?"Match the required argument count.":"Correct the indicated declaration or expression and recheck.",
       syntax.some(item=>item===d)?"TypeScript syntax":d.code===2307?"Unverified import":"TypeScript compiler",end.line+1);
   }
-  return {issues,imports};
+  const dependents:string[]=[];
+  if(sources.size>1)for(const [name,source] of sources){
+    if(source===unit)continue;
+    for(const diagnostic of program.getSemanticDiagnostics(source)){
+      dependents.push(name.slice(1)+" TS"+diagnostic.code+" "+ts.flattenDiagnosticMessageText(diagnostic.messageText," "));
+    }
+  }
+  return {issues,imports,dependents};
 }

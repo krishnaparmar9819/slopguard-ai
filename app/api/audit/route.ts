@@ -142,7 +142,10 @@ export async function POST(req: Request) {
   if(Object.keys(files).length>6||Object.entries(files).some(([n,v])=>!validFile(n)||typeof v!=="string"||v.includes("\0")||v.length>20000)||
     (typeof candidate==="string"&&candidate.length>24000))return errorResponse("Unsupported source or file limit exceeded",413);
   if(file.endsWith(".py")!==(lang==="python"))return errorResponse("Language and file disagree",400);
-  const run=(ai?:AuditResult)=>NextResponse.json(verify(files as Record<string,string>,file,lang,candidate,ai,mode));
+  const run=(ai?:AuditResult)=>{
+    try{return NextResponse.json(verify(files as Record<string,string>,file,lang,candidate,ai,mode))}
+    catch{return errorResponse("Static checks could not complete. Try a smaller input.",422)}
+  };
   if(req.signal.aborted)return errorResponse("Cancelled",499);
   if(mode==="static")return run();
   const resolvedKey=apiKey?.trim();
@@ -172,9 +175,9 @@ export async function POST(req: Request) {
         return errorResponse("Invalid OpenAI API key. Please check your key and try again.", 401);
       }
       if (error.status === 429) {
-        return errorResponse("OpenAI rate limit reached. Try again shortly or switch to Demo Mode.", 429);
+        return errorResponse("OpenAI rate limit reached. Try again shortly or switch to Static Analysis.", 429);
       }
     }
-    return errorResponse("Unable to complete the audit. Please try again or switch to Demo Mode.", 500);
+    return errorResponse("Unable to complete the audit. Please try again or switch to Static Analysis.", 500);
   }
 }

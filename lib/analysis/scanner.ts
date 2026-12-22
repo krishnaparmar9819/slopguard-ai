@@ -779,10 +779,12 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
       if (uses.some((use) => use.from >= request.to && handlesPromise(use, text))) continue;
     }
     report("unhandled-fetch", request.from);
+    // A handler on a consumed promise changes the type and rejection contract.
     let chain = request;
     while (chain.parent?.name === "MemberExpression" && chain.parent.parent?.name === "CallExpression" &&
         /^(then|finally)$/.test(text(chain.parent.lastChild!))) chain = chain.parent.parent;
-    insert(chain.to, '.catch(console.error)', "handled fetch failures");
+    if(chain.parent?.name==="ExpressionStatement")
+      insert(chain.to, '.catch(console.error)', "handled fetch failures");
   }
 
   const repeated = new Map<string, SyntaxNode[]>();
@@ -804,6 +806,12 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
         !["Script", "Block", "ForSpec", "ExportDeclaration"].includes(declaration.parent?.name ?? ""))) continue;
     // Keep var when block scoping would hide a binding or make redeclaration illegal.
     const scope = declaration.parent;
+    // Per-iteration bindings change closures. Block-local declarations can also
+    // shadow a function-scoped var. Keep both for manual review.
+    if(loop||scope?.name==="ForSpec"||scope?.name==="Block"&&
+      (!scope.parent||!functionNodes.has(scope.parent.name)))continue;
+    if(bindings.some(binding=>references.get(text(binding))?.some(use=>
+      use.from>=binding.from&&use.to<=declaration.to)))continue;
     const group = bindings.length === 1 && repeated.get(text(bindings[0]));
     if (scope && group && group.length > 1 && group.length === definitions.get(text(bindings[0])) &&
         group.every((d) => d.parent?.from === scope.from && d.parent?.to === scope.to &&
