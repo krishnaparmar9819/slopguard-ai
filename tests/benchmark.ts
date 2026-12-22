@@ -60,10 +60,20 @@ const cases:string[][]=[
 async function main(){
  const start=performance.now();
  let tp=0,fp=0,fn=0,changed=0,passed=0;
- for(const [code,target,ext="ts"] of cases){
+ const cohort=[9,14,15,16,17,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35];
+ const times:number[]=[];
+ let strict=0;
+ for(const [index,[code,target,ext="ts"]] of cases.entries()){
  const file="case."+ext;
  const lang=ext==="py"?"python":ext==="js"?"javascript":ext==="tsx"?"react":"typescript";
+ const began=performance.now();
  const result=verify({[file]:code},file,lang);
+ times.push(performance.now()-began);
+ if(cohort.includes(index+1)){
+   const v=result.verification!;
+   if(result.refactoredCode!==code&&v.syntax==="PASSED"&&v.types==="PASSED"&&v.status!=="FAILED")strict++;
+   console.log(index+1,v.status,v.types,JSON.stringify(v.introduced));
+ }
  const positive=!!target&&!target.startsWith("!");
  const hit=target?result.issues.some(i=>i.rule===target.replace(/^!/,"")):!!result.issues.length;
  if(positive&&hit)tp++;
@@ -73,6 +83,8 @@ async function main(){
  if(result.refactoredCode!==code){changed++;if(result.verification?.syntax==="PASSED"&&result.verification.types==="PASSED"&&result.verification.status!=="FAILED")passed++}
  }
  console.log({count:cases.length,tp,fp,fn,precision:tp/(tp+fp),recall:tp/(tp+fn),f1:2*tp/(2*tp+fp+fn),changed,passed,ms:Math.round(performance.now()-start)});
+ times.sort((a,b)=>a-b);
+ console.log({strict,original:cohort.length,medianMs:(times[25]+times[26])/2});
  assert.equal(grade(79),"D");
  const files={"a.ts":"export const a=1"};
  assert.equal(verify(files,"a.ts","typescript").slopScore,0);
