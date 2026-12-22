@@ -1,0 +1,68 @@
+import ts from "typescript";
+import path from "node:path";
+import type { AuditIssue } from "@/types/audit";
+import { parserFor } from "./scanner";
+
+export type Sources = Record<string,string>;
+const options: ts.CompilerOptions = {
+  target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext,
+  moduleResolution: ts.ModuleResolutionKind.Bundler, jsx: ts.JsxEmit.Preserve,
+  allowJs:true, checkJs:true, strict:true, noImplicitAny:false, noUnusedLocals:true,
+  allowUnreachableCode:false, skipLibCheck:true, noEmit:true, types:[], moduleDetection:ts.ModuleDetectionKind.Force
+};
+const libs = new Map<string,ts.SourceFile>();
+const lib = path.dirname(ts.getDefaultLibFilePath(options));
+export function diagnose(files:Sources, file:string) {
+  const issues:AuditIssue[]=[];
+  const imports:string[]=[];
+  function add(rule:string,line:number,column:number,title:string,fix:string,source:string,endLine=line) {
+    issues.push({rule,id:rule+"-"+line+"-"+column,file,line,endLine,column,lineHint:"Line "+line,
+      severity:rule==="TS6133"||rule==="TS6192"?"low":rule==="TS2307"?"medium":"high",
+      category:"Hallucination",title,explanation:title,fixSuggestion:fix,source});
+  }
+  if(file.endsWith(".py")){
+    const code=files[file];
+    parserFor(code,"python").parse(code).iterate({enter(n){
+      if(n.type.isError){
+        const before=code.slice(0,n.from);
+        add("syntax",before.split("\n").length,n.from-before.lastIndexOf("\n"),"Incomplete Python syntax","Check the expression, delimiters and indentation.","Lezer parser");
+      }
+    }});
+    return {issues,imports};
+  }
+  const sources=new Map<string,ts.SourceFile>();
+  for(const [name,code] of Object.entries(files)){
+    if(!name.endsWith(".py"))sources.set("/"+name,ts.createSourceFile("/"+name,code,options.target!,true));
+  }
+  // Only installed compiler libraries and the in-memory project can be resolved.
+  const host:ts.CompilerHost={
+    getDefaultLibFileName:()=>"/lib.es2022.full.d.ts",
+    getCurrentDirectory:()=>"/",getCanonicalFileName:n=>n,useCaseSensitiveFileNames:()=>true,
+    getNewLine:()=>"\n",writeFile:()=>{},directoryExists:n=>n==="/",
+    fileExists:n=>sources.has(n),readFile:n=>sources.get(n)?.text,
+    getSourceFile(n){
+      if(sources.has(n))return sources.get(n);
+      if(!/^\/lib\.[a-z0-9.]+\.d\.ts$/.test(n))return;
+      if(!libs.has(n)){
+        const src=ts.sys.readFile(path.join(lib,n.slice(1)));
+        if(src)libs.set(n,ts.createSourceFile(n,src,options.target!,true));
+      }
+      return libs.get(n);
+    }
+  };
+  const program=ts.createProgram([...sources.keys()],options,host);
+  const unit=sources.get("/"+file)!;
+  for(const statement of unit.statements)if(ts.isImportDeclaration(statement))imports.push(statement.moduleSpecifier.getText(unit));
+  const syntax=program.getSyntacticDiagnostics(unit);
+  for(const d of [...syntax,...program.getSemanticDiagnostics(unit)]){
+    const start=unit.getLineAndCharacterOfPosition(d.start??0);
+    const end=unit.getLineAndCharacterOfPosition((d.start??0)+(d.length??0));
+    const message=ts.flattenDiagnosticMessageText(d.messageText," ");
+    add("TS"+d.code,start.line+1,start.character+1,message,
+      d.code===2307?"Missing dependency or declarations in this workspace. Verify the import and version externally.":
+      d.code===2339||d.code===2551?"Check the property against the receiver's declared type.":
+      d.code===2554?"Match the required argument count.":"Correct the indicated declaration or expression and recheck.",
+      syntax.some(item=>item===d)?"TypeScript syntax":d.code===2307?"Unverified import":"TypeScript compiler",end.line+1);
+  }
+  return {issues,imports};
+}

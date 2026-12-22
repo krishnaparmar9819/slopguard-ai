@@ -1,0 +1,5 @@
+# Stage 05
+
+Clean main at 1f35df48b4ed125399da2bad039795c9699e9ff4. Recovery branch recovery/step05-1f35df4 verified. Baseline route bypasses analysis for presets and adds 9 points. Replace those paths and check candidates independently.
+
+Engine extracted. Compiler controls exercised. Next run npm test and validate workspace interactions.

@@ -3,6 +3,14 @@ export type CraftGrade = "S" | "A" | "B" | "C" | "D";
 export type SupportedLanguage = "typescript" | "javascript" | "python" | "react";
 
 export interface AuditIssue {
+  file?: string;
+  line?: number;
+  endLine?: number;
+  column?: number;
+  rule?: string;
+  source?: string;
+  points?: number;
+  excerpt?: string;
   id: string;
   severity: Severity;
   category:
@@ -33,6 +41,10 @@ export interface AuditResult {
   metrics: AuditMetrics;
   issues: AuditIssue[];
   refactoredCode: string;
+  mode?: string;
+  quality?: Record<string,number>;
+  imports?: string[];
+  verification?: Verification;
   isDemoResult?: boolean;
 }
 
@@ -43,4 +55,15 @@ export interface SamplePreset {
   description: string;
   sloppyCode: string;
   demoResult: AuditResult;
+}
+export interface Verification {
+  status: string;
+  score: number;
+  resolved: string[];
+  remaining: string[];
+  introduced: string[];
+  syntax: string;
+  types: string;
+  tests: string;
+  warning: string;
 }

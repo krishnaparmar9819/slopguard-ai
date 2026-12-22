@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "tsx tests/benchmark.ts"
   },
   "dependencies": {
     "@lezer/common": "^1.5.7",
@@ -17,7 +18,8 @@
     "next": "16.5.1",
     "openai": "^7.74.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "typescript": "^5.9.3"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
@@ -27,7 +29,6 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "tailwindcss": "4.3.3",
-    "tsx": "^4.23.16",
-    "typescript": "^5"
+    "tsx": "^4.23.16"
   }
 }
