@@ -7,3 +7,4 @@ Evaluation 18 TP, 15 TN, 3 FN, 0 FP. Dashboard updated. Chrome exposed low contr
 ## Final review
 
 Browser suite, private frame walkthrough, ten-slide deck, synthetic metrics, lifecycle, scripts, Q&A and submission narrative prepared. Release packaging and privacy review follow.
+At 52d0605 the deck and competition copy are committed. Release check uses source from Git, scans archive content, compares all non-document files to the install snapshot and records SHA-256 in the external manifest. Working documentation complete. Push and deployment require separate authorization.
