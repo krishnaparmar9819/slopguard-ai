@@ -13,3 +13,17 @@ Run `npm test` with the lockfile dependencies. The final local development run o
 Each positive requires its designated rule or TS diagnostic. Negative cases reject a named rule (marked !) or all findings when empty. Extra findings outside the designated target do not affect this binary measurement. The six evaluation snippets check presence of any semantic compiler diagnostic (three positive and three negative), all matched on first run. Excluded from the table.
 
 Of 22 changed proposals, 4 (18.2%) passed syntax and types without a blocking verdict. This strict denominator includes unsupported Python type checks and fragmented snippets with unresolved names. No submitted program was executed. Runtime verification rate is unavailable. These small author-curated examples cannot establish general precision, semantic equivalence or production safety.
+
+## Step 06
+
+Same 52 development fixtures in tests/benchmark.ts, 1,763 ms locally. TP 34, TN 18, FP 0, FN 0. Precision, recall and F1 each 1.00 against targeted expectations only. Additional unrelated findings are outside these metrics. Six separate compiler controls passed. No independent corpus measured.
+
+Strict static verification improved from 4/22 (18.2%) to 5/22 (22.7%). One-based fixture review follows.
+
+- 16, 24, 28, 29 passed both runs. 23 introduced a missing process diagnostic. A guarded environment lookup now passes but requires configured runtime credentials.
+- Incomplete corrections or missing context blocked 9 (missing parse argument), 14 (duplicated unresolved run), 15 (hook and run), 17 (raw), 21 (x), 22 (node and value), 33 (foo), 34 (conditions and foo).
+- Ambiguous semantics blocked 19, 20 and 25. Disabling dynamic evaluation or SQL cannot establish equivalent behavior.
+- Unsupported Python type checks limit 26 and 27. Incorrect removal of sole output affects 30 and 31, also Python for 31.
+- Verification limits affect 32 and 35. Removing comments alone leaves no executable evidence.
+
+No uploaded code ran. Static acceptance cannot prove behavior.

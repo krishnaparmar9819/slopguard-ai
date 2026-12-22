@@ -12,3 +12,7 @@ No competition score is estimated. Public GitHub setup, live URL, and any missin
 ## Stage 05 update
 
 Local history and validation now available. Browser review, hosted CI and independent validation remain open.
+
+## Step 06
+
+Local Chrome coverage now available. Hosted CI, public repository and demo URL, independent evaluation, historical settings and external validation remain open. No paid tests.

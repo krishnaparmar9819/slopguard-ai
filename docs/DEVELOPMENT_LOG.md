@@ -14,3 +14,7 @@ Only recorded evidence is included here. Historical timestamps beyond session da
 ## Stage 05 update
 
 5f06c91 introduced lib/analysis, privacy filters, shared types, API changes and fixtures. fb1395b added file navigation, verification UI, print CSS and CI checks.
+
+## Step 06
+
+Guarded environment access removed a new diagnostic. New unresolved imports block application. ZIP extraction stays in browser memory with bounded expansion and CRC checks. Selection rebuilds a draft from adjacent changed lines. Chrome exercised the production server twice.

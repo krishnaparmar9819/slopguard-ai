@@ -42,3 +42,7 @@ npm start
 ```
 
 Lint runs separately. The production build checks TypeScript, prerenders the workspace, and bundles the audit route. Stop the development server first if it is using port 3000.
+
+## Step 06
+
+Open files / ZIP accepts compact UTF-8 projects with unique source basenames. ZIP limits are 512,000 bytes, 64 entries, 420,000 extracted bytes and six source files. Dependencies compares exact package.json versions against package-lock.json packages metadata. Ranges remain unverified. Select changes by diff block before manual edits, then verify again. See [deployment](docs/DEPLOYMENT.md).

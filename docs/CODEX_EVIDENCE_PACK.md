@@ -6,3 +6,7 @@ Supporting documents in this folder expand the same evidence without adding unve
 ## Stage 05 update
 
 Codex inspected the route, isolated analysis, implemented verification and authored fixtures. [Stage 05 record](STEP_05_FINAL_REPORT.md).
+
+## Step 06
+
+Starting at 3957ad1, Codex isolated a compiler regression (a79030b), added project intake and change review (23fb6e1), then automated Chrome and refined responsive styles (a940119). See STEP_06_FINAL_REPORT.md. Historical model and effort settings remain Not Recorded.
