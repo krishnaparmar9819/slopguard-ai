@@ -41,6 +41,9 @@
 *.mkv
 *.MKV
 
+# Keep private evidence packs outside the public source tree
+/CODEX_EVIDENCE_PACK.md
+
 # debug
 npm-debug.log*
 yarn-debug.log*
