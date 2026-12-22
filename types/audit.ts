@@ -49,6 +49,7 @@ export interface AuditResult {
   mode?: string;
   quality?: Record<string,number>;
   imports?: string[];
+  modules?:string[];
   suggestions?:string;
   verification?: Verification;
   isDemoResult?: boolean;

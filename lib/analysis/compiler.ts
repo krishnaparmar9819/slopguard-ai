@@ -81,7 +81,20 @@ export function diagnose(files:Sources, file:string) {
       dependents.push(name.slice(1)+" TS"+diagnostic.code+" "+ts.flattenDiagnosticMessageText(diagnostic.messageText," "));
     }
   }
-  const suggestions=syntax.length?"":structural(unit,program.getTypeChecker(),report);
+  const checker=program.getTypeChecker();
+  const suggestions=syntax.length?"":structural(unit,checker,report);
+  const modules=unit.statements.filter(ts.isImportDeclaration).map(statement=>{
+    const spec=statement.moduleSpecifier;
+    const symbol=checker.getSymbolAtLocation(spec);
+    const local=symbol?.declarations?.some(d=>sources.has(d.getSourceFile().fileName));
+    const line=unit.getLineAndCharacterOfPosition(statement.getStart()).line+1;
+    const end=unit.getLineAndCharacterOfPosition(statement.end).line+1;
+    const problems=issues.filter(i=>i.line!>=line&&i.line!<=end);
+    const status=problems.some(i=>["TS2305","TS2724","TS2614","TS1192"].includes(i.rule??""))?"CONFIRMED INVALID":
+      !local?(spec.getText().slice(1).startsWith(".")?"MISSING DEPENDENCY":"UNVERIFIED"):
+      problems.length?"UNVERIFIED":"CONFIRMED VALID";
+    return spec.getText()+" · "+status;
+  });
   let alternative:string|undefined;
   let strategy="";
   for(const statement of unit.statements){
@@ -100,6 +113,17 @@ export function diagnose(files:Sources, file:string) {
     }
     if(ts.isVariableStatement(statement)&&statement.declarationList.declarations.length===1){
       const decl=statement.declarationList.declarations[0];
+      // Erase only an assertion on a simple, already non-null primitive.
+      if(decl.initializer&&ts.isNonNullExpression(decl.initializer)&&ts.isIdentifier(decl.initializer.expression)){
+        const expression=decl.initializer.expression;
+        const type=checker.getTypeAtLocation(expression);
+        if((type.flags&(ts.TypeFlags.NumberLike|ts.TypeFlags.StringLike|ts.TypeFlags.BooleanLike))&&
+          unit.text.slice(expression.end,decl.initializer.end)==="!"){
+          report("redundant-assertion",expression.end,"Unnecessary non-null assertion","Remove the assertion on this primitive and recheck the inferred type.");
+          alternative=unit.text.slice(0,expression.end)+unit.text.slice(decl.initializer.end);
+          strategy="Remove a redundant non-null assertion";
+        }
+      }
       if(!decl.type||!decl.initializer||!ts.isIdentifier(decl.name)||statement.modifiers?.length)continue;
       const inferred=ts.isStringLiteral(decl.initializer)?"string":ts.isNumericLiteral(decl.initializer)?"number":"";
       if(inferred&&["string","number","any"].includes(decl.type.getText())&&inferred!==decl.type.getText()&&
@@ -109,5 +133,5 @@ export function diagnose(files:Sources, file:string) {
       }
     }
   }
-  return {issues,imports,dependents,suggestions,alternative,strategy};
+  return {issues,imports,modules,dependents,suggestions,alternative,strategy};
 }

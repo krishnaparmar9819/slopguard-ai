@@ -31,10 +31,10 @@ function analyze(files:Sources,file:string,language:SupportedLanguage,extra:Audi
   const suggestions=checks.suggestions||(language==="python"?
     "# pytest review plan\n# Compare normal, empty and boundary inputs with the original implementation.\n# Verify invalid inputs against the documented exception contract.":
     "// Regression plan\n// Compare normal, empty and boundary inputs with the original implementation.\n// Check invalid inputs against the documented error contract.");
-  return {...base,suggestions,alternative:checks.alternative,strategy:checks.strategy,dependents:checks.dependents??[],imports:checks.imports,issues,slopScore,craftGrade:grade(slopScore),quality,
+  return {...base,modules:checks.modules,suggestions,alternative:checks.alternative,strategy:checks.strategy,dependents:checks.dependents??[],imports:checks.imports,issues,slopScore,craftGrade:grade(slopScore),quality,
     metrics:{readability:quality.Readability,maintainability:quality.Maintainability,security:metric(i=>i.category==="Security"),idiomaticCraft:quality.Complexity},
     verdictTitle:issues[0]?.title??"No matching findings",
-    summary:issues.length+" findings in "+file+". Static checks cannot establish runtime correctness."};
+    summary:issues.length+(issues.length===1?" finding in ":" findings in ")+file+". Static checks cannot establish runtime correctness."};
 }
 
 export function verify(files:Sources,file:string,language:SupportedLanguage,proposal?:string,ai?:AuditResult,mode="static"):AuditResult{
@@ -65,12 +65,20 @@ export function verify(files:Sources,file:string,language:SupportedLanguage,prop
     return false;
   });
   const remaining:string[]=[],resolved:string[]=[];
-  const unmatched=[...after.issues];
+  const key=(i:AuditIssue)=>JSON.stringify([i.rule,i.title]);
+  const counts=new Map<string,number>();
+  for(const i of after.issues)counts.set(key(i),(counts.get(key(i))??0)+1);
   for(const i of original.issues){
-    const at=unmatched.findIndex(j=>j.rule===i.rule&&j.title===i.title);
-    if(at<0){if(i.source!=="AI suggested")resolved.push(i.title)}
-    else{remaining.push(i.title);unmatched.splice(at,1)}
+    const n=counts.get(key(i))??0;
+    if(!n){if(i.source!=="AI suggested")resolved.push(i.title)}
+    else{remaining.push(i.title);counts.set(key(i),n-1)}
   }
+  const unmatched=after.issues.filter(i=>{
+    const n=counts.get(key(i))??0;
+    if(!n)return false;
+    counts.set(key(i),n-1);
+    return true;
+  });
   const syntax=after.issues.some(i=>/syntax|parser/.test(i.source??""))?"FAILED":"PASSED";
   const types=language==="python"?"UNSUPPORTED":regressions.length||after.issues.some(i=>i.source==="TypeScript compiler"&&i.severity==="high")?"FAILED":
     after.issues.some(i=>i.source==="Unverified import")?"PARTIALLY VERIFIED":"PASSED";
@@ -82,10 +90,11 @@ export function verify(files:Sources,file:string,language:SupportedLanguage,prop
     changed&&/@ts-(?:nocheck|ignore|expect-error)\b/.test(candidate)?"Review compiler suppressions before applying.":
     changed&&language==="python"?"Python types are unsupported. Test this revision independently.":
     changed&&unknown.length?"Resolve missing imports or declarations and check the draft again.":
-    changed&&syntax==="PASSED"&&types==="PASSED"&&!resolved.length&&!unmatched.length?"This change did not resolve a measured finding.":
+    changed&&ai&&redact(source)!==source?"Sensitive material was masked. Reconcile the original locally before applying.":
+    changed&&syntax==="PASSED"&&types==="PASSED"&&!resolved.length?"This change did not resolve a measured finding.":
     !stripped||stripped.length<files[file].trim().length*.45||/disabled|Bind SQL|Supply credentials/.test(candidate)
     ?"Potential functionality loss. Review removed or disabled behavior.":"";
-  const status=warning||syntax==="FAILED"||types==="FAILED"||unmatched.some(i=>i.severity==="high"||i.source==="Unverified import"||i.source==="TypeScript compiler")?"FAILED":
+  const status=warning||syntax==="FAILED"||types==="FAILED"||unmatched.length?"FAILED":
     candidate===files[file]?"NOT RUN":"PARTIALLY VERIFIED";
   return {...original,mode,isDemoResult:!ai,refactoredCode:candidate,
     summary:ai?ai.summary:original.summary,
@@ -97,7 +106,7 @@ export function verify(files:Sources,file:string,language:SupportedLanguage,prop
   for(const [text,label] of candidates){
     const checked=assess(text);
     const v=checked.verification;
-    const reason=v.warning||v.introduced[0]|| (v.status==="FAILED"?v.evidence[0]:"")||
+    const reason=v.introduced[0]||v.warning|| (v.status==="FAILED"?v.evidence[0]:"")||
       (v.status==="NOT RUN"?"No change needed.":"Review this revision before applying.");
     attempts.push({strategy:label,outcome:v.status,remaining:v.remaining.length,introduced:v.introduced.length,reason});
     selected=checked;

@@ -495,6 +495,8 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
       const argList = children(args).filter((a) => !["(", ")", ","].includes(a.name));
       if (/\bfetch$/.test(name) && argList.length) {
         const options = argList[1];
+        // Never override a caller-owned abort signal or dynamic options.
+        if(options&&(!text(options).startsWith("{")||/signal|\.\.\.|\[/.test(text(options))))continue;
         const signal = "signal: " + controller + ".signal";
         editsInBody.push({
           from: options?.from ?? argList[0].to, to: options?.to ?? argList[0].to,

@@ -16,7 +16,7 @@ export function dependencies(manifest:string,lock:string){
  const result:Record<string,string>={};
  for(const [name,range] of Object.entries({...pkg.dependencies,...pkg.devDependencies})){
   const version=locked?.packages?.["node_modules/"+name]?.version;
-  if(!/^(@[\w.-]+\/)?[\w.-]+$/.test(name))continue;
+  if(!/^(@[\w.-]+\/)?[\w.-]+$/.test(name)||name==="__proto__")continue;
   const exact=/^\d+\.\d+\.\d+$/;
   result[name]=typeof version==="string"&&exact.test(version)?
     version+" · "+(typeof range==="string"&&exact.test(range)?range===version?"Exact match":"Version mismatch":"Range unverified"):"Unverified";
@@ -71,7 +71,7 @@ export async function unzip(buffer:ArrayBuffer){
   }
   check(offset===size&&((~sum)>>>0)===crc);
   files[name]=decoder.decode(out);
-  check(!files[name].includes("\0"));
+  check(!files[name].includes("\0")&&!!files[name].trim());
  }
  check(pos===end);
  const versions=dependencies(files["package.json"],files["package-lock.json"]);

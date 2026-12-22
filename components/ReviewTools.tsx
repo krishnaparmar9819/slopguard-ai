@@ -67,7 +67,7 @@ export function Health({reports,names,versions,jump}:{reports:Record<string,Audi
  <p>Draft types passed {complete}/{rows.length} · unsupported {unsupported} · runtime not run</p>
  {rows.map(n=><section key={n} className="rounded-lg bg-slate-950 p-3">
   <strong>{n} · {reports[n].slopScore}/100</strong>
-  <p className="text-xs text-slate-400">Imports {reports[n].imports?.join(", ")||"none recorded"}</p>
+  <p className="text-xs text-slate-400">Imports {reports[n].modules?.join(", ")||"none recorded"}</p>
   {reports[n].issues.map(i=><button className="block py-1 text-left text-xs text-cyan-200" key={i.id} onClick={e=>{e.currentTarget.closest("details")?.removeAttribute("open");jump(n,i.line??1)}}>{i.lineHint} · {i.title}</button>)}
  </section>)}</>}
  <p>Dependency metadata · {Object.keys(versions).length?"local ZIP only":"Unverified"}</p>

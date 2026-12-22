@@ -143,7 +143,7 @@ async function audit(req: Request) {
     return errorResponse("Enter code to audit.", 400);
   }
   if (
-    (apiKey !== undefined && typeof apiKey !== "string") ||
+    (apiKey !== undefined && (typeof apiKey !== "string"||apiKey.length>512||/[\r\n]/.test(apiKey))) ||
     (language !== undefined && !languages.some((item) => item === language)) ||
     (demoMode !== undefined && typeof demoMode !== "boolean")
   ) {
@@ -167,19 +167,21 @@ async function audit(req: Request) {
   const files={...project,[file]:code};
   if(Object.keys(files).length>6||Object.entries(files).some(([n,v])=>!validFile(n)||typeof v!=="string"||v.includes("\0")||v.length>20000)||
     (typeof candidate==="string"&&(candidate.length>24000||candidate.includes("\0"))))return errorResponse("Unsupported source or file limit exceeded",413);
-  if(file.endsWith(".py")!==(lang==="python"))return errorResponse("Language and file disagree",400);
+  const expected=file.endsWith(".py")?"python":file.endsWith("x")?"react":file.endsWith(".js")?"javascript":"typescript";
+  if(expected!==lang)return errorResponse("Language and file disagree",400);
   const run=(ai?:AuditResult)=>{
     try{return NextResponse.json(verify(files as Record<string,string>,file,lang,candidate,ai,mode),{headers:{"Cache-Control":"no-store"}})}
     catch{return errorResponse("Static checks could not complete. Try a smaller input.",422)}
   };
   if(req.signal.aborted)return errorResponse("Cancelled",499);
   if(mode==="static")return run();
+  if(candidate!==undefined)return errorResponse("Use static mode to verify an edited draft.",400);
   const resolvedKey=apiKey?.trim();
   if(!resolvedKey)return errorResponse("Enter your own API key or switch to Static Analysis.",401);
 
   try {
     const openai = new OpenAI({ apiKey: resolvedKey, timeout: 20000, maxRetries: 0 });
-    const diagnostics=retry?verify(files as Record<string,string>,file,lang).issues.slice(0,8).map(i=>({rule:i.rule,line:i.line,category:i.category})):undefined;
+    const diagnostics=retry?verify(files as Record<string,string>,file,lang,code).issues.slice(0,8).map(i=>({rule:i.rule,line:i.line,category:i.category})):undefined;
     const completion = await openai.chat.completions.create({
       model: "gpt-4o-mini",
       temperature: 0.2,

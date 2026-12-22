@@ -28,6 +28,15 @@ const retry=ts("const a:any=2; export function get(x:any){return x.length+a}");
 assert.equal(retry.verification?.attempts?.length,2);
 assert.equal(retry.verification?.attempts?.[0].outcome,"FAILED");
 assert.equal(retry.verification?.status,"PARTIALLY VERIFIED");
+assert(verify(files,"a.ts","typescript").modules?.some(m=>m.includes("MISSING DEPENDENCY")));
+assert(verify({...files,"a.ts":files["a.ts"].replace("BASE","base")},"a.ts","typescript").modules?.some(m=>m.includes("CONFIRMED VALID")));
+const redundant=ts("const x=3;export const y=x!;");
+assert.equal(redundant.refactoredCode,"const x=3;export const y=x;");
+assert.equal(redundant.verification?.status,"PARTIALLY VERIFIED");
+assert.equal(verify({"a.ts":"export const n:any=1"},"a.ts","typescript","export const n:any=1; console.log(n)").verification?.status,"FAILED");
+const timer=react("declare function useEffect(fn:()=>void, deps:unknown[]):void; function Clock(){useEffect(()=>{setInterval(()=>alert(1),100)},[])}");
+assert.match(timer.refactoredCode,/clearInterval/);
+assert.equal(timer.verification?.syntax,"PASSED");
 async function mock(){
  const old=globalThis.fetch;
  const call=(retry:number)=>POST(new Request("http://localhost/api/audit",{method:"POST",body:JSON.stringify({code:"export const n:any=4",mode:"ai",retry,apiKey:"mock-only"})}));

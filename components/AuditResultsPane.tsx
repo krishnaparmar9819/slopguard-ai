@@ -51,7 +51,7 @@ const action = "inline-flex items-center justify-center gap-1.5 rounded-md borde
 function reportText(result:AuditResult,json=false){
  const safe={...result,suggestions:undefined,refactoredCode:undefined,issues:result.issues.map(({rule,line,category,severity,source,points})=>({rule,line,category,severity,source,points})),
  verification:result.verification&&{...result.verification,unknown:undefined,evidence:undefined,attempts:undefined,warning:result.verification.warning?"Manual review required":"",resolved:result.verification.resolved.length,remaining:result.verification.remaining.length,introduced:result.verification.introduced.length},
- summary:undefined,verdictTitle:undefined,imports:undefined,files:result.files?.map(redact),
+ summary:undefined,verdictTitle:undefined,modules:undefined,imports:undefined,files:result.files?.map(redact),
  limitations:"Server static review. No runtime tests. External packages unverified.",
  scoring:"24 high, 12 medium, 5 low divided by occurrence number, rounded, capped at 100."};
  if(json)return JSON.stringify({product:"SlopGuard AI",...safe},null,2);
@@ -298,7 +298,8 @@ function Report({ result, original, previous, onApply,onVerify,onJump,onRetry,re
         <p className="my-2">High +24, medium +12, low +5. Divide by occurrence number and round. Total capped at 100. Metrics estimate quality from 100 minus related deductions.</p>
         {Object.entries(result.quality??{}).map(([label,value])=><p key={label}>{label} · {value}</p>)}
         {result.issues.map(i=><p key={i.id}>{i.category} · {i.title} +{i.points}</p>)}
-        <p>Imports {result.imports?.join(", ")||"none detected"}. External versions unverified.</p></details>
+        <p>Import checks apply to supplied files only. External versions unverified.</p>
+        {result.modules?.map((m,i)=><p key={i}>{m}</p>)}</details>
         <ActionPlan result={result} onApply={()=>setTab(2)}/>
       </>}
       {tab===1&&<IssueList issues={result.issues} onJump={onJump}/>}
