@@ -1,5 +1,15 @@
 # Deployment record
 
+## Free public demo profile
+
+Use a Render Free web service named slopguard-ai only in a workspace with no payment method, no paid add-ons and sufficient free usage. Stop if the dashboard offers only paid resources. Check current [free limits](https://render.com/docs/free) and [compute plans](https://render.com/docs/compute-plans). Keep automatic deployments off until CI passes. Use Node 24. Set NEXT_PUBLIC_STATIC_ONLY=1 before building and at runtime. Do not configure API keys or import local environment files.
+
+Build with `npm ci && npm run build`. Start with `node --max-old-space-size=320 node_modules/next/dist/bin/next start -H 0.0.0.0 -p $PORT`. Use / for the health check. The heap setting limits V8 old space only. Monitor total memory and CPU. A local run does not predict hosted performance.
+
+Test a separate local build with the same flag using `node scripts/demo-check.mjs` and Chrome. After deployment confirm only Static Analysis appears and repeat the browser audit over HTTPS. Confirm the API refuses AI mode without sending any real credentials. Stop the demo if checks fail or free capacity runs low.
+
+The public demo is anonymous. Only submit public examples. The server accepts JSON, rejects browser requests from other origins, and limits admission to two outstanding audits and a shared burst of 24 with one token restored every two seconds per process. Direct clients can omit Origin. These controls cannot guarantee fair access, isolate hostile compiler workloads or impose a deployment-wide quota. No request-body logging should be enabled. Provider access logs may contain network metadata. For restricted audiences require additional authentication before deployment.
+
 The recorded production build passed and reported static `/` and dynamic `/api/audit` routes. A live deployment URL, hosting account, public repository, and deployment timestamp are Not Recorded.
 
 Local commands are documented in `README.md` and `SUBMISSION_CHECKLIST.md`. Demo mode avoids paid API calls. A public deployment should add access controls and usage limits before setting a server OpenAI key.

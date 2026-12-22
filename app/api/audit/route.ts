@@ -95,10 +95,31 @@ function parseAudit(content: string | null): AuditResult {
 }
 
 function errorResponse(error: string, status: number) {
-  return NextResponse.json({ error }, { status });
+  return NextResponse.json({ error }, { status,headers:{"Cache-Control":"no-store"} });
 }
 
+// Shared per-process budget avoids trusting client IP headers or storing visitor identifiers.
+let tokens=24, lastRefill=Date.now(), active=0;
 export async function POST(req: Request) {
+  if(process.env.NEXT_PUBLIC_STATIC_ONLY!=="1")return audit(req);
+  const origin=req.headers.get("origin");
+  const host=req.headers.get("host")??"";
+  const local=/^(?:127\.0\.0\.1|localhost|\[::1\])(?::\d+)?$/.test(host);
+  if(req.headers.get("sec-fetch-site")==="cross-site"||
+    (origin&&origin!=="https://"+host&&!(local&&origin==="http://"+host)))
+    return errorResponse("Use the demo from its own site.",403);
+  if(req.headers.get("content-type")?.split(";")[0].trim().toLowerCase()!=="application/json")
+    return errorResponse("Send application/json.",415);
+  const now=Date.now();
+  tokens=Math.min(24,tokens+Math.max(0,now-lastRefill)/2000);
+  lastRefill=now;
+  if(tokens<1||active>=2)return errorResponse("Demo busy. Try again shortly.",429);
+  tokens--;
+  active++;
+  try{return await audit(req)}finally{active--}
+}
+
+async function audit(req: Request) {
   let body: unknown;
   try {
     const reader=req.body?.getReader();
@@ -132,6 +153,8 @@ export async function POST(req: Request) {
   if(!isRecord(body))return errorResponse("Invalid request",400);
   const lang=languages.find(l=>l===language)??"typescript";
   const mode=body.mode??(demoMode===false?"ai":"static");
+  if(process.env.NEXT_PUBLIC_STATIC_ONLY==="1"&&(mode!=="static"||apiKey!==undefined))
+    return errorResponse("This demo accepts static analysis only. Do not send credentials.",403);
   if(mode!=="ai"&&mode!=="static"&&mode!=="combined")return errorResponse("Unknown mode",400);
   const file=body.file??("editor."+({typescript:"ts",javascript:"js",react:"tsx",python:"py"})[lang]);
   const project=body.files??{};
@@ -143,7 +166,7 @@ export async function POST(req: Request) {
     (typeof candidate==="string"&&candidate.length>24000))return errorResponse("Unsupported source or file limit exceeded",413);
   if(file.endsWith(".py")!==(lang==="python"))return errorResponse("Language and file disagree",400);
   const run=(ai?:AuditResult)=>{
-    try{return NextResponse.json(verify(files as Record<string,string>,file,lang,candidate,ai,mode))}
+    try{return NextResponse.json(verify(files as Record<string,string>,file,lang,candidate,ai,mode),{headers:{"Cache-Control":"no-store"}})}
     catch{return errorResponse("Static checks could not complete. Try a smaller input.",422)}
   };
   if(req.signal.aborted)return errorResponse("Cancelled",499);

@@ -40,6 +40,12 @@
 *.MOV
 *.mkv
 *.MKV
+*.webm
+*.WEBM
+*.har
+*.zip
+*.bundle
+*SlopGuard_Evidence/
 
 # Keep private evidence packs outside the public source tree
 /CODEX_EVIDENCE_PACK.md

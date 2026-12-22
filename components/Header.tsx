@@ -18,7 +18,8 @@ export default function Header({apiKey,onKeyChange,mode,onMode,onRun,busy}:{
 
         <p className="hidden text-xs text-slate-400 xl:block">Generate Faster. Verify Smarter. Ship with Confidence.</p>
         <select aria-label="Analysis mode" className="ml-auto rounded-lg border border-slate-700 bg-slate-900 p-2 text-sm" value={mode} onChange={e=>onMode(e.target.value)}>
-        <option value="static">Static Analysis · server</option><option value="ai">AI-Assisted Analysis</option><option value="combined">Combined Analysis</option></select>
+        <option value="static">Static Analysis · server</option>
+        {process.env.NEXT_PUBLIC_STATIC_ONLY!=="1"&&<><option value="ai">AI-Assisted Analysis</option><option value="combined">Combined Analysis</option></>}</select>
         {mode!=="static"&&<div className="relative flex w-full items-center sm:w-60 xl:w-64">
           <KeyRound size={15} className="pointer-events-none absolute left-3 text-slate-400" />
           <input aria-label="OpenAI API Key" type={visible ? "text" : "password"} autoComplete="off"
@@ -31,6 +32,7 @@ export default function Header({apiKey,onKeyChange,mode,onMode,onRun,busy}:{
         </div>
 }
         <button disabled={busy} onClick={onRun} className="rounded-lg bg-cyan-300 px-4 py-2 text-sm font-semibold text-slate-950">Run Audit</button>
+        {process.env.NEXT_PUBLIC_STATIC_ONLY==="1"&&<p className="w-full text-xs text-cyan-100">Public demo · Audits send all open files to the server. Use sample or public code only. Remove secrets and personal data first.</p>}
         {mode!=="static"&&<p className="w-full text-right text-xs text-amber-300">Run and Apply send each file to OpenAI using your key. Remove secrets first. Redaction is best effort. Charges may apply.</p>}
       </div></header>
   );
