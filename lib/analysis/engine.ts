@@ -51,7 +51,7 @@ export function verify(files:Sources,file:string,language:SupportedLanguage,prop
   const stripped=candidate.replace(/^\s*(?:\/\/|#).*$/gm,"").trim();
   const warning=!stripped||stripped.length<files[file].trim().length*.45||/disabled|Bind SQL|Supply credentials/.test(candidate)
     ?"Potential functionality loss. Review removed or disabled behavior.":"";
-  const status=warning||syntax==="FAILED"||types==="FAILED"||unmatched.some(i=>i.severity==="high")?"FAILED":
+  const status=warning||syntax==="FAILED"||types==="FAILED"||unmatched.some(i=>i.severity==="high"||i.source==="Unverified import")?"FAILED":
     candidate===files[file]?"NOT RUN":"PARTIALLY VERIFIED";
   return {...original,mode,isDemoResult:!ai,refactoredCode:candidate,
     summary:ai?ai.summary:original.summary,

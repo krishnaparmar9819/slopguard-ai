@@ -345,7 +345,11 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
       const env = (key?.[1] ?? "API_KEY").replace(/([a-z])([A-Z])/g, "$1_$2").replace(/-/g, "_").toUpperCase();
       const value = isPython ? 'os.environ["' + env + '"]'
         : parser === reactParser ? "undefined /* Supply credentials on the server */"
-        : 'process.env["' + env + '"]';
+        : ['(() => {',
+           '  const value = Reflect.get(globalThis, "process")?.env?.["' + env + '"];',
+           '  if (typeof value !== "string" || !value) throw new Error("Missing server credential");',
+           '  return value;',
+           '})()'].join("\n");
       if (isPython) needsEnvironment = true;
       const fallback = node.parent?.name === "BinaryExpression" && /process\.env\.\w+\s*(?:\|\||\?\?)\s*$/.test(prefix);
       if (fallback && node.parent?.firstChild) replace(node.parent, text(node.parent.firstChild), "removed fallback secrets");
