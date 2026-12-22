@@ -2,6 +2,7 @@
 
 import {useEffect,useRef,useState} from "react";
 import {unzip} from "@/lib/project";
+import {Health,Timeline,type Entry} from "@/components/ReviewTools";
 import Header from "@/components/Header";
 import CodeEditorPane from "@/components/CodeEditorPane";
 import AuditResultsPane from "@/components/AuditResultsPane";
@@ -32,7 +33,26 @@ export default function Home(){
  const [undo,setUndo]=useState<Project>();
  const [results,setResults]=useState<Results>({});
  const [previous,setPrevious]=useState<AuditResult>();
- const [history,setHistory]=useState<string[]>([]);
+ const [history,setHistory]=useState<Entry[]>([]);
+ const last=useRef(new Map<string,{series:number;score:number;rules:string[]}>());
+ const ids=useRef({audit:0,series:0});
+ const [aiLog,setLog]=useState<Record<string,string[]>>({});
+ function record(name:string,r:AuditResult){
+  const prior=last.current.get(name);
+  const series=prior?.series??++ids.current.series;
+  const rules=r.issues.map(i=>i.rule??"AI");
+  const rest=[...rules];
+  let fixed=0;
+  for(const rule of prior?.rules??[]){
+   const index=rest.indexOf(rule);
+   if(index===-1)fixed++;else rest.splice(index,1);
+  }
+  last.current.set(name,{series,score:r.slopScore,rules});
+  const entry:Entry={id:++ids.current.audit,series,time:new Date().toISOString(),score:r.slopScore,grade:r.craftGrade,total:rules.length,
+    high:r.issues.filter(i=>i.severity==="high").length,resolved:r.verification?.resolved.length??0,remaining:r.verification?.remaining.length??0,
+    status:r.verification?.status??"NOT RUN",mode:r.mode??"static",delta:prior?r.slopScore-prior.score:undefined,newCount:prior?rest.length:undefined,fixed:prior?fixed:undefined};
+  setHistory(old=>[entry,...old].slice(0,20));
+ }
  const [mode,setMode]=useState("static");
  const [apiKey,setKey]=useState("");
  const [error,setError]=useState("");
@@ -45,33 +65,50 @@ export default function Home(){
  }
  function update(project:Project,name=file,reset=false){
   cancel();setError("");setFiles(project);select(name);setResults({});setPrevious(undefined);
-  if(reset){setVersions({});original.current=project;setUndo(undefined)}
+  setLog({});
+  if(reset){last.current.clear();setVersions({});original.current=project;setUndo(undefined)}
  }
  function example(index:number){
   const e=examples[index],name="example."+ext[e.language];
   update({[name]:e.code},name,true);
   return {name,source:{[name]:e.code}};
  }
- async function run(project=files,name=file,candidate?:string,before?:AuditResult){
+ async function run(project=files,name=file,candidate?:string,before?:AuditResult,retryAI=false){
   if(active.current)return;
+  const selected=retryAI?"ai":candidate!==undefined||before?"static":mode;
+  const prior=aiLog[name]??[];
+  const retry=retryAI?prior.length+1:undefined;
+  if(selected!=="static"){
+   if(!apiKey.trim()){setError("Enter your own API key or switch to Static Analysis.");return}
+   if(retryAI&&(!/^sk-\S{8,}$/.test(apiKey.trim())||prior.length>=3)){setError("Check your key or retry limit.");return}
+   if(!window.confirm("Send the active file (redacted where possible)"+(retryAI?" and rule references":"")+" to OpenAI? This request may cost money."))return;
+  }
   const controller=new AbortController();
   active.current=controller;setError("");setPrevious(before);
-  const selected=candidate===undefined?mode:"static";
+  function logAttempt(outcome:string){
+   if(retryAI)setLog(old=>({...old,[name]:[...prior,outcome]}));
+  }
+  logAttempt("Request started · no completed response");
   const reports:Results={};
   try{
-   for(const key of candidate===undefined?Object.keys(project):[name]){
+   for(const key of candidate===undefined&&selected==="static"?Object.keys(project):[name]){
     setBusy(key);
     const response=await fetch("/api/audit",{method:"POST",headers:{"Content-Type":"application/json"},
      signal:AbortSignal.any([controller.signal,AbortSignal.timeout(30000)]),
-     body:JSON.stringify({code:project[key],file:key,files:project,language:languageOf(key),mode:selected,candidate,
+     body:JSON.stringify({code:project[key],file:key,files:project,language:languageOf(key),mode:selected,candidate,retry,
       apiKey:selected==="static"?undefined:apiKey})});
     const data=await response.json();
     if(controller.signal.aborted)return;
-    if(!response.ok){setError(data.error||"Audit failed");return}
+    if(!response.ok){logAttempt("Failed · "+response.status);setError(data.error||"Audit failed");return}
+    if(retryAI){
+      const v=data.verification;
+      const duplicate=data.refactoredCode===results[name]?.refactoredCode;
+      logAttempt((duplicate?"Repeated draft · ":"")+v.status+" · "+v.remaining.length+" remaining · "+v.introduced.length+" new");
+    }
     reports[key]={...data,analyzedAt:new Date().toISOString(),language:languageOf(key),files:Object.keys(project)};
    }
-   setResults(old=>candidate===undefined?reports:{...old,...reports});
-   setHistory(old=>[new Date().toLocaleTimeString()+" · "+selected+" · "+Object.keys(reports).length+" files · "+reports[name].slopScore+"/100 active",...old].slice(0,10));
+   setResults(old=>candidate===undefined&&selected==="static"?reports:{...old,...reports});
+   record(name,reports[name]);
   }catch(e){if(!controller.signal.aborted)setError(e instanceof DOMException&&e.name==="TimeoutError"?"Audit timed out":"Audit service unavailable")}
   finally{if(active.current===controller){active.current=null;setBusy("")}}
  }
@@ -110,7 +147,7 @@ export default function Home(){
  function jump(line:number){
   const area=document.querySelector<HTMLTextAreaElement>('textarea[aria-label="Code to audit"]');
   if(!area)return;
-  const rows=code.split("\n"),start=rows.slice(0,line-1).reduce((n,s)=>n+s.length+1,0);
+  const rows=area.value.split("\n"),start=rows.slice(0,line-1).reduce((n,s)=>n+s.length+1,0);
   area.focus();area.setSelectionRange(start,start+(rows[line-1]?.length??0));
   area.scrollTop=Math.max(0,(line-4)*parseFloat(getComputedStyle(area).lineHeight));
  }
@@ -127,7 +164,7 @@ export default function Home(){
  <button className={button} onClick={()=>update(original.current,Object.keys(original.current)[0],true)}>Restore original</button>
  <button className={button} onClick={()=>update({"editor.ts":""},"editor.ts",true)}>Clear workspace</button>
  <details className="relative"><summary className="cursor-pointer text-cyan-300">Dependencies</summary>
- <div className="absolute z-30 max-h-64 w-64 overflow-auto rounded-lg border border-slate-700 bg-slate-900 p-3 shadow-xl">
+ <div className="absolute right-0 z-30 max-h-64 w-64 overflow-auto rounded-lg border border-slate-700 bg-slate-900 p-3 shadow-xl">
  <p className="mb-2">Imports · select a file</p>
  {ranked.map(n=><button key={n} className="block w-full truncate py-1 text-left hover:text-cyan-300" onClick={()=>{cancel();select(n);setPrevious(undefined)}}>{n} → {results[n]?.imports?.join(", ")||"No recorded imports"}</button>)}
  <p className="mt-3 text-white">ZIP manifest vs lock</p>
@@ -135,16 +172,20 @@ export default function Home(){
  {!Object.keys(versions).length&&"Unverified"}</div></details>
  <details className="relative"><summary className="cursor-pointer text-cyan-300">Benchmark</summary>
  <div className="absolute right-0 z-30 w-56 rounded-lg border border-slate-700 bg-slate-900 p-4 shadow-xl">
- Recorded development run · 52 fixtures
+ Development · 52 fixtures
  <p className="my-2 text-white">34 TP · 18 TN · 0 FP · 0 FN</p>
  Precision 1.00 · Recall 1.00 · F1 1.00
  <p className="mt-2">Strict static passes · 5/22 original proposals</p>
- <p className="mt-3 border-t border-slate-700 pt-2 text-white">Synthetic evaluation · 36 cases</p>
- <p>18 TP · 15 TN · 0 FP · 3 FN</p>
- <p>Precision 1.00 · Recall 0.86 · F1 0.92</p>
- <p>Median 14.59 ms · 4/5 drafts passed static checks</p>
+ <p className="mt-3 border-t border-slate-700 pt-2 text-white">Regression replay · 36 cases</p>
+ <p>20 TP · 15 TN · 0 FP · 1 FN · F1 0.976</p>
+ <p className="mt-3 text-white">Fresh synthetic · 44 cases</p>
+ <p>23 TP · 18 TN · 0 FP · 3 FN</p>
+ <p>Precision 1.00 · Recall 0.885 · F1 0.939</p>
+ <p>Median 16.64 ms · P95 47.35 ms · 5/6 drafts passed</p>
+ <p>Grouping TS2339 with TS2551 matched 26/26 targets.</p>
  <p className="mt-2 text-cyan-200">Targeted fixtures only. Runtime behavior untested.</p></div></details>
- <details className="relative ml-auto"><summary className="cursor-pointer text-slate-300">History ({history.length})</summary><div className="absolute right-0 z-20 w-64 rounded-lg bg-slate-800 p-3 shadow-xl">{history.map((h,i)=><p className="py-1" key={i}>{h}</p>)}<button className={button} onClick={()=>setHistory([])}>Clear session</button></div></details>
+ <Health reports={results} names={ranked} versions={versions} jump={(n,line)=>{cancel();select(n);setPrevious(undefined);requestAnimationFrame(()=>jump(line))}}/>
+ <Timeline rows={history} clear={()=>{last.current.clear();setHistory([])}}/>
  </div>
  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
  {ranked.map(name=><div key={name} className="flex items-center gap-1"><button className={button+" max-w-52 truncate aria-pressed:border-cyan-400 aria-pressed:text-cyan-300"} aria-pressed={file===name} onClick={()=>{cancel();select(name);setPrevious(undefined)}}>{name} {results[name]&&" · "+results[name].issues.length+" findings"}</button>
@@ -162,10 +203,12 @@ export default function Home(){
  }}/>
  <AuditResultsPane key={file} result={result??null} original={code} previous={previous} isLoading={!!busy}
  onTry={()=>{const sample=example(0);void run(sample.source,sample.name)}}
+ retryLog={aiLog[file]??[]} retryReady={mode!=="static"&&/^sk-\S{8,}$/.test(apiKey.trim())}
+ onRetry={()=>void run(files,file,undefined,undefined,true)}
  onJump={jump} onVerify={value=>run(files,file,value)}
  onApply={value=>{
  if(!result||busy||value!==result.refactoredCode||result.verification?.status!=="PARTIALLY VERIFIED")return;
- const next={...files,[file]:value};setUndo(files);setFiles(next);setResults({});void run(next,file,undefined,result)
+ const next={...files,[file]:value};setLog({});setUndo(files);setFiles(next);setResults({});void run(next,file,undefined,result)
  }}/>
  </div></main></div>
 }

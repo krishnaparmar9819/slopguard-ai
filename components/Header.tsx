@@ -33,7 +33,7 @@ export default function Header({apiKey,onKeyChange,mode,onMode,onRun,busy}:{
 }
         <button disabled={busy} onClick={onRun} className="rounded-lg bg-cyan-300 px-4 py-2 text-sm font-semibold text-slate-950">Run Audit</button>
         {process.env.NEXT_PUBLIC_STATIC_ONLY==="1"&&<p className="w-full text-xs text-cyan-100">Public demo · Audits send all open files to the server. Use sample or public code only. Remove secrets and personal data first.</p>}
-        {mode!=="static"&&<p className="w-full text-right text-xs text-amber-300">Run and Apply send each file to OpenAI using your key. Remove secrets first. Redaction is best effort. Charges may apply.</p>}
+        {mode!=="static"&&<p className="w-full text-right text-xs text-amber-300">Run sends the active file to OpenAI after confirmation. Apply uses static analysis. Remove secrets first. Redaction is best effort. Charges may apply.</p>}
       </div></header>
   );
 }

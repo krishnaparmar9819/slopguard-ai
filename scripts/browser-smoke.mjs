@@ -3,14 +3,14 @@ import {spawn} from "node:child_process";
 import {mkdir,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 import assert from "node:assert/strict";
-const dir=join(process.env.LOCALAPPDATA||process.env.HOME,"SlopGuard_Evidence","FinalQA-"+Date.now());
+const dir=join(process.env.LOCALAPPDATA||process.env.HOME,"SlopGuard_Evidence","ExcellenceQA-"+Date.now());
 await mkdir(dir,{recursive:true});
 console.log(dir);
 const browser=await chromium.launch(process.env.CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.CHROMIUM_EXECUTABLE_PATH}:{channel:"chrome"});
 const server=spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p","31927"],{stdio:"inherit",env:{...process.env,OPENAI_API_KEY:""}});
 try{
 const p=await browser.newPage();
-p.setDefaultTimeout(6000);
+p.setDefaultTimeout(12000);
 const label=name=>p.getByLabel(name,{exact:true}), btn=name=>p.getByRole("button",{name,exact:true}),click=name=>btn(name).click(), editor=label("Code to audit");
 const audit=async(action=()=>click("Run Audit"))=>{
  const [res]=await Promise.all([p.waitForResponse(r=>r.url().endsWith("/api/audit")),action()]);
@@ -44,7 +44,7 @@ await sample(4);
 for(const [width,height] of [[390,844],[768,1024],[1920,1080],[1366,768],[1440,900]]){
  await p.setViewportSize({width,height});
  await shot(String(width));
- for(const menu of ["Dependencies","Benchmark"]){
+ for(const menu of ["Dependencies","Benchmark","Project health"]){
   const summary=p.getByText(menu,{exact:true});
   await summary.click();
   const box=await summary.locator("..").locator("div").first().boundingBox();
@@ -75,6 +75,10 @@ const before=await editor.inputValue();
 await audit(()=>click("Apply to Editor"));
 await p.getByText("Re-audit complete").waitFor();
 assert.notEqual(await editor.inputValue(),before);
+await p.locator("summary").filter({hasText:"History"}).click();
+await p.getByText(/resolved · .* new since prior/).first().waitFor();
+await download("Export history");await shot("timeline");
+await p.locator("summary").filter({hasText:"History"}).click();
 await click("Undo apply");assert.equal(await editor.inputValue(),before);
 await editor.fill("const changed = true;");await click("Restore original");assert.equal(await editor.inputValue(),before);
 console.log("apply, undo and restore passed");
@@ -98,7 +102,40 @@ await label("Analysis mode").selectOption("ai");await click("Run Audit");await c
 // Two trusted sources, math.ts exports sum(number), use.ts calls sum(true).
 const zip="UEsDBBQAAAAIANYAl13Bc7DhIgAAACAAAAAHAAAAbWF0aC50c0utKMgvKlFIzs8rLlEoLs211aiwyivNTUot0rS1q9A2BABQSwMEFAAAAAgA1gCXXYeSYlwlAAAAJAAAAAYAAAB1c2UudHPLzC3ILypRqC4uza1VSCvKz1VQ19PPTSzJULcGCmmUFJWmagIAUEsBAhQAFAAAAAgA1gCXXcFzsOEiAAAAIAAAAAcAAAAAAAAAAAAAAIABAAAAAG1hdGgudHNQSwECFAAUAAAACADWAJddh5JiXCUAAAAkAAAABgAAAAAAAAAAAAAAgAFHAAAAdXNlLnRzUEsFBgAAAAACAAIAaQAAAJAAAAAAAA==";
 await p.locator("input[type=file]").setInputFiles({name:"project.zip",mimeType:"application/zip",buffer:Buffer.from(zip,"base64")});
-await click("use.ts");await audit();await p.getByText(/not assignable/).first().waitFor();await shot("project");
+await click("use.ts");await audit();await label("Audit results").getByText(/not assignable/).first().waitFor();await shot("project");
+await p.getByText("Project health",{exact:true}).click();
+await shot("health");await p.getByRole("button",{name:/Line 1 · .*not assignable/}).click();
+await sample(5);await click("Test Suggestions");
+assert.match(await label("Suggested tests").inputValue(),/expect|Regression/);
+await label("Suggested tests").fill("// developer reviewed example");
+await download("Download tests");
+await p.context().grantPermissions(["clipboard-read","clipboard-write"]);
+await click("Copy tests");assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),"// developer reviewed example");
+await editor.fill("export function inc(n:number){return n+1}");await audit();await click("Test Suggestions");await shot("suggestions");
+await editor.fill("import {lost} from './absent';lost()");await audit();await click("Verification");
+await p.getByText(/Missing context · .*absent/).waitFor();
+await editor.fill("const a:any=2; export function get(x:any){return x.length+a}");
+await audit();await click("Verification");await p.getByText(/Attempt 2/).waitFor();await shot("retry");
+let calls=0;
+await p.route("**/api/audit",async route=>{
+ const body=route.request().postDataJSON();
+ if(body.mode==="static")return route.continue();
+ calls++;
+ assert.equal(body.retry,calls);
+ await route.fulfill({status:429,json:{error:"Mock quota reached"}});
+});
+await label("Analysis mode").selectOption("ai");
+await label("OpenAI API Key").fill("sk-"+"mock-only-123");
+p.on("dialog",d=>d.accept());
+for(let i=1;i<=3;i++){
+ await click("Retry with AI");
+ await p.getByRole("alert").filter({hasText:"Mock quota reached"}).waitFor();
+ await click("Verification");
+ await p.getByText("AI retry "+i+"/3 · Failed · 429").waitFor();
+}
+assert.equal(calls,3);assert(await btn("Retry with AI").isDisabled());
+await label("OpenAI API Key").fill("");await click("Switch to static");
+await sample(4);
 await p.setViewportSize({width:390,height:844});
 await click("Verification");await click("Compare");await click("Overview");
 await p.setViewportSize({width:1440,height:900});

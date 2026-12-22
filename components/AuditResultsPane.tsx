@@ -5,6 +5,7 @@ import {
   ArrowLeft, ArrowRight, Atom, ChartNoAxesColumn, Check, Copy, Download,
   Ghost, Layers3, Lightbulb, ListChecks, MessageSquareOff, ShieldAlert, ShieldCheck,
 } from "lucide-react";
+import {Suggestions,Explanation} from "./ReviewTools";
 import {revisions} from "@/lib/project";
 import {redact} from "@/lib/privacy";
 import type { AuditIssue, AuditMetrics, AuditResult, CraftGrade, Severity } from "@/types/audit";
@@ -14,6 +15,9 @@ interface ResultsProps {
   previous?: Pick<AuditResult, "slopScore" | "craftGrade">;
   original: string;
   isLoading: boolean;
+  onRetry:()=>void;
+  retryReady:boolean;
+  retryLog:string[];
   onVerify:(value:string)=>void;
   onJump:(line:number)=>void;
   onTry: () => void;
@@ -45,8 +49,8 @@ const severityColors: Record<Severity, string> = {
 const action = "inline-flex items-center justify-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-3 py-2 text-xs font-medium text-slate-200 hover:bg-white/10";
 
 function reportText(result:AuditResult,json=false){
- const safe={...result,refactoredCode:undefined,issues:result.issues.map(({rule,line,category,severity,source,points})=>({rule,line,category,severity,source,points})),
- verification:result.verification&&{...result.verification,warning:result.verification.warning?"Manual review required":"",resolved:result.verification.resolved.length,remaining:result.verification.remaining.length,introduced:result.verification.introduced.length},
+ const safe={...result,suggestions:undefined,refactoredCode:undefined,issues:result.issues.map(({rule,line,category,severity,source,points})=>({rule,line,category,severity,source,points})),
+ verification:result.verification&&{...result.verification,unknown:undefined,evidence:undefined,attempts:undefined,warning:result.verification.warning?"Manual review required":"",resolved:result.verification.resolved.length,remaining:result.verification.remaining.length,introduced:result.verification.introduced.length},
  summary:undefined,verdictTitle:undefined,imports:undefined,files:result.files?.map(redact),
  limitations:"Server static review. No runtime tests. External packages unverified.",
  scoring:"24 high, 12 medium, 5 low divided by occurrence number, rounded, capped at 100."};
@@ -199,7 +203,7 @@ function IssueList({ issues,onJump }: { issues: AuditIssue[] } & Pick<ResultsPro
             <button className="ml-auto font-mono text-cyan-300" onClick={()=>onJump(issue.line??1)}>{issue.lineHint} ↗</button>
           </div>
           <h4 className="font-bold">{issue.title}</h4>
-          <details><summary className="cursor-pointer text-xs text-slate-400">{issue.source} · {issue.rule} · +{issue.points}</summary>{issue.explanation}<pre className="overflow-auto">{issue.excerpt}</pre></details>
+          <details><summary className="cursor-pointer text-xs text-slate-400">{issue.source} · {issue.classification} · {issue.rule} {issue.semantic!==issue.rule?issue.semantic:""} · +{issue.points}</summary>{issue.explanation}<pre className="overflow-auto">{issue.excerpt}</pre></details>
           <button className="text-xs text-cyan-300" onClick={async()=>{try{await navigator.clipboard.writeText(issue.fixSuggestion);notify("Suggestion copied")}catch{notify("Clipboard unavailable")}}}>Copy suggestion</button>
           <div className="mt-3 rounded-lg border border-emerald-500/30 bg-emerald-950/20 p-3 text-emerald-200">
             <strong className="mb-1 flex items-center gap-1.5 text-xs text-emerald-300"><Lightbulb size={14} />Recommended Improvement:</strong>
@@ -261,7 +265,7 @@ function Comparison({ original, cleaned }: { original: string; cleaned: string }
   );
 }
 
-function Report({ result, original, previous, onApply,onVerify,onJump }: Pick<ResultsProps, "original" | "previous" | "onApply" | "onVerify" | "onJump"> & { result: AuditResult }) {
+function Report({ result, original, previous, onApply,onVerify,onJump,onRetry,retryLog,retryReady }: Pick<ResultsProps, "original" | "previous" | "onApply" | "onVerify" | "onJump" | "onRetry" | "retryReady" | "retryLog"> & { result: AuditResult }) {
   const [tab, setTab] = useState(0);
   const [excluded,setExcluded]=useState<number[]>([]);
   const [draft,edit]=useState(result.refactoredCode);
@@ -285,7 +289,7 @@ function Report({ result, original, previous, onApply,onVerify,onJump }: Pick<Re
         <p className="mt-1 text-slate-400">Runtime tests {v.tests} · {result.mode} review</p>
       </section>}
       <nav aria-label="Audit views" className="my-4 flex flex-wrap gap-x-4 gap-y-2 border-b border-white/10 text-xs font-medium">
-        {["Overview","Findings ("+result.issues.length+")","Proposed Fixes","Verification","Compare","Report"].map((label,i)=>
+        {["Overview","Findings ("+result.issues.length+")","Proposed Fixes","Verification","Compare","Report","Test Suggestions"].map((label,i)=>
         <button key={label} aria-pressed={tab===i} onClick={()=>setTab(i)} className="border-b-2 border-transparent pb-2 text-slate-400 aria-pressed:border-cyan-300 aria-pressed:text-cyan-300">{label}</button>)}
       </nav>
       {tab===0&&<>
@@ -317,17 +321,25 @@ function Report({ result, original, previous, onApply,onVerify,onJump }: Pick<Re
         <CleanCode code={draft} onApply={onApply} allowed={allowed&&reviewed}/>
       </div>}
       {tab===3&&v&&<div className="space-y-3 text-sm"><p>Score improvement {result.slopScore-v.score} points</p>
-        <p>Syntax {v.syntax} · Types {v.types} · Runtime tests {v.tests}</p>
+        <p>Syntax <span className={v.syntax==="PASSED"?"text-emerald-300":"text-rose-200"}>{v.syntax}</span> · Types <span className={v.types==="PASSED"?"text-emerald-300":"text-amber-200"}>{v.types}</span> · Runtime tests {v.tests}</p>
+        <Explanation v={v} result={result}/>
+        {process.env.NEXT_PUBLIC_STATIC_ONLY!=="1"&&<div className="space-y-2">
+         <p className="text-xs text-slate-300">Each retry sends the redacted active file and rule references. Charges may apply. Select AI mode and enter your key. Maximum three retries per revision.</p>
+         <button className={action} disabled={!retryReady||retryLog.length>=3} onClick={onRetry}>Retry with AI</button>
+         {retryLog.map((entry,i)=><p key={i}>AI retry {i+1}/3 · {entry}</p>)}
+         {retryLog.length>=3&&<p>Retry limit reached. Review manually.</p>}
+        </div>}
         <p>Static review only. Check behavior with trusted tests before merging.</p>
         <p className="text-amber-300">{v.warning} Runtime behavior, external packages and AI suggestions are unverified.</p>
         {Object.entries({Resolved:v.resolved,Remaining:v.remaining,New:v.introduced}).map(([label,list])=><section key={label}><h3 className="font-semibold">{label} ({list.length})</h3>{list.map((s,i)=><p key={i}>{s}</p>)}</section>)}</div>}
+      {tab===6&&<Suggestions result={result}/>}
       {tab===4&&<Comparison original={original} cleaned={draft}/>}
       {tab===5&&<div id="print-report"><button className={action} onClick={()=>exportReport(result,true)}>Export JSON</button> <button className={action} onClick={()=>window.print()}>Print / Save PDF</button><pre className="mt-4 whitespace-pre-wrap text-xs">{reportText(result)}</pre></div>}
     </div>
   );
 }
 
-export default function AuditResultsPane({ result, original, previous, isLoading, onTry, onApply,onVerify,onJump }: ResultsProps) {
+export default function AuditResultsPane({ result, original, previous, isLoading, onTry, onApply,onVerify,onJump,onRetry,retryLog,retryReady }: ResultsProps) {
   return (
     <section aria-label="Audit results" aria-busy={isLoading} className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#10141d]">
       <div className="flex min-h-15 shrink-0 flex-wrap items-center gap-2 border-b border-white/10 px-3 py-2 sm:px-5">
@@ -356,7 +368,7 @@ export default function AuditResultsPane({ result, original, previous, isLoading
               </div>
             ))}
           </div>
-        ) : result ? <Report onVerify={onVerify} onJump={onJump} result={result} original={original} previous={previous} onApply={onApply} /> : <EmptyState onTry={onTry} />}
+        ) : result ? <Report onRetry={onRetry} retryLog={retryLog} retryReady={retryReady} onVerify={onVerify} onJump={onJump} result={result} original={original} previous={previous} onApply={onApply} /> : <EmptyState onTry={onTry} />}
       </div>
     </section>
   );

@@ -62,3 +62,13 @@ body {
   #print-report { position: absolute; inset: 0; }
   #print-report button { display: none; }
 }
+
+@media screen {
+  main details.relative[open] { z-index: 45; }
+  main details.relative > div { overscroll-behavior: contain; }
+  @media (max-width: 1199px) {
+    main > div:has(> details) { position: relative; }
+    main details.relative { position: static; }
+    main details.relative > div { inset: 100% 0 auto; width: 100%; max-width: 100%; }
+  }
+}
