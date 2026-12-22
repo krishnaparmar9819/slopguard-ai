@@ -1,6 +1,7 @@
 # SlopGuard AI
 
-**One line**  
+## One line
+
 Check whether an AI-generated change fixes the reported problem before applying it.
 
 ## 50 words
