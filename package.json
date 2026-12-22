@@ -7,12 +7,13 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx tests/benchmark.ts"
+    "test": "tsx tests/benchmark.ts && tsx tests/project.ts"
   },
   "dependencies": {
     "@lezer/common": "^1.5.7",
     "@lezer/javascript": "^1.5.8",
     "@lezer/python": "^1.1.22",
+    "diff": "^9.0.0",
     "geist": "^1.10.0",
     "lucide-react": "^1.92.0",
     "next": "16.5.1",
@@ -28,6 +29,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "playwright-core": "^1.66.1",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.16"
   }

@@ -1,3 +1,4 @@
 # Step 06
 
 Clean starting point 3957ad1. Replayed the 22 changed proposals. Cases 16, 24, 28 and 29 passed. Case 23 introduced an ambient Node reference. Switched to a checked runtime lookup and blocked new unresolved imports. Next verify selection, ZIP and browser interactions.
+Selection, ZIP, dependency and benchmark panels implemented. npm test passed including new project checks. Strict passes 5/22. Browser checks pending.

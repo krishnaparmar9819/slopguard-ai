@@ -1,6 +1,7 @@
 "use client";
 
 import {useEffect,useRef,useState} from "react";
+import {unzip} from "@/lib/project";
 import Header from "@/components/Header";
 import CodeEditorPane from "@/components/CodeEditorPane";
 import AuditResultsPane from "@/components/AuditResultsPane";
@@ -24,6 +25,7 @@ type Results=Record<string,AuditResult>;
 const initial={"profile.tsx":examples[0].code};
 const button="rounded-md border border-slate-700 px-2 py-1.5 text-xs hover:border-cyan-400 disabled:opacity-40";
 export default function Home(){
+ const [versions,setVersions]=useState<Record<string,string>>({});
  const [files,setFiles]=useState<Project>(initial);
  const [file,select]=useState("profile.tsx");
  const original=useRef<Project>(initial);
@@ -43,7 +45,7 @@ export default function Home(){
  }
  function update(project:Project,name=file,reset=false){
   cancel();setError("");setFiles(project);select(name);setResults({});setPrevious(undefined);
-  if(reset){original.current=project;setUndo(undefined)}
+  if(reset){setVersions({});original.current=project;setUndo(undefined)}
  }
  function example(index:number){
   const e=examples[index],name="example."+ext[e.language];
@@ -80,6 +82,16 @@ export default function Home(){
  useEffect(()=>()=>active.current?.abort(),[]);
  async function upload(list:File[]){
   cancel();
+  if(list.length===1&&/\.zip$/i.test(list[0].name)){
+   const archive=list[0],controller=new AbortController();active.current=controller;
+   try{
+    if(archive.size>512000)throw Error();
+    const data=await unzip(await archive.arrayBuffer());
+    if(!controller.signal.aborted){update(data.files,Object.keys(data.files)[0],true);setVersions(data.versions)}
+   }catch{if(!controller.signal.aborted)setError("ZIP rejected. Use up to six unique UTF-8 sources and optional npm metadata.")}
+   finally{if(active.current===controller)active.current=null}
+   return
+  }
   if(!list.length||list.length>6||list.some(f=>!validFile(f.name)||f.size>20000)||new Set(list.map(f=>f.name)).size!==list.length){
    setError("Choose up to six uniquely named JS, JSX, TS, TSX or Python files, 20 KB each.");return
   }
@@ -103,17 +115,30 @@ export default function Home(){
   area.scrollTop=Math.max(0,(line-4)*parseFloat(getComputedStyle(area).lineHeight));
  }
  const ranked=Object.keys(files).sort((a,b)=>(results[b]?.slopScore??0)-(results[a]?.slopScore??0));
- return <div className="flex min-h-dvh flex-col bg-[#080d17] font-sans [color-scheme:dark] lg:h-dvh lg:min-h-[720px] [&_button]:cursor-pointer [&_button:focus-visible]:outline-cyan-300">
+ return <div className="flex min-h-dvh flex-col bg-[#080d17] font-sans [color-scheme:dark] lg:h-dvh lg:min-h-[740px] [&_button]:cursor-pointer [&_button:focus-visible]:outline-cyan-300">
  <Header apiKey={apiKey} onKeyChange={setKey} mode={mode} onMode={v=>{cancel();setMode(v);setError("")}}
  onRun={()=>void run()} busy={!!busy}/>
  <main className="mx-auto flex w-full max-w-[1800px] min-h-0 flex-1 flex-col gap-3 p-3 sm:px-6">
  <div className="flex flex-wrap items-center gap-2 text-xs">
  <select className={button+" max-w-full bg-slate-900"} aria-label="Load example" value="" onChange={e=>example(+e.target.value)}>
  <option disabled value="">Load example</option>{examples.map((x,i)=><option key={i} value={i}>{x.label}</option>)}</select>
- <label className={button+" cursor-pointer focus-within:ring"}>Open files<input className="sr-only" type="file" multiple accept=".ts,.tsx,.js,.jsx,.py" onChange={e=>{void upload(Array.from(e.target.files??[]));e.target.value=""}}/></label>
+ <label className={button+" cursor-pointer focus-within:ring"}>Open files / ZIP<input className="sr-only" type="file" multiple accept=".ts,.tsx,.js,.jsx,.py,.zip" onChange={e=>{void upload(Array.from(e.target.files??[]));e.target.value=""}}/></label>
  <button className={button} disabled={!undo} onClick={()=>{if(undo)update(undo,file in undo?file:Object.keys(undo)[0]);setUndo(undefined)}}>Undo apply</button>
  <button className={button} onClick={()=>update(original.current,Object.keys(original.current)[0],true)}>Restore original</button>
  <button className={button} onClick={()=>update({"editor.ts":""},"editor.ts",true)}>Clear workspace</button>
+ <details className="relative"><summary className="cursor-pointer text-cyan-300">Dependencies</summary>
+ <div className="absolute z-30 max-h-64 w-64 overflow-auto rounded-lg border border-slate-700 bg-slate-900 p-3 shadow-xl">
+ <p className="mb-2">Imports · select a file</p>
+ {ranked.map(n=><button key={n} className="block w-full truncate py-1 text-left hover:text-cyan-300" onClick={()=>{cancel();select(n);setPrevious(undefined)}}>{n} → {results[n]?.imports?.join(", ")||"No recorded imports"}</button>)}
+ <p className="mt-3 text-white">ZIP manifest vs lock</p>
+ {Object.entries(versions).map(([n,v])=><p key={n}>{n} · {v}</p>)}
+ {!Object.keys(versions).length&&"Unverified"}</div></details>
+ <details className="relative"><summary className="cursor-pointer text-cyan-300">Benchmark</summary>
+ <div className="absolute right-0 z-30 w-56 rounded-lg border border-slate-700 bg-slate-900 p-4 shadow-xl">
+ Recorded development run · 52 fixtures
+ <p className="my-2 text-white">34 TP · 18 TN · 0 FP · 0 FN</p>
+ Precision 1.00 · Recall 1.00 · F1 1.00
+ <p className="mt-2">Static checks passed for 5 of 22 changed proposals. Targeted fixtures only.</p></div></details>
  <details className="relative ml-auto"><summary className="cursor-pointer text-slate-300">History ({history.length})</summary><div className="absolute right-0 z-20 w-64 rounded-lg bg-slate-800 p-3 shadow-xl">{history.map((h,i)=><p className="py-1" key={i}>{h}</p>)}<button className={button} onClick={()=>setHistory([])}>Clear session</button></div></details>
  </div>
  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">

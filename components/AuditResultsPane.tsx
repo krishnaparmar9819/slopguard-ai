@@ -5,6 +5,7 @@ import {
   ArrowLeft, ArrowRight, Atom, ChartNoAxesColumn, Check, Copy, Download,
   Ghost, Layers3, Lightbulb, ListChecks, MessageSquareOff, ShieldAlert, ShieldCheck,
 } from "lucide-react";
+import {revisions} from "@/lib/project";
 import {redact} from "@/lib/privacy";
 import type { AuditIssue, AuditMetrics, AuditResult, CraftGrade, Severity } from "@/types/audit";
 
@@ -262,8 +263,10 @@ function Comparison({ original, cleaned }: { original: string; cleaned: string }
 
 function Report({ result, original, previous, onApply,onVerify,onJump }: Pick<ResultsProps, "original" | "previous" | "onApply" | "onVerify" | "onJump"> & { result: AuditResult }) {
   const [tab, setTab] = useState(0);
+  const [excluded,setExcluded]=useState<number[]>([]);
   const [draft,edit]=useState(result.refactoredCode);
   const v=result.verification;
+  const changes=tab===2||tab===4?revisions(original,result.refactoredCode):[];
   const allowed=v?.status==="PARTIALLY VERIFIED"&&draft===result.refactoredCode;
   const [reviewed,review]=useState(false);
   return (
@@ -297,6 +300,16 @@ function Report({ result, original, previous, onApply,onVerify,onJump }: Pick<Re
       {tab===1&&<IssueList issues={result.issues} onJump={onJump}/>}
       {tab===2&&<div className="space-y-3 text-sm">
         <p>Edit the proposal to keep selected changes. Verify any edits before applying.</p>
+        {changes.map((change,i)=>change.fixed?null:<label key={i} className="block rounded-lg border border-slate-700 p-3">
+          <input type="checkbox" checked={!excluded.includes(i)} onChange={e=>{
+            const next=e.target.checked?excluded.filter(n=>n!==i):[...excluded,i];
+            setExcluded(next);review(false);
+            edit(changes.map((c,j)=>next.includes(j)?c.old:c.next).join(""));
+          }}/> Include change {i+1}
+          {change.old&&<pre className="overflow-auto bg-rose-400/5 p-2 text-xs text-rose-200">− {change.old}</pre>}
+          {change.next&&<pre className="overflow-auto bg-emerald-400/5 p-2 text-xs text-emerald-200">+ {change.next}</pre>}
+        </label>)}
+        <p className="text-xs text-slate-400">Changing selection rebuilds the draft and replaces manual edits.</p>
         <textarea className="h-56 w-full rounded-lg bg-black/30 p-3 font-mono text-xs" aria-label="Proposed revision" value={draft} onChange={e=>{edit(e.target.value);review(false)}}/>
         <button className={action} disabled={!draft.trim()} onClick={()=>onVerify(draft)}>Verify candidate</button>
         <label className="block"><input type="checkbox" checked={reviewed} onChange={e=>review(e.target.checked)}/> I reviewed this revision</label>
