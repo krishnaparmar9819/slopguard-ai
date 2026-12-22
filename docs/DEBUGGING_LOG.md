@@ -8,3 +8,7 @@
 ## Stage 05 update
 
 Fixed missing NextResponse import, diagnostic comparison typing and an unused import after scanner extraction. Browser sandbox failed during startup.
+
+## Final review
+
+An effect draft added another missing run diagnostic. Conservative withholding eliminated it. Consumer TS2345 now blocks incompatible revisions. Browser geometry alone missed dark text on navy. Corrected default foreground, added both system preference checks and reviewed screenshots from the rebuilt app.

@@ -46,3 +46,11 @@ Lint runs separately. The production build checks TypeScript, prerenders the wor
 ## Step 06
 
 Open files / ZIP accepts compact UTF-8 projects with unique source basenames. ZIP limits are 512,000 bytes, 64 entries, 420,000 extracted bytes and six source files. Dependencies compares exact package.json versions against package-lock.json packages metadata. Ranges remain unverified. Select changes by diff block before manual edits, then verify again. See [deployment](docs/DEPLOYMENT.md).
+
+## Final review
+
+## Reproduce the final checks
+
+With Node 24 run npm ci, npx tsc --noEmit, npm run lint -- --max-warnings=0, npm test, npm run evaluate and node scripts/check-installed.mjs. Run npm run build then npm start for local production. The separate command node scripts/browser-smoke.mjs launches a temporary production instance on port 31927 and requires Chrome.
+
+The separate synthetic evaluation matched 18/21 targets with 0/15 clean controls flagged. Strict verification still accepts 5/22 original proposals. [Verification analysis](docs/FIX_VERIFICATION_ANALYSIS.md) · [Lifecycle](docs/FINAL_LIFECYCLE.md) · [Current status](docs/FINAL_COMPLETION_REPORT.md).

@@ -15,3 +15,7 @@ Official workshop stage naming was not independently available, so this mapping 
 ## Stage 05 update
 
 [Report](STEP_05_FINAL_REPORT.md) · [Benchmark](BENCHMARK_RESULTS.md) · [Demo](DEMO_SCRIPT.md)
+
+## Final review
+
+Start with [current lifecycle](FINAL_LIFECYCLE.md), [final report](FINAL_COMPLETION_REPORT.md), [original 22](FIX_VERIFICATION_ANALYSIS.md), [metrics](BENCHMARK_RESULTS.md) and [testing](TEST_REPORT.md). The competition package holds slides, narration, questions and submission copy.

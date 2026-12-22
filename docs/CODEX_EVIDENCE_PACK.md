@@ -10,3 +10,7 @@ Codex inspected the route, isolated analysis, implemented verification and autho
 ## Step 06
 
 Starting at 3957ad1, Codex isolated a compiler regression (a79030b), added project intake and change review (23fb6e1), then automated Chrome and refined responsive styles (a940119). See STEP_06_FINAL_REPORT.md. Historical model and effort settings remain Not Recorded.
+
+## Final review
+
+See [eight-stage record](FINAL_LIFECYCLE.md), [case review](FIX_VERIFICATION_ANALYSIS.md) and [test report](TEST_REPORT.md). The final brief required keeping hard cases and public approval gates. Codex committed expectations before measuring, checked callers and reran Chrome after correcting contrast. No historical prompts reconstructed.

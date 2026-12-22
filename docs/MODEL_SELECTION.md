@@ -20,3 +20,7 @@ Evidence paths:
 ## Stage 05 update
 
 Exact historical model, effort and selection rationale remain Not Recorded. The runtime API configuration is separate from development model evidence.
+
+## Final review
+
+The final work used Codex as a single agent. Exact user-selected model variant, historical selection reasons and effort levels remain Not Recorded. Compiler review addressed cross-file semantics, while deterministic fixtures verified concrete expectations. The SDK path used mocked responses only.

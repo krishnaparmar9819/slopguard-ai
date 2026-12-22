@@ -16,3 +16,7 @@ Local history and validation now available. Browser review, hosted CI and indepe
 ## Step 06
 
 Local Chrome coverage now available. Hosted CI, public repository and demo URL, independent evaluation, historical settings and external validation remain open. No paid tests.
+
+## Final review
+
+Synthetic evaluation and an actual Chrome demonstration are now available. External validation, model history, approved public release, hosted checks, live URL and narrated submission remain open. The remote main branch was reachable at 1f35df4.

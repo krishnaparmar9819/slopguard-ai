@@ -24,3 +24,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Keep API keys in React state or server environment variables. Never place credentials, private recordings, or private conversation text in public evidence.
 - Maintain evidence documents under `docs/` and preserve original recordings separately. Record only verifiable work, results, timestamps, and model settings. Mark missing facts `Not Recorded`.
 - Review `.gitignore` before commits. Use meaningful commits for actual changes, keep `main` as the default branch, and never rewrite existing history.
+
+## Final review
+
+Keep the 22 original proposal positions intact. Run npm run evaluate separately from development checks and report any tuning. Never execute uploads. Run node scripts/check-installed.mjs only against trusted project dependencies. Use local Chrome after a production build for scripts/browser-smoke.mjs. Keep captures outside Git.

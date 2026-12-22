@@ -27,3 +27,9 @@ Strict static verification improved from 4/22 (18.2%) to 5/22 (22.7%). One-based
 - Verification limits affect 32 and 35. Removing comments alone leaves no executable evidence.
 
 No uploaded code ran. Static acceptance cannot prove behavior.
+
+## Final review
+
+At 7cbaab2, npm test recorded 52 development cases, 34 TP, 18 TN, 0 FP and 0 FN. Target precision, recall and F1 each 1.00. Median 12.71 ms, total 1,575 ms. Six compiler controls passed separately. Strict passes 5/22 original or 5/7 still generated. Three original cases lack typing. See [case analysis](FIX_VERIFICATION_ANALYSIS.md).
+
+Separate internal synthetic evaluation frozen at b3c7c90 and first run after 7cbaab2 via npm run evaluate. 36 cases, TP 18, TN 15, FP 0, FN 3. Precision 1.000, recall 0.857, F1 0.923, median 14.59 ms. Four of five generated drafts met strict static checks. Six Python type checks unsupported. Case 19 returned TS2551 instead of TS2339. Cases 26 and 32 missed render updates and duplicate bodies. No tuning followed. A positive expects the specified rule and ignores other findings. Clean evaluation controls count any finding. Development exclusions check only the named rule. Measurements include local compiler initialization and vary across runs.

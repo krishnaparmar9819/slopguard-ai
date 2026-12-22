@@ -18,3 +18,7 @@ Only recorded evidence is included here. Historical timestamps beyond session da
 ## Step 06
 
 Guarded environment access removed a new diagnostic. New unresolved imports block application. ZIP extraction stays in browser memory with bounded expansion and CRC checks. Selection rebuilds a draft from adjacent changed lines. Chrome exercised the production server twice.
+
+## Final review
+
+A replay showed that an automatic dependency array repeated an unresolved name. Codex withheld unsafe candidates, added consumer diagnostics and tested mocked SDK outcomes. Screenshot inspection caught a default text color inherited from the light theme. See 7cbaab2 and a906915.

@@ -14,3 +14,7 @@ The official eight workshop stage names were not present in the available projec
 ## Stage 05 update
 
 2026-12-22 session · Recovery checkpoint, compiler checks, fixtures, review UI, production checks and documentation.
+
+## Final review
+
+After 988a776, b3c7c90 fixed evaluation expectations, 7cbaab2 changed verification and a906915 recorded the dashboard and browser workflow. See [lifecycle](FINAL_LIFECYCLE.md).

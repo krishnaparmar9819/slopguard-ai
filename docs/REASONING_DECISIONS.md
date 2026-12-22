@@ -11,3 +11,7 @@ These are implementation decisions visible in the recorded work. Hidden model re
 ## Stage 05 update
 
 Independent candidate checks prevent a lower score alone from authorizing broken edits. Whole revision review avoids overlapping patches. The scanner caps rewriting at four passes.
+
+## Final review
+
+Keep the original denominator fixed to expose withheld edits. Compare compiler messages across consumers to detect a broken caller. Preserve uncertain behavior for human review. Record expectation mismatches even when another compiler code identifies the same defect. These are engineering decisions, with evidence in b3c7c90 and 7cbaab2.
