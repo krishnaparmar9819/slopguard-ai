@@ -1,0 +1,11 @@
+# Competition gap report
+
+| Judging category | Verified evidence | Missing or remaining evidence | Priority | Status |
+| --- | --- | --- | --- | --- |
+| Lifecycle Coverage and Depth | Timeline, log, stage index, debugging record | Independently timestamped workshop records and public history | High | PARTIAL |
+| Codex Capability Use and Fit | Capability examples and implementation files | Publicly auditable prompt/session archive | High | PARTIAL |
+| Model and Reasoning-Effort Discipline | Model record marks unknowns and separates app model | Historical exact model and reasoning settings | High | NOT RECORDED |
+| Working Result and Engineering Craft | Build, lint, TypeScript, regression and re-audit results | Fresh CI-hosted run and public release | Medium | PARTIAL |
+| Problem Worth Solving and Originality | Problem statement and implemented feature record | External validation and comparative research | Medium | PARTIAL |
+
+No competition score is estimated. Public GitHub setup, live URL, and any missing historical model records require manual follow-up.

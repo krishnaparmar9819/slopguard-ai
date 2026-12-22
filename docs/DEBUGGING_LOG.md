@@ -1,0 +1,7 @@
+# Debugging log
+
+- A combined scanner fixture initially reported seven rather than eight expected patterns. The rule was narrowed to avoid a Python `except` suppressing a JavaScript request warning, and the corrected checks passed.
+- PowerShell blocked the `npx.ps1` launcher. The same checks succeeded through `cmd.exe`.
+- Google Fonts failed during a restricted build. Geist was installed locally and the subsequent build passed without external font downloads.
+- Earlier evidence collection reported no Git repository. This workspace instead contained an initialized `main` branch with no commits; the discrepancy is retained as an evidence limitation.
+- Git initially rejected inspection because `.git` had a different owner. After verifying the project path and ownership context, a safe-directory exception was added only for this project.
