@@ -24,4 +24,5 @@ jobs:
       - run: npm run evaluate
       - run: npm run fresh
       - run: npm run holdout
+      - run: npm run latest
       - run: npm run build

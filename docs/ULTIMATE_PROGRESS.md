@@ -3,3 +3,5 @@
 23 December 2026. Clean main bee25bf, remote 1f35df4. Verified private recovery bundle in Recovery-20261223-120949 under fallback evidence. No changes to historical cases. npm run holdout reproduced 27 TP, 20 TN, 10 FP, 5 FN. Profile cold 1292.62 ms, warm median 13.65, P95 27.12, three files serial 95.53, RSS 241 MiB. Next address analysis, batch requests, then freeze and measure. Publication requires approval.
 
 At bee25bf revising scanner, review, structure, compiler, API, page, quality bars and tests. Fixed width false alarms, direct hook conditions, offset timer handles, literal JS property access and Python JSON calls. Shared original compiler program within one static project request. Candidate analyses remain separate. Intermediate holdout 29 TP, 30 TN, 0 FP and 3 strict misses. Next verify full suite and freeze.
+
+Frozen analyzer a8a36fc. npm test passed including 52 fixtures, six controls, 5/22 strict proposals, 3/4 contextual and new regressions. Separate 36 replay F1 .9756. Freeze tests/latest.json, matcher and protocol before measurement. No tuning against the new set.
