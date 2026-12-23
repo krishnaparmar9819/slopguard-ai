@@ -15,3 +15,7 @@ Independent candidate checks prevent a lower score alone from authorizing broken
 ## Final review
 
 Keep the original denominator fixed to expose withheld edits. Compare compiler messages across consumers to detect a broken caller. Preserve uncertain behavior for human review. Record expectation mismatches even when another compiler code identifies the same defect. These are engineering decisions, with evidence in b3c7c90 and 7cbaab2.
+
+## Ultimate review · 23 December 2026
+
+Keep style observations visible without penalizing executable width. Use exact diagnostics for historical comparison even when a new rule identifies the right defect. Reuse only the original project program inside a single request and compile changed drafts separately. Avoid installing an unsandboxed Python checker on the public service.

@@ -30,3 +30,7 @@ Started from 8309a51 with six pending public-demo files. Preserved a bundle and 
 ## Competition review · 23 December 2026
 
 8a21710 captured the external baseline. cc48f32 addressed imports, categorization and candidate checks. A parser fallback control prompted d5ad600. d85ba18 fixed evaluation inputs before measurement. A later grouping correction separated duplicate target and language names. Browser startup now polls the HTTP endpoint.
+
+## Ultimate review · 23 December 2026
+
+From bee25bf, reproduced 10 style false positives and 5 target misses. Codex implemented a8a36fc and froze 32 pairs at ae0fee4. eb8656e records the first measurement, batch client and review journeys. No holdout tuning after that measurement.

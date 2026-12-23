@@ -22,3 +22,7 @@ The existing eight-stage mapping is historical. New review and testing evidence 
 ## Competition review · 23 December 2026
 
 Discovery and requirements came from the user and reviewer artifacts. Design chose an offline declaration allowlist. Implementation at cc48f32 revised compiler, rules, scoring and privacy. Debugging at d5ad600 narrowed a fallback rule. QA at d85ba18 froze expectations. Release preparation adds an explicit free-service configuration and private checksummed archives. Maintenance starts with replaying the grouped holdout. See FINAL_MASTER_PROGRESS.md for verification and remaining steps.
+
+## Ultimate review · 23 December 2026
+
+The user retained the release and publication decisions. Codex used Git to preserve bee25bf, classified errors in FALSE_POSITIVE_ANALYSIS.md and FALSE_NEGATIVE_ANALYSIS.md, implemented scoped checks and request-local reuse at a8a36fc, froze new inputs at ae0fee4 and exercised review workflows in scripts/browser-smoke.mjs at eb8656e. The CI workflow automates the new replay. The official page confirms eight stages from Understand to Automate. Intermediate labels in this mapping are project descriptions.

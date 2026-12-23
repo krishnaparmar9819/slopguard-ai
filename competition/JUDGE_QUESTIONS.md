@@ -118,7 +118,7 @@ Codex added trusted declarations, narrower string checks and structural rules. T
 
 ### 30. What did a fresh review find?
 
-On 62 internal detection cases F1 was 0.783. Long lines triggered all ten false positives. React had the weakest language result at 0.556. See docs/HOLDOUT_GROUPS.md.
+At the historical d5ad600 freeze, on 62 internal detection cases F1 was 0.783. Long lines triggered all ten false positives. React had the weakest language result at 0.556. See docs/HOLDOUT_GROUPS.md.
 
 ### 31. Why block a proposal that compiles?
 
@@ -139,3 +139,35 @@ The developer specified the product, historical controls, human approval boundar
 ### 35. Does an AI key change the evidence standard?
 
 No. The server checks candidate code independently. AI requires explicit consent and a user key. Live paid tests were not run.
+
+### 36. What changed after the ten false positives?
+
+All ten were code-width findings. Long executable lines now receive formatting guidance without defect points. A separate wide-comment rule remains.
+
+### 37. Did the old matcher recognize every new rule?
+
+No. TS2322, object-member and conditional-hook fall outside three original target lists. We kept those misses in the 0.951 regression F1.
+
+### 38. What was the new result?
+
+The 64 internal cases yielded 28 exact hits, 32 clean controls, zero false alarms and four misses. Exact F1 was 0.933. A narrowly defined semantic grouping reached 0.951.
+
+### 39. What can a clean file still hide?
+
+Runtime failures, unavailable declarations and unsupported data flow. The Python cases missed an aliased JSON call and an unbound variable.
+
+### 40. Does a higher number always mean better?
+
+Lower Slop Score means fewer detected penalties. Higher category quality means fewer deductions. Neither guarantees correctness.
+
+### 41. How much will hosting cost?
+
+Only the free tier is proposed. It can sleep or hit resource limits. We decline automatic paid upgrades and provide runnable source.
+
+### 42. Did you select a specific reasoning level?
+
+No reliable selection record is available. See docs/MODEL_SELECTION.md. Inferring effort from the difficulty of a task would be misleading.
+
+### 43. How do you keep project reviews efficient?
+
+One request carries up to six files. Original analyses share a request-local program. Changed candidates are compiled separately and checked against callers.

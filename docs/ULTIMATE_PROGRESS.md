@@ -7,3 +7,7 @@ At bee25bf revising scanner, review, structure, compiler, API, page, quality bar
 Frozen analyzer a8a36fc. npm test passed including 52 fixtures, six controls, 5/22 strict proposals, 3/4 contextual and new regressions. Separate 36 replay F1 .9756. Freeze tests/latest.json, matcher and protocol before measurement. No tuning against the new set.
 
 First evaluation ae0fee4, analyzer a8a36fc. Exact 28/32 defects and 32/32 controls, semantic 29/32, 17 limited inputs. No changes to the analyzer after measurement. Current workspace displays these data. Remaining release reproduction, browser, deck and evidence.
+
+At eb8656e production build passed. Updated README, attribution, lifecycle, analysis notes, scripts, submission content and judge questions. External replay unchanged .9600, earlier 36 and 44 exact F1 .9756 and .9388. Clean build and browser rerun in progress. No approval for publication or paid tests.
+
+Browser first run timed out waiting 12 seconds for the Express response during concurrent clean installation. Same production build rerun with the same timeout passed the five viewport assertions and apply/undo/restore. GitHub repository metadata confirmed public main. Private recordings excluded from Git. Remaining checks include full browser completion and static-only production verification.

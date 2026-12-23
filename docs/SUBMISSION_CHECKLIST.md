@@ -20,3 +20,7 @@ The previous list is historical. Use FINAL_COMPLETION_REPORT.md and the standalo
 ## Competition review · 23 December 2026
 
 Remote HEAD observed at 1f35df4. Review author metadata, free hosting limits and demo narration before publication. Verify the deployed audit and CI after separate approval. Check current competition form fields and deadline manually. No form submitted.
+
+## Ultimate review · 23 December 2026
+
+Use competition/FINAL_SUBMISSION_CHECKLIST.md for current actions. Confirm the workshop date and one-month deadline before uploading. The configured repository still needs the reviewed changes.

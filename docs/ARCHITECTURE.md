@@ -27,3 +27,7 @@ Original analysis generates a draft and at most one distinct local alternative. 
 ## Competition review · 23 December 2026
 
 The virtual compiler host admits flat in-memory uploads plus installed libraries through lib/analysis/trusted.ts. Only trusted declarations persist across requests. The UI still submits project context serially for each target to keep dependent checks and cancellation boundaries separate. Each candidate is analyzed again. Only independently regenerated local edits can become eligible. Tokens distinguish comment changes. This conservative gate can reject equivalent edits. Lezer and bounded hints cover Python. No subprocess consumes uploads.
+
+## Ultimate review · 23 December 2026
+
+This supersedes the earlier serial upload path. One static batch carries the active file and remaining sources once. verifyProject shares a TypeScript program only across original files in that request. Candidate checks create isolated programs. The service bounds request bytes, file counts, text size and approximate nesting (180). The conservative depth counter includes strings. The 20-second batch deadline is cooperative between files. Cancellation cannot preempt an individual synchronous compiler call. No general process isolation. ZIP handling remains in the browser.

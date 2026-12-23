@@ -38,3 +38,7 @@ Rechecked all 22 original positions. The prior table’s decisions stand. Cases 
 ## Master replay
 
 All 22 positions above retained. Same five eligible (16, 23, 24, 28, 29), zero new diagnostics. Of 17 withheld or blocked, 9 and 21 have compiler failures, 26 reports unsupported Python typing, 35 has no executable token change and reports NOT RUN. Other holds keep source unchanged. Missing declarations lower coverage. Logging a rejection leaves HTTP policy open. Static eligibility requires human review. With separate declarations in tests/master.ts, 15, 17 and 34 reached partial verification without new issues. Case 14 remains a dependency policy decision. The contextual 3/4 does not change the historical denominator.
+
+## Ultimate review · 23 December 2026
+
+Replayed all historical positions with unchanged expectations at a8a36fc. Cases 16, 23, 24, 28 and 29 meet strict local criteria with user review. The other 17 retain the prior case-specific reasons. No introduced diagnostics. Contextual variants remain 3/4. In the separate revision set four unsafe edits were blocked and two expected edits qualified. The verifier can reproduce a local candidate without its generated heading and a uniquely matched duplicated letter in a standard Math member. It never uses text length as proof of equivalence.

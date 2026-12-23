@@ -24,3 +24,7 @@ Node 24.24.0 passed npx tsc --noEmit, npm run lint -- --max-warnings=0, npm test
 ## Competition review · 23 December 2026
 
 Run npx tsc --noEmit, npm run lint -- --max-warnings=0, npm test, node scripts/check-installed.mjs, npm run evaluate, npm run fresh, npm run holdout, npm run build and npm run browser with local Chrome. Tests cover mocked success, malformed output, authentication, 429, timeout, aborted requests, withheld secrets, three retries and invalid revisions. Live AI NOT RUN. After separate authorization only, use the synthetic formatter typo and the clock interval example once each with no private data. Review spending and response validity before any retry.
+
+## Ultimate review · 23 December 2026
+
+Baseline and regression used npm run holdout. Node 24 verified tests/ultimate.ts, npm test, trusted dependency versions, npm run evaluate and npm run fresh separately. No existing expectation changed. npm run latest measured 64 new internal examples with 28 exact hits, 32 TN and 4 misses. npm run holdout retained three category misses. See ULTIMATE_FINAL_REPORT.md for final production and browser status.

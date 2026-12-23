@@ -32,3 +32,7 @@ Keep the 22 original proposal positions intact. Run npm run evaluate separately 
 ## Competition review · 23 December 2026
 
 Keep d5ad600 as the historical analyzer freeze. Run npm run holdout separately. Preserve the raw first run and the corrected grouping replay. Treat future runs as regressions. Test the static-only build separately with node scripts/demo-check.mjs.
+
+## Ultimate review · 23 December 2026
+
+Keep a8a36fc and the first report from ae0fee4 expectations intact. Run npm run latest separately for future paired replays. Keep generated captures private outside Git. Release README assets are supplied in the source ZIP.

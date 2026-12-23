@@ -12,3 +12,9 @@ Fixed missing NextResponse import, diagnostic comparison typing and an unused im
 ## Final review
 
 An effect draft added another missing run diagnostic. Conservative withholding eliminated it. Consumer TS2345 now blocks incompatible revisions. Browser geometry alone missed dark text on navy. Corrected default foreground, added both system preference checks and reviewed screenshots from the rebuilt app.
+
+## Ultimate review · 23 December 2026
+
+The line-length rule accounted for every original false alarm. Case 15 had a real TS2322. Local list detection initially lost function-local lists when moving off a source-wide regex. Tracking direct assignments within a body recovered the regression. See false-positive and false-negative analyses.
+
+First production Chrome attempt exceeded the 12-second response wait on the Express sample during concurrent installation. No timeout or assertion changed. See the ultimate report for rerun status.

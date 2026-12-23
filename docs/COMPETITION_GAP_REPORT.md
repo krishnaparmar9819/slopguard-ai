@@ -28,3 +28,7 @@ The 44-case measurement is internal. Full Python typing, independent evaluation,
 ## Competition review · 23 December 2026
 
 Full Python typing, process isolation, complete dependency resolution, broader external validation and actual hosted testing remain open. Ten clean holdout controls attracted a style finding. Two safe-looking changes still need manual review. No claim of general accuracy.
+
+## Ultimate review · 23 December 2026
+
+The published role of runnable source is confirmed. Public release awaits consent to existing personal commit metadata. Remaining engineering gaps include aliased Python modules, broad name resolution, runtime behavior and synchronous resource isolation. The latest internal result is in LATEST_EVALUATION_REPORT.md.
