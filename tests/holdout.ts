@@ -40,7 +40,7 @@ for(const [lang,source,label,extra,draft] of rows as [SupportedLanguage,string,s
 const ratio=(n:number,d:number)=>d?(n/d).toFixed(4):"—";
 const summary=Array.from(groups,([name,[a,b,c,d]])=>[name,a,b,c,d,ratio(a,a+c),ratio(a,a+d),ratio(2*a,2*a+c+d)].join(" | "));
 times.sort((a,b)=>a-b);
-const report=["# First internal holdout · 23 December 2026","","Frozen analyzer d5ad600. Internal QA reviewer inherited conversation context and did not inspect implementation. All 68 rows and matcher committed before measurement. No subsequent tuning. Category targets in tests/holdout.ts. Any finding flags a clean control. Defects require a matching category. Unrelated findings do not count as hits. Category slices lack paired negatives. Read precision across all cases. Six draft checks excluded from detection.","","Group | TP | TN | FP | FN | Precision | Recall | F1","---|---|---|---|---|---|---|---",...summary,"",
+const report=["# Regression replay of internal holdout","","Historical freeze d5ad600. Current engine replay after tuning. Original matching rules retained. See docs/FRESH_FINAL_EVALUATION.md for the untouched first run.","","Group | TP | TN | FP | FN | Precision | Recall | F1","---|---|---|---|---|---|---|---",...summary,"",
  "Strict eligible automatic changes "+passed+"/"+edits+" generated on 62 cases. Draft decisions "+correct+"/"+checks+" matched. Unsupported type checks "+unsupported+"/68. Median "+((times[33]+times[34])/2).toFixed(2)+" ms, P95 "+times[64].toFixed(2)+" ms across 68 serial reviews, including cold start.",
  "","ID | Language | Expected | Rules | Outcome | Revision","---|---|---|---|---|---",...lines,""].join("\n");
 if(process.argv[2])writeFileSync(process.argv[2],report,{flag:"wx"});

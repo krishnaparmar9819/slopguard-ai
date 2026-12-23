@@ -1,4 +1,4 @@
-import {verify} from "../lib/analysis/engine";
+import {verify,verifyProject} from "../lib/analysis/engine";
 const code='export const name = "demo".toUpperCase();';
 const times:number[]=[];
 for(let n=0;n<21;n++){
@@ -15,3 +15,7 @@ console.log({first,median:(times[9]+times[10])/2,p95:times[18],threeFileMs:perfo
 for(const source of ['fetch("/api/tasks");','fetch("/api/tasks").catch(console.error);']){
  const r=verify({"a.js":source},"a.js","javascript");console.log(r.slopScore,r.issues.map(i=>i.rule),r.verification?.score);
 }
+
+const batchStart=performance.now();
+verifyProject(project);
+console.log("batch ms",performance.now()-batchStart);

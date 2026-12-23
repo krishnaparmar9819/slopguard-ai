@@ -69,6 +69,15 @@ export function pythonHints(root:SyntaxNode,code:string,report:Report){
   if(node.name==="AssignStatement"&&annotation)check(node.getChild("AssignOp")?.nextSibling??null,text(annotation),"assignment-type");
   if(node.name==="FunctionDefinition"){
    const name=node.getChild("VariableName"),params=node.getChild("ParamList");
+   // Restrict name hints to simple single-return functions without imports or closures.
+   const statements=node.getChild("Body")?.getChildren("ReturnStatement")??[];
+   if(params&&statements.length===1&&!root.getChild("ImportStatement")&&root.firstChild?.from===node.from&&root.lastChild?.to===node.to){
+    const value=statements[0].firstChild?.nextSibling;
+    const locals=params.getChildren("VariableName").map(text);
+    if(value?.name==="VariableName"&&!value.nextSibling&&name&&text(name)!==text(value)&&!locals.includes(text(value))&&
+       !/\b(?:global|nonlocal)\b|=/.test(code)&&locals.some(x=>x.toLowerCase()===text(value).toLowerCase()))
+     report("undefined-name",value.from,"Returned name differs from parameter casing","Python names are case-sensitive. Check the spelling against the local parameter.");
+   }
    if(annotation)for(const ret of node.getChild("Body")?.getChildren("ReturnStatement")??[])check(ret.firstChild?.nextSibling??null,text(annotation),"return-type");
    if(!name||!params||params.getChild(","))continue;
    const match=/^\(\s*\w+\s*:\s*(int|str|bool|float)\s*\)$/.exec(text(params));

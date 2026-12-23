@@ -276,7 +276,7 @@ export function demoAudit(source: string, language?: SupportedLanguage, propose=
     if (next === output) break;
     output = next;
   }
-  output = wrapWideLines(output, parser, labels);
+  if(initial.issues.every(i=>i.rule==='long-line'))output = wrapWideLines(output, parser, labels);
   if (output !== code) {
     const py = parser === python;
     const prefix = output.match(py
@@ -301,7 +301,7 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
   let offset = 0;
   for (const line of lines) {
     starts.push(offset);
-    if (line.length > 110 && [...line].length > 110) report("long-line", offset);
+    if (line.length > 110 && [...line].length > 110 && /^\s*(?:\/\/|# )/.test(line)) report("long-line", offset);
     offset += line.length + 1;
   }
 

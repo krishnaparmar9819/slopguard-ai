@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx tests/benchmark.ts && tsx tests/project.ts && tsx tests/verification.ts && tsx tests/excellence.ts && tsx tests/master.ts",
+    "test": "tsx tests/benchmark.ts && tsx tests/project.ts && tsx tests/verification.ts && tsx tests/excellence.ts && tsx tests/master.ts && tsx tests/ultimate.ts",
     "evaluate": "tsx tests/evaluation.ts",
     "fresh": "tsx tests/fresh.ts",
     "holdout": "tsx tests/holdout.ts",

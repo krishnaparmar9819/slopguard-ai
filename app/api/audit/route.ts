@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { verify } from "@/lib/analysis/engine";
+import { verify,verifyProject } from "@/lib/analysis/engine";
 import { grade } from "@/lib/analysis/score";
 import { redact, validFile } from "@/lib/privacy";
 import OpenAI from "openai";
@@ -167,10 +167,20 @@ async function audit(req: Request) {
   const files={...project,[file]:code};
   if(Object.keys(files).length>6||Object.entries(files).some(([n,v])=>!validFile(n)||typeof v!=="string"||v.includes("\0")||v.length>20000)||
     (typeof candidate==="string"&&(candidate.length>24000||candidate.includes("\0"))))return errorResponse("Unsupported source or file limit exceeded",413);
+  const batch=body.batch??false;
+  if(typeof batch!=="boolean"||batch&&(mode!=="static"||candidate!==undefined))return errorResponse("Batch review requires static analysis.",400);
+  for(const value of [...Object.values(files),candidate]){
+    if(typeof value!=="string")continue;
+    let depth=0;
+    for(const c of value){
+      if("([{".includes(c)&&++depth>180)return errorResponse("Input exceeds the nesting budget. Split this file.",413);
+      if(")]}".includes(c))depth=Math.max(0,depth-1);
+    }
+  }
   const expected=file.endsWith(".py")?"python":file.endsWith("x")?"react":file.endsWith(".js")?"javascript":"typescript";
   if(expected!==lang)return errorResponse("Language and file disagree",400);
   const run=(ai?:AuditResult)=>{
-    try{return NextResponse.json(verify(files as Record<string,string>,file,lang,candidate,ai,mode),{headers:{"Cache-Control":"no-store"}})}
+    try{return NextResponse.json(batch?{reports:verifyProject(files as Record<string,string>,req.signal)}:verify(files as Record<string,string>,file,lang,candidate,ai,mode),{headers:{"Cache-Control":"no-store"}})}
     catch{return errorResponse("Static checks could not complete. Try a smaller input.",422)}
   };
   if(req.signal.aborted)return errorResponse("Cancelled",499);

@@ -34,7 +34,7 @@ export function trusted(sources:Map<string,ts.SourceFile>){
   for(const {fileName} of ts.preProcessFile(unit.text,true,true).importedFiles){
    if(native.has(fileName.replace(/^node:/,"")))wanted.add("@types/node");
    if(/^react(-dom)?(\/|$)/.test(fileName)||fileName==="lucide-react")wanted.add("@types/react");
-   if(fileName.startsWith("react-dom"))wanted.add("@types/react-dom");
+   if(fileName==="react-dom"||fileName.startsWith("react-dom/"))wanted.add("@types/react-dom");
    if(packages.includes(fileName))wanted.add(fileName);
   }
  }

@@ -1,13 +1,13 @@
 import type { AuditResult, SupportedLanguage, AuditIssue } from "@/types/audit";
-import { diagnose, type Sources } from "./compiler";
+import { diagnose, type Sources, type ReviewContext } from "./compiler";
 import { demoAudit, parserFor } from "./scanner";
 import { grade, score } from "./score";
 import { redact } from "../privacy";
 
-function analyze(files:Sources,file:string,language:SupportedLanguage,extra:AuditIssue[]=[],propose=true){
+function analyze(files:Sources,file:string,language:SupportedLanguage,extra:AuditIssue[]=[],propose=true,context?:ReviewContext){
   const source=files[file],lines=source.split("\n");
   const base=demoAudit(source,language,propose);
-  const checks=diagnose(files,file);
+  const checks=diagnose(files,file,context);
   const seen=new Set<string>();
   const issues:AuditIssue[]=[];
   for(const i of [...checks.issues,...base.issues,...extra]){
@@ -23,7 +23,7 @@ function analyze(files:Sources,file:string,language:SupportedLanguage,extra:Audi
   const quality={
     Readability:metric(i=>i.category==="Dead Code"||i.rule==="long-line"),
     Maintainability:metric(i=>i.category==="Over-Engineering"||i.category==="Dead Code"),
-    Reliability:metric(i=>["Error Handling","Security","Hallucination"].includes(i.category)),
+    Reliability:metric(i=>!["Performance","Dead Code","Over-Engineering"].includes(i.category)),
     Performance:metric(i=>i.category==="Performance"),
     "Type safety":metric(i=>i.rule==="explicit-any"||!!i.rule?.startsWith("TS")),
     Complexity:metric(i=>i.category==="Over-Engineering")
@@ -31,15 +31,17 @@ function analyze(files:Sources,file:string,language:SupportedLanguage,extra:Audi
   const suggestions=checks.suggestions||(language==="python"?
     "# pytest review plan\n# Compare normal, empty and boundary inputs with the original implementation.\n# Verify invalid inputs against the documented exception contract.":
     "// Regression plan\n// Compare normal, empty and boundary inputs with the original implementation.\n// Check invalid inputs against the documented error contract.");
-  return {...base,observations:checks.observations,incomplete:language==="python"||issues.some(i=>i.points===0||/syntax|parser/.test(i.source??"")),modules:checks.modules,suggestions,alternative:checks.alternative,strategy:checks.strategy,dependents:checks.dependents??[],imports:checks.imports,issues,slopScore,craftGrade:grade(slopScore),quality,
-    metrics:{readability:quality.Readability,maintainability:quality.Maintainability,security:metric(i=>i.category==="Security"),idiomaticCraft:quality.Complexity},
+  return {...base,observations:[...(checks.observations??[]),...(
+      lines.some(l=>l.length>110&&[...l].length>110&&!/^\s*(?:\/\/|# )/.test(l))
+      ?["Formatting note · Lines over 110 characters may be harder to read. Code width alone carries no defect points."]:[])],incomplete:language==="python"||issues.some(i=>i.points===0||/syntax|parser/.test(i.source??"")),modules:checks.modules,suggestions,alternative:checks.alternative,strategy:checks.strategy,dependents:checks.dependents??[],imports:checks.imports,issues,slopScore,craftGrade:grade(slopScore),quality,
+    metrics:{readability:quality.Readability,maintainability:quality.Maintainability,security:metric(i=>i.category==="Security"),idiomaticCraft:Math.min(quality.Complexity,quality.Reliability,quality.Performance)},
     verdictTitle:issues[0]?.title??"No matching findings",
     summary:issues.length+(issues.length===1?" finding in ":" findings in ")+file+". Static checks cannot establish runtime correctness."};
 }
 
-export function verify(files:Sources,file:string,language:SupportedLanguage,proposal?:string,ai?:AuditResult,mode="static"):AuditResult{
+export function verify(files:Sources,file:string,language:SupportedLanguage,proposal?:string,ai?:AuditResult,mode="static",context?:ReviewContext):AuditResult{
   const auto=proposal===undefined&&!ai;
-  const {dependents,alternative,strategy,...original}=analyze(files,file,language,mode==="combined"?ai?.issues:[],true);
+  const {dependents,alternative,strategy,...original}=analyze(files,file,language,mode==="combined"?ai?.issues:[],true,context);
   const manual=original.issues.find(i=>[
     "dynamic-eval","dynamic-function","sql-interpolation","debug-log","debug-print",
     "dom-html","react-html","unfinished-comment","empty-catch","bare-except","render-update","duplicate-body","effect-dependencies",
@@ -84,7 +86,9 @@ export function verify(files:Sources,file:string,language:SupportedLanguage,prop
     after.issues.some(i=>i.source==="Unverified import"||i.classification==="MISSING TYPE INFORMATION")?"PARTIALLY VERIFIED":"PASSED";
   // Only a regenerated local candidate can reach application. Arbitrary edits
   // may change signatures, calculations or side effects despite identical types.
-  const trustedEdit=candidate===alternative||(!manual&&!original.incomplete&&candidate===original.refactoredCode);
+  const generated=!manual&&!original.incomplete?original.refactoredCode:undefined;
+  const trustedEdit=candidate===alternative||candidate===generated||
+    (!!generated&&generated.startsWith("// SlopGuard: ")&&candidate===generated.slice(generated.indexOf("\n")+1));
   const tokens=(body:string)=>{
     const list:string[]=[];
     parserFor(body,language).parse(body).iterate({enter(n){
@@ -124,4 +128,16 @@ export function verify(files:Sources,file:string,language:SupportedLanguage,prop
   }
   const result=selected!;
   return {...result,verification:{...result.verification,attempts}};
+}
+
+export function verifyProject(files:Sources,signal?:AbortSignal){
+  const context:ReviewContext={files};
+  const results:Record<string,AuditResult>={};
+  const deadline=Date.now()+20000;
+  for(const file of Object.keys(files)){
+    if(signal?.aborted||Date.now()>deadline)throw Error("Review interrupted");
+    const lang=file.endsWith(".py")?"python":file.endsWith("x")?"react":file.endsWith(".js")?"javascript":"typescript";
+    results[file]=verify(files,file,lang,undefined,undefined,"static",context);
+  }
+  return results;
 }

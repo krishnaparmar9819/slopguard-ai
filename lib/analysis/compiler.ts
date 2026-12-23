@@ -17,7 +17,8 @@ const options: ts.CompilerOptions = {
 };
 const libs = new Map<string,ts.SourceFile>();
 const lib = path.dirname(ts.getDefaultLibFilePath(options));
-export function diagnose(files:Sources, file:string) {
+export interface ReviewContext { files:Sources; program?:ts.Program; sources?:Map<string,ts.SourceFile> }
+export function diagnose(files:Sources, file:string, context?:ReviewContext) {
   const issues:AuditIssue[]=[];
   const imports:string[]=[];
   function add(rule:string,line:number,column:number,title:string,fix:string,source:string,endLine=line) {
@@ -29,6 +30,7 @@ export function diagnose(files:Sources, file:string) {
     const before=files[file].slice(0,offset);
     add(rule,before.split("\n").length,offset-before.lastIndexOf("\n"),title,fix,"Structural check");
     issues[issues.length-1].category=["unsafe-html","shell-command","timer-string","unsafe-deserialization","tls-disabled"].includes(rule)?"Security":rule==="duplicate-body"?"Over-Engineering":"Error Handling";
+    if(rule==="object-member"||rule==="python-api")issues[issues.length-1].category="Missing property";
     issues[issues.length-1].severity=rule==="duplicate-body"?"low":"medium";
   }
   if(file.endsWith(".py")){
@@ -44,6 +46,7 @@ export function diagnose(files:Sources, file:string) {
     if(!issues.some(i=>i.rule==='syntax'))inspectPython(tree.topNode,code,report);
     return {issues,imports,suggestions};
   }
+  function build(){
   const sources=new Map<string,ts.SourceFile>();
   for(const [name,code] of Object.entries(files)){
     if(!name.endsWith(".py"))sources.set("/"+name,ts.createSourceFile("/"+name,code,options.target!,true));
@@ -67,6 +70,11 @@ export function diagnose(files:Sources, file:string) {
     }
   };
   const program=ts.createProgram([...sources.keys(),...library.roots],options,host);
+  return {sources,program};
+  }
+  const {sources,program}=context?.files===files&&context.program&&context.sources
+    ?{program:context.program,sources:context.sources}:build();
+  if(context?.files===files){context.program=program;context.sources=sources}
   const unit=sources.get("/"+file)!;
   for(const statement of unit.statements)if(ts.isImportDeclaration(statement))imports.push(statement.moduleSpecifier.getText(unit));
   const syntax=program.getSyntacticDiagnostics(unit);
@@ -82,6 +90,20 @@ export function diagnose(files:Sources, file:string) {
     const last=issues[issues.length-1];
     const inImport=unit.statements.some(s=>ts.isImportDeclaration(s)&&s.pos<=(d.start??0)&&s.end>(d.start??0));
     last.category=category(d.code,syntax.some(x=>x===d),inImport);
+    if(d.code===2322&&d.start!==undefined){
+      const offset=d.start;
+      function insideArgument(node:ts.Node):boolean{
+        if(offset<node.pos||offset>=node.end)return false;
+        if(ts.isCallExpression(node)&&node.arguments.some(a=>a.getStart()<=offset&&a.end>offset))return true;
+        return !!ts.forEachChild(node,child=>insideArgument(child)||undefined);
+      }
+      if(insideArgument(unit)){
+        last.category="Incorrect arguments";
+        last.fixSuggestion="Check the supplied object's property types against the called function's parameter type.";
+      }
+    }
+    if(last.category==="Missing property")last.classification="CONFIRMED INVALID API";
+    if(last.category==="Invalid export")last.classification="CONFIRMED INVALID EXPORT";
     if(last.category==="Unresolved import"||last.category==="Missing declaration"){
       last.severity="low";
       last.classification=last.category==="Unresolved import"?"MISSING DEPENDENCY":"MISSING TYPE INFORMATION";
@@ -148,6 +170,6 @@ export function diagnose(files:Sources, file:string) {
     }
   }
   const {observations,typo}=inspectJS(unit,checker,report);
-  if(typo&&!alternative){alternative=typo;strategy="Match a unique string method by case"}
+  if(typo&&!alternative){alternative=typo;strategy="Correct a unique standard member spelling"}
   return {observations,issues,imports,modules,dependents,suggestions,alternative,strategy};
 }
