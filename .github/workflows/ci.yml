@@ -23,4 +23,5 @@ jobs:
       - run: node scripts/check-installed.mjs
       - run: npm run evaluate
       - run: npm run fresh
+      - run: npm run holdout
       - run: npm run build

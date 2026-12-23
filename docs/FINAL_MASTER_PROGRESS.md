@@ -7,3 +7,5 @@ Node 24 baseline at ea1b8c7. npm test, evaluate and fresh ran. External adapter 
 Analyzer freeze. Compiler, scanner, score, privacy and draft gate changed. TypeScript, tests/master.ts, original 52 plus six controls and reviewer replay ran. Replay 24 TP, 24 TN, 2 FN, 0 FP after tuning. Strict 5/22. Contextual 3/4. Pending full suite, UI, evaluation, release. Recovery remains the original bundle and this commit.
 
 Pre-holdout regression at cc48f32 caught a false positive on intentional JSON parse fallback. Narrowed the null-handler warning to discarded awaited operations before releasing the holdout. No benchmark expectation changed.
+
+Analyzer frozen d5ad600. External replay identical. Separate reviewer supplied 68 internal rows after freeze. Commit cases and matcher before first measurement. tests/master.ts also covers mocked SDK timeout. Pending holdout and UI.

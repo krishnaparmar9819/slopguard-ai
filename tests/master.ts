@@ -1,3 +1,4 @@
+import OpenAI from "openai";
 import assert from "node:assert/strict";
 import {verify} from "../lib/analysis/engine";
 import {redact,validFile} from "../lib/privacy";
@@ -49,6 +50,8 @@ async function mocks(){
  assert(!(await res.text()).includes("private marker"));
  globalThis.fetch=async()=>Response.json({choices:[{message:{content:"invalid"}}]});
  assert.equal((await run()).status,500);
+ globalThis.fetch=async()=>{throw new OpenAI.APIConnectionTimeoutError()};
+ assert.equal((await run()).status,504);
  console.log("Master regression and mocked boundary checks passed");
  }finally{globalThis.fetch=old}
 }

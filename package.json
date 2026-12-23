@@ -10,6 +10,7 @@
     "test": "tsx tests/benchmark.ts && tsx tests/project.ts && tsx tests/verification.ts && tsx tests/excellence.ts && tsx tests/master.ts",
     "evaluate": "tsx tests/evaluation.ts",
     "fresh": "tsx tests/fresh.ts",
+    "holdout": "tsx tests/holdout.ts",
     "browser": "node scripts/browser-smoke.mjs"
   },
   "dependencies": {
