@@ -5,3 +5,5 @@ Clean main at ea1b8c7, 19 ahead of origin/main (1f35df4). Verified private Git b
 Node 24 baseline at ea1b8c7. npm test, evaluate and fresh ran. External adapter reproduced 8 TP, 15 TN, 9 FP, 18 FN on the old results and local source. Logging-only fetch scored zero. tests/profile.ts cold 1621.27 ms, 20 warm median 17.29, P95 38.39, three files serial 79.16 ms, RSS 240.97 MiB. See INDEPENDENT_BASELINE.md. Pending compiler, scanner, verification and UI.
 
 Analyzer freeze. Compiler, scanner, score, privacy and draft gate changed. TypeScript, tests/master.ts, original 52 plus six controls and reviewer replay ran. Replay 24 TP, 24 TN, 2 FN, 0 FP after tuning. Strict 5/22. Contextual 3/4. Pending full suite, UI, evaluation, release. Recovery remains the original bundle and this commit.
+
+Pre-holdout regression at cc48f32 caught a false positive on intentional JSON parse fallback. Narrowed the null-handler warning to discarded awaited operations before releasing the holdout. No benchmark expectation changed.

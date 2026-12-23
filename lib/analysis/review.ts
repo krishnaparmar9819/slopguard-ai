@@ -6,7 +6,8 @@ export function inspectJS(unit:ts.SourceFile,checker:ts.TypeChecker,report:Repor
  const observations=new Set<string>();
  let typo:string|undefined;
  function visit(n:ts.Node){
-  if(ts.isCatchClause(n)&&n.block.statements.length===1){
+  if(ts.isCatchClause(n)&&ts.isTryStatement(n.parent)&&n.parent.tryBlock.statements.some(s=>
+   ts.isExpressionStatement(s)&&ts.isAwaitExpression(s.expression))&&n.block.statements.length===1){
    const first=n.block.statements[0];
    if(ts.isReturnStatement(first)&&first.expression?.kind===ts.SyntaxKind.NullKeyword)
     report("suppressed-error",n.getStart(),"All caught errors collapse to null","Document the fallback and propagate unexpected failures.");
