@@ -15,7 +15,8 @@ export function score(issues: AuditIssue[]) {
     const key = issue.rule ?? issue.title;
     const n = (counts.get(key) ?? 0) + 1;
     counts.set(key,n);
-    issue.points = Math.round(({high:24,medium:12,low:5}[issue.severity]) / n);
+    const uncertain=issue.category==="Unresolved import"||issue.category==="Missing declaration";
+    issue.points=uncertain?0:Math.max(({high:8,medium:4,low:1}[issue.severity]),Math.round(({high:24,medium:12,low:5}[issue.severity])/n));
     total += issue.points;
   }
   return Math.min(100,total);

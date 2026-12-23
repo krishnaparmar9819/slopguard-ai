@@ -16,6 +16,8 @@ export interface AuditIssue {
   id: string;
   severity: Severity;
   category:
+    | "Syntax error" | "Type mismatch" | "Missing property" | "Incorrect arguments" | "Invalid export"
+    | "Unresolved import" | "Missing declaration" | "Unused variable" | "Unused import" | "Runtime concern"
     | "Hallucination"
     | "Over-Engineering"
     | "Security"
@@ -50,6 +52,8 @@ export interface AuditResult {
   quality?: Record<string,number>;
   imports?: string[];
   modules?:string[];
+  incomplete?:boolean;
+  observations?:string[];
   suggestions?:string;
   verification?: Verification;
   isDemoResult?: boolean;

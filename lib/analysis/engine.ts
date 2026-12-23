@@ -1,6 +1,6 @@
 import type { AuditResult, SupportedLanguage, AuditIssue } from "@/types/audit";
 import { diagnose, type Sources } from "./compiler";
-import { demoAudit } from "./scanner";
+import { demoAudit, parserFor } from "./scanner";
 import { grade, score } from "./score";
 import { redact } from "../privacy";
 
@@ -31,7 +31,7 @@ function analyze(files:Sources,file:string,language:SupportedLanguage,extra:Audi
   const suggestions=checks.suggestions||(language==="python"?
     "# pytest review plan\n# Compare normal, empty and boundary inputs with the original implementation.\n# Verify invalid inputs against the documented exception contract.":
     "// Regression plan\n// Compare normal, empty and boundary inputs with the original implementation.\n// Check invalid inputs against the documented error contract.");
-  return {...base,modules:checks.modules,suggestions,alternative:checks.alternative,strategy:checks.strategy,dependents:checks.dependents??[],imports:checks.imports,issues,slopScore,craftGrade:grade(slopScore),quality,
+  return {...base,observations:checks.observations,incomplete:language==="python"||issues.some(i=>i.points===0||/syntax|parser/.test(i.source??"")),modules:checks.modules,suggestions,alternative:checks.alternative,strategy:checks.strategy,dependents:checks.dependents??[],imports:checks.imports,issues,slopScore,craftGrade:grade(slopScore),quality,
     metrics:{readability:quality.Readability,maintainability:quality.Maintainability,security:metric(i=>i.category==="Security"),idiomaticCraft:quality.Complexity},
     verdictTitle:issues[0]?.title??"No matching findings",
     summary:issues.length+(issues.length===1?" finding in ":" findings in ")+file+". Static checks cannot establish runtime correctness."};
@@ -39,7 +39,7 @@ function analyze(files:Sources,file:string,language:SupportedLanguage,extra:Audi
 
 export function verify(files:Sources,file:string,language:SupportedLanguage,proposal?:string,ai?:AuditResult,mode="static"):AuditResult{
   const auto=proposal===undefined&&!ai;
-  const {dependents,alternative,strategy,...original}=analyze(files,file,language,mode==="combined"?ai?.issues:[],auto);
+  const {dependents,alternative,strategy,...original}=analyze(files,file,language,mode==="combined"?ai?.issues:[],true);
   const manual=original.issues.find(i=>[
     "dynamic-eval","dynamic-function","sql-interpolation","debug-log","debug-print",
     "dom-html","react-html","unfinished-comment","empty-catch","bare-except","render-update","duplicate-body","effect-dependencies",
@@ -49,7 +49,7 @@ export function verify(files:Sources,file:string,language:SupportedLanguage,prop
   const candidates=new Map<string,string>();
   if(!auto)candidates.set(proposal??ai!.refactoredCode,proposal!==undefined?"Manual draft":"AI draft");
   else{
-    if(!manual&&original.refactoredCode!==source)candidates.set(original.refactoredCode,"Syntax-aware rewrite");
+    if(!manual&&(!original.incomplete||language==='python')&&original.refactoredCode!==source)candidates.set(original.refactoredCode,"Syntax-aware rewrite");
     if(alternative&&alternative!==source&&!candidates.has(alternative))candidates.set(alternative,strategy??"Local correction");
     if(!candidates.size)candidates.set(source,"Preserve original");
   }
@@ -81,8 +81,19 @@ export function verify(files:Sources,file:string,language:SupportedLanguage,prop
   });
   const syntax=after.issues.some(i=>/syntax|parser/.test(i.source??""))?"FAILED":"PASSED";
   const types=language==="python"?"UNSUPPORTED":regressions.length||after.issues.some(i=>i.source==="TypeScript compiler"&&i.severity==="high")?"FAILED":
-    after.issues.some(i=>i.source==="Unverified import")?"PARTIALLY VERIFIED":"PASSED";
-  const stripped=candidate.replace(/^\s*(?:\/\/|#).*$/gm,"").trim();
+    after.issues.some(i=>i.source==="Unverified import"||i.classification==="MISSING TYPE INFORMATION")?"PARTIALLY VERIFIED":"PASSED";
+  // Only a regenerated local candidate can reach application. Arbitrary edits
+  // may change signatures, calculations or side effects despite identical types.
+  const trustedEdit=candidate===alternative||(!manual&&!original.incomplete&&candidate===original.refactoredCode);
+  const tokens=(body:string)=>{
+    const list:string[]=[];
+    parserFor(body,language).parse(body).iterate({enter(n){
+      if(/Comment/.test(n.name))return false;
+      if(!n.node.firstChild&&n.to>n.from)list.push(n.name+":"+body.slice(n.from,n.to));
+    }});
+    return JSON.stringify(list);
+  };
+  const equivalent=changed&&tokens(source)===tokens(candidate);
   const unknown=after.issues.filter(i=>i.source==="Unverified import"||i.classification==="MISSING TYPE INFORMATION").map(i=>i.title);
   const warning=auto&&!changed&&manual?"Manual review required. "+manual.fixSuggestion:
     auto&&!changed&&original.issues.length?"No safe automatic revision. "+original.issues[0].fixSuggestion:
@@ -92,13 +103,12 @@ export function verify(files:Sources,file:string,language:SupportedLanguage,prop
     changed&&unknown.length?"Resolve missing imports or declarations and check the draft again.":
     changed&&ai&&redact(source)!==source?"Sensitive material was masked. Reconcile the original locally before applying.":
     changed&&syntax==="PASSED"&&types==="PASSED"&&!resolved.length?"This change did not resolve a measured finding.":
-    !stripped||stripped.length<files[file].trim().length*.45||/disabled|Bind SQL|Supply credentials/.test(candidate)
-    ?"Potential functionality loss. Review removed or disabled behavior.":"";
-  const status=warning||syntax==="FAILED"||types==="FAILED"||unmatched.length?"FAILED":
-    candidate===files[file]?"NOT RUN":"PARTIALLY VERIFIED";
+    changed&&!trustedEdit?"Manual review required. Cannot establish that the edit preserves the original interface, calculations, returns and side effects.":"";
+  const status=syntax==="FAILED"||types==="FAILED"||unmatched.length?"FAILED":
+    equivalent||!changed?"NOT RUN":language==="python"?"UNSUPPORTED":warning?"FAILED":"PARTIALLY VERIFIED";
   return {...original,mode,isDemoResult:!ai,refactoredCode:candidate,
     summary:ai?ai.summary:original.summary,
-    verification:{status,score:after.slopScore,syntax,types,tests:"NOT RUN",warning,resolved,remaining,unknown,
+    verification:{status,score:after.slopScore,syntax,types:equivalent&&types==="PASSED"?"NOT RUN":types,tests:"NOT RUN",warning:equivalent?"Only formatting or comments changed. Review manually.":warning,resolved,remaining,unknown,
       evidence:after.issues.slice(0,20).map(i=>i.lineHint+" · "+i.rule+" · "+i.title),
       introduced:[...regressions,...unmatched.map(i=>i.title)]}};
   }

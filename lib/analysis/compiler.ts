@@ -1,3 +1,6 @@
+import {inspectJS,inspectPython} from "./review";
+import {trusted} from "./trusted";
+import {category} from "./diagnostics";
 import {structural,pythonHints} from "./structure";
 import {classification,semantic} from "./category";
 import ts from "typescript";
@@ -8,7 +11,7 @@ import { parserFor } from "./scanner";
 export type Sources = Record<string,string>;
 const options: ts.CompilerOptions = {
   target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext,
-  moduleResolution: ts.ModuleResolutionKind.Bundler, jsx: ts.JsxEmit.Preserve,
+  moduleResolution: ts.ModuleResolutionKind.Bundler, jsx: ts.JsxEmit.ReactJSX, allowSyntheticDefaultImports:true, esModuleInterop:true,
   allowJs:true, checkJs:true, strict:true, noImplicitAny:false, noUnusedLocals:true,
   allowUnreachableCode:false, noUncheckedSideEffectImports:true, skipLibCheck:true, noEmit:true, types:[], moduleDetection:ts.ModuleDetectionKind.Force
 };
@@ -20,12 +23,12 @@ export function diagnose(files:Sources, file:string) {
   function add(rule:string,line:number,column:number,title:string,fix:string,source:string,endLine=line) {
     issues.push({rule,classification:classification(rule),semantic:semantic(rule),id:rule+"-"+line+"-"+column,file,line,endLine,column,lineHint:"Line "+line,
       severity:rule==="TS6133"||rule==="TS6192"?"low":rule==="TS2307"?"medium":"high",
-      category:"Hallucination",title,explanation:title,fixSuggestion:fix,source});
+      category:rule==="syntax"?"Syntax error":"Runtime concern",title,explanation:title,fixSuggestion:fix,source});
   }
   function report(rule:string,offset:number,title:string,fix:string){
     const before=files[file].slice(0,offset);
     add(rule,before.split("\n").length,offset-before.lastIndexOf("\n"),title,fix,"Structural check");
-    issues[issues.length-1].category=rule==="duplicate-body"?"Over-Engineering":"Error Handling";
+    issues[issues.length-1].category=["unsafe-html","shell-command","timer-string","unsafe-deserialization","tls-disabled"].includes(rule)?"Security":rule==="duplicate-body"?"Over-Engineering":"Error Handling";
     issues[issues.length-1].severity=rule==="duplicate-body"?"low":"medium";
   }
   if(file.endsWith(".py")){
@@ -38,6 +41,7 @@ export function diagnose(files:Sources, file:string) {
       }
     }});
     const suggestions=issues.length?"":pythonHints(tree.topNode,code,report);
+    if(!issues.some(i=>i.rule==='syntax'))inspectPython(tree.topNode,code,report);
     return {issues,imports,suggestions};
   }
   const sources=new Map<string,ts.SourceFile>();
@@ -45,13 +49,15 @@ export function diagnose(files:Sources, file:string) {
     if(!name.endsWith(".py"))sources.set("/"+name,ts.createSourceFile("/"+name,code,options.target!,true));
   }
   // Only installed compiler libraries and the in-memory project can be resolved.
+  const library=trusted(sources);
   const host:ts.CompilerHost={
     getDefaultLibFileName:()=>"/lib.es2022.full.d.ts",
     getCurrentDirectory:()=>"/",getCanonicalFileName:n=>n,useCaseSensitiveFileNames:()=>true,
-    getNewLine:()=>"\n",writeFile:()=>{},directoryExists:n=>n==="/",
-    fileExists:n=>sources.has(n),readFile:n=>sources.get(n)?.text,
+    getNewLine:()=>"\n",writeFile:()=>{},directoryExists:n=>n==="/"||n.startsWith("/node_modules"),
+    fileExists:n=>sources.has(n)||library.read(n)!==undefined,readFile:n=>sources.get(n)?.text??library.read(n),
     getSourceFile(n){
       if(sources.has(n))return sources.get(n);
+      if(n.startsWith('/node_modules/'))return library.get(n);
       if(!/^\/lib\.[a-z0-9.]+\.d\.ts$/.test(n))return;
       if(!libs.has(n)){
         const src=ts.sys.readFile(path.join(lib,n.slice(1)));
@@ -60,7 +66,7 @@ export function diagnose(files:Sources, file:string) {
       return libs.get(n);
     }
   };
-  const program=ts.createProgram([...sources.keys()],options,host);
+  const program=ts.createProgram([...sources.keys(),...library.roots],options,host);
   const unit=sources.get("/"+file)!;
   for(const statement of unit.statements)if(ts.isImportDeclaration(statement))imports.push(statement.moduleSpecifier.getText(unit));
   const syntax=program.getSyntacticDiagnostics(unit);
@@ -73,6 +79,14 @@ export function diagnose(files:Sources, file:string) {
       d.code===2339||d.code===2551?"Check the property against the receiver's declared type.":
       d.code===2554?"Match the required argument count.":"Correct the indicated declaration or expression and recheck.",
       syntax.some(item=>item===d)?"TypeScript syntax":d.code===2307?"Unverified import":"TypeScript compiler",end.line+1);
+    const last=issues[issues.length-1];
+    const inImport=unit.statements.some(s=>ts.isImportDeclaration(s)&&s.pos<=(d.start??0)&&s.end>(d.start??0));
+    last.category=category(d.code,syntax.some(x=>x===d),inImport);
+    if(last.category==="Unresolved import"||last.category==="Missing declaration"){
+      last.severity="low";
+      last.classification=last.category==="Unresolved import"?"MISSING DEPENDENCY":"MISSING TYPE INFORMATION";
+      last.fixSuggestion=last.category==="Unresolved import"?"Check spelling, installation and declaration availability. Package existence is unverified.":"Include the declaration or correct the reference before applying changes.";
+    }
   }
   const dependents:string[]=[];
   if(sources.size>1)for(const [name,source] of sources){
@@ -86,13 +100,13 @@ export function diagnose(files:Sources, file:string) {
   const modules=unit.statements.filter(ts.isImportDeclaration).map(statement=>{
     const spec=statement.moduleSpecifier;
     const symbol=checker.getSymbolAtLocation(spec);
-    const local=symbol?.declarations?.some(d=>sources.has(d.getSourceFile().fileName));
+    const local=symbol?.declarations?.some(d=>sources.has(d.getSourceFile().fileName)||d.getSourceFile().fileName.startsWith("/node_modules/"));
     const line=unit.getLineAndCharacterOfPosition(statement.getStart()).line+1;
     const end=unit.getLineAndCharacterOfPosition(statement.end).line+1;
     const problems=issues.filter(i=>i.line!>=line&&i.line!<=end);
     const status=problems.some(i=>["TS2305","TS2724","TS2614","TS1192"].includes(i.rule??""))?"CONFIRMED INVALID":
       !local?(spec.getText().slice(1).startsWith(".")?"MISSING DEPENDENCY":"UNVERIFIED"):
-      problems.length?"UNVERIFIED":"CONFIRMED VALID";
+      problems.some(i=>i.severity==="high")?"UNVERIFIED":"RESOLVED · CONFIRMED VALID";
     return spec.getText()+" · "+status;
   });
   let alternative:string|undefined;
@@ -133,5 +147,7 @@ export function diagnose(files:Sources, file:string) {
       }
     }
   }
-  return {issues,imports,modules,dependents,suggestions,alternative,strategy};
+  const {observations,typo}=inspectJS(unit,checker,report);
+  if(typo&&!alternative){alternative=typo;strategy="Match a unique string method by case"}
+  return {observations,issues,imports,modules,dependents,suggestions,alternative,strategy};
 }

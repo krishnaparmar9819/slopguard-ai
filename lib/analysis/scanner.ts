@@ -1,3 +1,4 @@
+import {credentialPattern} from "../privacy";
 import type { SyntaxNode } from "@lezer/common";
 import { parser as javascript } from "@lezer/javascript";
 import { parser as python } from "@lezer/python";
@@ -146,7 +147,6 @@ const reactParser = javascript.configure({ dialect: "ts jsx" });
 const functionNodes = new Set(["FunctionDeclaration", "FunctionExpression", "ArrowFunction", "MethodDeclaration"]);
 const nestedNodes = new Set([
   "IfStatement", "ForStatement", "WhileStatement", "ConditionalExpression",
-  "ArrowFunction", "FunctionExpression", "LambdaExpression",
 ]);
 
 function children(node: SyntaxNode) {
@@ -340,8 +340,8 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
     const literal = text(node);
     const prefix = code.slice(Math.max(0, node.from - 200), node.from);
     const key = /([\w-]*(?:secret|token|api[_-]?key|password|passwd|private[_-]?key))["']?\s*(?::\s*str(?:ing)?\s*)?[:=]\s*(?:process\.env\.\w+\s*(?:\|\||\?\?)\s*)?$/i.exec(prefix);
-    if (/\bsk-[\w-]{3,}/.test(literal) ||
-        (key && /^["'`][^"'`]+["'`]$/.test(literal) && !node.getChild("Interpolation"))) {
+    if (credentialPattern.test(literal) ||
+        (key && node.parent?.name!=="JSXAttribute" && /^["'`][^"'`]+["'`]$/.test(literal) && !node.getChild("Interpolation"))) {
       report("literal-secret", node.from);
       const env = (key?.[1] ?? "API_KEY").replace(/([a-z])([A-Z])/g, "$1_$2").replace(/-/g, "_").toUpperCase();
       const value = isPython ? 'os.environ["' + env + '"]'
@@ -357,11 +357,13 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
       else replace(node, node.parent?.name === "JSXAttribute" ? "{" + value + "}" : value, "removed credentials");
     }
     for (const match of literal.matchAll(/\bhttp:\/\/[^\s"'`]+/gi)) {
+      if(/^http:\/\/(?:localhost|127(?:\.\d+){3}|\[::1\])(?=[:/?#]|$)/i.test(match[0])||
+        /^http:\/\/www\.w3\.org\/(?:2000\/svg|1999\/(?:xhtml|xlink)|XML\/1998\/namespace)$/i.test(match[0]))continue;
       const at = node.from + match.index;
       report("http-url", at);
       edits.push({ from: at, to: at + 4, replacement: "https", label: "upgraded HTTP URLs" });
     }
-    const sql = /\b(?:SELECT|INSERT\s+INTO|UPDATE|DELETE\s+FROM)\b/i.exec(literal);
+    const sql = /^(?:[fFrR]{0,2}["'\x60]+)\s*(?:SELECT\s+[\s\S]+?\s+FROM\s+[\w"\x60[]+|INSERT\s+INTO\s+\w+|UPDATE\s+\w+\s+SET\b|DELETE\s+FROM\s+\w+)/i.exec(literal);
     if (!sql || !(node.getChild("Interpolation") || node.getChild("FormatReplacement") ||
         /\$\{/.test(literal) || /^\s*(?:\+|%|\.format\s*\()/.test(code.slice(node.to, node.to + 32)))) return;
     report("sql-interpolation", node.from + sql.index);

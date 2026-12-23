@@ -179,6 +179,7 @@ async function audit(req: Request) {
   const resolvedKey=apiKey?.trim();
   if(!resolvedKey)return errorResponse("Enter your own API key or switch to Static Analysis.",401);
 
+  if(redact(code)!==code||/\[redacted\]/i.test(code))return errorResponse("Possible private data detected. Nothing was sent to AI. Use static analysis or replace sensitive inputs.",422);
   try {
     const openai = new OpenAI({ apiKey: resolvedKey, timeout: 20000, maxRetries: 0 });
     const diagnostics=retry?verify(files as Record<string,string>,file,lang,code).issues.slice(0,8).map(i=>({rule:i.rule,line:i.line,category:i.category})):undefined;
@@ -188,11 +189,12 @@ async function audit(req: Request) {
       response_format: { type: "json_object" },
       messages: [
         { role: "system", content: systemPrompt },
-        { role: "user", content: JSON.stringify({ language:lang, code:redact(code),retry,diagnostics }) },
+        { role: "user", content: JSON.stringify({ language:lang, code,retry,diagnostics }) },
       ],
     }, {signal:req.signal});
     if(completion.choices[0]?.message.refusal)return errorResponse("Model declined this request. Try Static Analysis.",422);
     const parsedResult = parseAudit(completion.choices[0]?.message.content ?? null);
+    if(redact(parsedResult.refactoredCode)!==parsedResult.refactoredCode||/\[(redacted|credential removed)\]/i.test(parsedResult.refactoredCode))return errorResponse("AI returned sensitive or masked content. Draft blocked.",422);
     if(parsedResult.refactoredCode.includes("\0")||parsedResult.refactoredCode.length>24000)return errorResponse("AI proposal too large",422);
     parsedResult.issues.forEach((i,n)=>{i.source="AI suggested";i.id="ai-"+n});
     return run(parsedResult);

@@ -34,3 +34,7 @@ The compiler compares diagnostic messages as a multiset across dependent files. 
 ## Excellence review
 
 Rechecked all 22 original positions. The prior table’s decisions stand. Cases 9, 14, 15, 17, 21, 22, 33 and 34 lack context. Cases 19, 20 and 25 require behavior or dependency decisions. Cases 26, 27 and 31 lack Python typing. Cases 30 and 31 risk lost output. Case 32 needs a human decision and case 35 still lacks executable evidence. No new diagnostic appeared in those 22 comparisons. The new retry regression covers an additional safe alternative outside this denominator.
+
+## Master replay
+
+All 22 positions above retained. Same five eligible (16, 23, 24, 28, 29), zero new diagnostics. Of 17 withheld or blocked, 9 and 21 have compiler failures, 26 reports unsupported Python typing, 35 has no executable token change and reports NOT RUN. Other holds keep source unchanged. Missing declarations lower coverage. Logging a rejection leaves HTTP policy open. Static eligibility requires human review. With separate declarations in tests/master.ts, 15, 17 and 34 reached partial verification without new issues. Case 14 remains a dependency policy decision. The contextual 3/4 does not change the historical denominator.
