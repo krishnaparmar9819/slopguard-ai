@@ -123,7 +123,7 @@ function Scores({ result }: { result: AuditResult }) {
       <div className="flex items-center gap-3">
         <div className="flex-1">
           <div className="flex items-baseline gap-2">
-            <span className="text-sm font-medium text-slate-300">Slop Score</span>
+            <span className="text-sm font-medium text-slate-300">Slop Score · lower is better</span>
             <span className="text-2xl text-white font-bold tabular-nums">{result.slopScore}<span className="text-sm font-normal text-slate-400"> / 100</span></span>
           </div>
           <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-700">
@@ -140,12 +140,13 @@ function Scores({ result }: { result: AuditResult }) {
       <p className="mt-1 text-sm leading-relaxed text-slate-400">{result.summary}</p>
       {result.slopScore===0&&!result.incomplete&&<p className="mt-2 text-sm text-cyan-200">No matching issues were detected by the checks that ran. Missing context carries zero points.</p>}
       {result.observations?.map(note=><p key={note} className="mt-2 text-xs text-amber-200">{note}</p>)}
-      {result.incomplete?<p className="mt-2 text-sm text-amber-200">Limited assessment · {result.language==="python"?"Python syntax and selected literal checks only. Full typing unsupported.":"Resolve syntax or missing declarations to improve coverage."}</p>:<div className="mt-4 grid grid-cols-2 gap-x-5 gap-y-3 border-t border-white/10 pt-4">
+      {result.incomplete?<p className="mt-2 text-sm text-amber-200">Limited Coverage · {result.language==="python"?"Python syntax and selected literal checks only. Full typing unsupported.":"Resolve syntax or missing declarations to improve coverage."}</p>:<div className="mt-4 grid grid-cols-2 gap-x-5 gap-y-3 border-t border-white/10 pt-4">
+        <p className="col-span-2 text-xs text-slate-300">Quality estimates · higher means fewer deductions</p>
         {penalties(result.issues).map(([label, points]) => (
           <div key={label}>
-            <div className="mb-1 flex justify-between gap-1 text-xs text-slate-300">{label}<span className="font-mono">{points} pts</span></div>
+            <div className="mb-1 flex justify-between gap-1 text-xs text-slate-300">{label}<span className="font-mono">{Math.max(0,100-points)} / 100</span></div>
             <div className="h-1.5 rounded-full bg-slate-700">
-              <div className="h-full rounded-full bg-amber-400" style={{ width: Math.min(100,points) + "%" }} />
+              <div className="h-full rounded-full bg-cyan-400" style={{ width: Math.max(0,100-points) + "%" }} />
             </div>
           </div>
         ))}
@@ -302,7 +303,7 @@ function Report({ result, original, previous, onApply,onVerify,onJump,onRetry,re
       {tab===0&&<>
         <Scores result={result}/>
         <details className="my-3 text-sm"><summary className="cursor-pointer text-cyan-300">Score breakdown & coverage</summary>
-        <p className="my-2">High +24, medium +12, low +5. Divide each repeated rule by occurrence and round, with minimums 8 / 4 / 1. Same rule and location counted once. Missing context adds zero. Total capped at 100. Bars show related penalties, lower is better.</p>
+        <p className="my-2">High +24, medium +12, low +5. Divide each repeated rule by occurrence and round, with minimums 8 / 4 / 1. Same rule and location counted once. Missing context adds zero. Total capped at 100. Quality bars subtract category penalties from 100. Higher means fewer deductions, without any guarantee of correctness.</p>
         <p>Correctness includes compiler, API and error-handling findings. Maintainability includes unused code, complexity and long lines.</p>
         {result.issues.map(i=><p key={i.id}>{i.category} · {i.title} +{i.points}</p>)}
         <p>Parser and structural rules run on source. JS, TS and React also use compiler diagnostics with selected installed declarations. External versions and runtime behavior remain unverified.</p>

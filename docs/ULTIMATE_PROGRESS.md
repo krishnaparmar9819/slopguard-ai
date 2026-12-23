@@ -5,3 +5,5 @@
 At bee25bf revising scanner, review, structure, compiler, API, page, quality bars and tests. Fixed width false alarms, direct hook conditions, offset timer handles, literal JS property access and Python JSON calls. Shared original compiler program within one static project request. Candidate analyses remain separate. Intermediate holdout 29 TP, 30 TN, 0 FP and 3 strict misses. Next verify full suite and freeze.
 
 Frozen analyzer a8a36fc. npm test passed including 52 fixtures, six controls, 5/22 strict proposals, 3/4 contextual and new regressions. Separate 36 replay F1 .9756. Freeze tests/latest.json, matcher and protocol before measurement. No tuning against the new set.
+
+First evaluation ae0fee4, analyzer a8a36fc. Exact 28/32 defects and 32/32 controls, semantic 29/32, 17 limited inputs. No changes to the analyzer after measurement. Current workspace displays these data. Remaining release reproduction, browser, deck and evidence.

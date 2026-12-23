@@ -26,7 +26,8 @@ export function Clock() {
   return <time>{now.toLocaleTimeString()}</time>;
 }`},
  {label:"B · Label formatter",language:"typescript",code:"export function label(name: string) {\n  return name.trim().toUppercase();\n}"},
- {label:"C · Check a caller",language:"typescript",code:"export function price(units: number) {\n  return units * 12;\n}"}
+ {label:"C · Check a caller",language:"typescript",code:"export function price(units: number) {\n  return units * 12;\n}"},
+ {label:"D · Missing pricing policy",language:"typescript",code:"import { discount } from './policy';\nexport const amount = discount(120);"}
 ] as const;
 function languageOf(file:string):SupportedLanguage{
  return file.endsWith(".py")?"python":file.endsWith("x")?"react":file.endsWith(".js")?"javascript":"typescript";
@@ -60,7 +61,7 @@ export default function Home(){
    if(index===-1)fixed++;else rest.splice(index,1);
   }
   last.current.set(name,{series,score:r.slopScore,rules});
-  const entry:Entry={id:++ids.current.audit,series,time:new Date().toISOString(),score:r.slopScore,grade:r.craftGrade,total:rules.length,
+  const entry:Entry={id:++ids.current.audit,series,time:new Date().toISOString(),score:r.slopScore,grade:r.incomplete?'Limited Coverage':r.craftGrade,total:rules.length,
     high:r.issues.filter(i=>i.severity==="high").length,resolved:r.verification?.resolved.length??0,remaining:r.verification?.remaining.length??0,
     status:r.verification?.status??"NOT RUN",mode:r.mode??"static",delta:prior?r.slopScore-prior.score:undefined,newCount:prior?rest.length:undefined,fixed:prior?fixed:undefined};
   setHistory(old=>[entry,...old].slice(0,20));
@@ -107,11 +108,13 @@ export default function Home(){
   logAttempt("Request started · no completed response");
   const reports:Results={};
   try{
-   for(const key of candidate===undefined&&selected==="static"?Object.keys(project):[name]){
+   const batch=candidate===undefined&&selected==="static"&&Object.keys(project).length>1;
+   {
+    const key=name;
     setBusy(key);
     const response=await fetch("/api/audit",{method:"POST",headers:{"Content-Type":"application/json"},
      signal:AbortSignal.any([controller.signal,AbortSignal.timeout(30000)]),
-     body:JSON.stringify({code:project[key],file:key,files:project,language:languageOf(key),mode:selected,candidate,retry,
+     body:JSON.stringify({batch,code:project[key],file:key,files:Object.fromEntries(Object.entries(project).filter(([n])=>n!==key)),language:languageOf(key),mode:selected,candidate,retry,
       apiKey:selected==="static"?undefined:apiKey})});
     const data=await response.json();
     if(controller.signal.aborted)return;
@@ -124,7 +127,9 @@ export default function Home(){
       logAttempt((duplicate?"Repeated draft · ":"")+v.status+" · "+v.remaining.length+" remaining · "+v.introduced.length+" new");
       if(duplicate){setError("Repeated AI draft. Original and prior review preserved.");return}
     }
-    reports[key]={...data,analyzedAt:new Date().toISOString(),language:languageOf(key),files:Object.keys(project)};
+    for(const n of batch?Object.keys(project):[name]){
+     reports[n]={...(batch?data.reports[n]:data),analyzedAt:new Date().toISOString(),language:languageOf(n),files:Object.keys(project)};
+    }
    }
    setResults(old=>candidate===undefined&&selected==="static"?reports:{...old,...reports});
    record(name,reports[name]);
@@ -194,9 +199,10 @@ export default function Home(){
  <details className="relative"><summary className="cursor-pointer text-cyan-300">Benchmark</summary>
  <div className="absolute right-0 z-30 w-96 rounded-xl border border-slate-700 bg-slate-900 p-4 shadow-xl">
  <h2 className="text-sm font-semibold text-white">Benchmark evidence · 23 Dec 2026</h2>
- <p className="mt-1 text-slate-300">Engine d5ad600 · defects / controls · precision / recall / F1</p>
+ <p className="mt-1 text-slate-300">Engine a8a36fc · defects / controls · precision / recall / F1</p>
  {[
- ["Internal holdout · 62","32 / 30","0.730 / 0.844 / 0.783","Category match. Ten clean controls flagged for line length. Six extra draft decisions scored separately."],
+ ["New internal pairs · 64","32 / 32","1.000 / 0.875 / 0.933","Exact diagnostic match. Two different compiler codes and two missed Python targets. Full typing unavailable for Python."],
+ ["Internal replay · 62","32 / 30","1.000 / 0.906 / 0.951","After tuning. Historical F1 0.783 at d5ad600. Three misses under the original matcher. Six separate draft checks."],
  ["External replay · 50","26 / 24","1.000 / 0.923 / 0.960","Reconstructed rule targets after tuning. Baseline F1 0.372 at ea1b8c7. Two Python misses."],
  ["Earlier synthetic · 44","26 / 18","1.000 / 0.885 / 0.939","Exact rule replay. Three related diagnostic codes missed."],
  ["Historical replay · 36","21 / 15","1.000 / 0.952 / 0.976","Exact rule replay. One related code missed."],
@@ -204,6 +210,7 @@ export default function Home(){
  ].map(([title,counts,metrics,note])=><section key={title} className="mt-3 border-t border-slate-700 pt-2">
  <strong className="text-white">{title}</strong><span className="float-right">{counts}</span>
  <p className="my-1 font-mono text-cyan-200">{metrics}</p><p>{note}</p></section>)}
+ <p className="mt-2 text-slate-300">Codex helped reproduce failures and freeze the analyzer before the paired evaluation. See the repository evidence pack.</p>
  <p className="mt-3 text-amber-200">Small sets. Runtime behavior untested.</p></div></details>
  <Health reports={results} names={ranked} versions={versions} jump={(n,line)=>{cancel();select(n);setPrevious(undefined);requestAnimationFrame(()=>jump(line))}}/>
  <Timeline rows={history} clear={()=>{last.current.clear();setHistory([])}}/>
