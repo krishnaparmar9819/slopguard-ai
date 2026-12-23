@@ -15,3 +15,5 @@ First measurement at d85ba18 stored in FRESH_FINAL_EVALUATION.md. 27 TP, 20 TN, 
 Workspace adds three audited examples, a coverage-aware score display, retry deduplication and grouped measurements. TypeScript, ESLint, npm test, dependency metadata and production build passed. Chrome startup race fixed by waiting for a successful response. First controlled capture passed. Rerunning after penalty bar and mobile adjustments. Preserve original bundle. Next package source, verify clean reproduction and finish materials.
 
 At c5c0304 final UI build passed. Updated lifecycle, attribution, measurement and release guidance. Remote HEAD 1f35df4. No publication. Preparing clean reproduction using the frozen package manifests.
+
+Production Chrome replay passed at c5c0304 across five layouts. Private 1440 × 900 automated clip validated at 133.39 seconds. Updated deck reviewed in 12 previews with package checks and notes. Clean staging ZIP matched ea1cb84 manifests. Offline npm ci installed 361 packages with peer and install-script warnings. Tests, static-only build and scripts/demo-check.mjs passed. Pending final archive checksums and publication decisions.

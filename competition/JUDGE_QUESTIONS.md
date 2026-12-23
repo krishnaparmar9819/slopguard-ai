@@ -34,7 +34,7 @@ Static mode works. AI mode offers a switch back to static analysis.
 
 ### 9. Where does source go?
 
-The browser sends files to the application server. AI mode also sends redacted active source to OpenAI. Remove sensitive data first.
+The browser sends files to the application server. AI mode sends the active file to OpenAI after consent and best-effort sensitive-data checks. Remove sensitive data first.
 
 ### 10. Which languages work?
 
@@ -107,3 +107,35 @@ No. Mocks covered malformed proposals and rate limits. Live AI was not run.
 ### 27. How can I reproduce the evidence?
 
 Use Node 24, npm ci, npm test, npm run evaluate, npm run fresh, npm run build and node scripts/browser-smoke.mjs with Chrome installed.
+
+### 28. Why did the original reviewer F1 reach only 0.372?
+
+The reconstructed labels counted missed defect categories and clean examples flagged by unrelated checks. Valid imports and broad string rules hurt both coverage and precision.
+
+### 29. What changed afterward?
+
+Codex added trusted declarations, narrower string checks and structural rules. The same 50 cases reached 0.960 after tuning. That figure measures replay.
+
+### 30. What did a fresh review find?
+
+On 62 internal detection cases F1 was 0.783. Long lines triggered all ten false positives. React had the weakest language result at 0.556. See docs/HOLDOUT_GROUPS.md.
+
+### 31. Why block a proposal that compiles?
+
+A constant label still type-checks but discards the input. Only edits reproduced by the supported local transformations can qualify. Two expected approvals also failed.
+
+### 32. What happens to missing types?
+
+Missing declaration and unresolved import reports carry zero points and mark coverage incomplete. Standard and selected installed declarations help. The server never installs uploaded packages.
+
+### 33. How are compiler reports distinguished?
+
+The UI distinguishes syntax, missing members, arguments, exports, missing context and unused declarations. TS2339 and TS2551 remain distinct in exact matching.
+
+### 34. Which decisions came from the developer?
+
+The developer specified the product, historical controls, human approval boundary, privacy restrictions and submission goals. Codex implemented and tested the recorded revisions. Historical model effort is Not Recorded.
+
+### 35. Does an AI key change the evidence standard?
+
+No. The server checks candidate code independently. AI requires explicit consent and a user key. Live paid tests were not run.

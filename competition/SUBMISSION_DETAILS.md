@@ -30,7 +30,7 @@ The project progressed from an audit contract and interactive editor through det
 
 ## Evidence and limitations
 
-All 52 development expectations and six compiler controls passed. Exact F1 reached 0.976 on 36 regression cases. On the first run of 44 new synthetic cases, precision was 1.000, recall 0.885 and F1 0.939. These are targeted checks. Five of 22 original proposals passed strict static review. Human review and runtime tests remain necessary. Python typing, arbitrary nested projects and comprehensive package validation remain unsupported. Next steps include isolated type checking, independent repository evaluations and stronger resource controls.
+All 52 development expectations and six compiler controls passed. Exact F1 reached 0.976 on 36 regression cases. On the first run of 44 earlier synthetic cases, precision was 1.000, recall 0.885 and F1 0.939. These are targeted checks. Five of 22 original proposals passed strict static review. Human review and runtime tests remain necessary. Python typing, arbitrary nested projects and comprehensive package validation remain unsupported. Next steps include isolated type checking, independent repository evaluations and stronger resource controls.
 
 ## Access
 
@@ -38,7 +38,7 @@ Configured repository verified through Git remote branch main at the start of fi
 
 The final changes await publication. Public access to this version is unverified. Live URL is Not Recorded.
 
-Extract SlopGuard_Excellence_Source.zip, open a terminal in the project root and run the following with Node 24.
+Extract SlopGuard_Final_Application.zip, open a terminal in the project root and run the following with Node 24.
 
 ```sh
 npm ci
@@ -46,4 +46,10 @@ npm run build
 npm start
 ```
 
-Open http://localhost:3000 and choose Static Analysis. Use npm test, npm run evaluate and npm run fresh to reproduce measurements. See docs/EVIDENCE_INDEX.md, docs/EXCELLENCE_FINAL_REPORT.md and docs/FIX_VERIFICATION_ANALYSIS.md.
+Open http://localhost:3000 and choose Static Analysis. Use npm test, npm run evaluate, npm run fresh and npm run holdout to reproduce measurements. See docs/EVIDENCE_INDEX.md, docs/EXCELLENCE_FINAL_REPORT.md and docs/FIX_VERIFICATION_ANALYSIS.md.
+
+## Current competition evidence
+
+An external review reproduced F1 of 0.372 on 50 cases. After targeted changes the same set reached 0.960. A separate internal reviewer supplied 62 new detection cases and six draft checks. Detection precision was 0.730, recall 0.844 and F1 0.783. All four risky drafts were blocked. The two expected approvals were also blocked. These results measure static review on synthetic inputs. No general accuracy guarantee follows.
+
+Try A · React clock cleanup, B · Label formatter and C · Check a caller. See docs/FINAL_BENCHMARK_COMPARISON.md, docs/MODEL_USAGE_LOG.md and docs/COMPETITION_MASTER_FINAL_REPORT.md. Match the local version to the private manifest. No paid AI testing or live deployment is claimed.
