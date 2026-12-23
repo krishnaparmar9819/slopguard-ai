@@ -24,3 +24,7 @@ Synthetic evaluation and an actual Chrome demonstration are now available. Exter
 ## Excellence review
 
 The 44-case measurement is internal. Full Python typing, independent evaluation, hosted CI, public demo, author metadata decision, narration and competition submission still need attention. The private recovery and screenshot folders are excluded. No project score is forecast.
+
+## Competition review · 23 December 2026
+
+Full Python typing, process isolation, complete dependency resolution, broader external validation and actual hosted testing remain open. Ten clean holdout controls attracted a style finding. Two safe-looking changes still need manual review. No claim of general accuracy.

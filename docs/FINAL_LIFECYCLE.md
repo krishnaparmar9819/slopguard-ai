@@ -18,3 +18,7 @@ The release manifest identifies the final commit without embedding a self-refere
 ## Excellence review
 
 The existing eight-stage mapping is historical. New review and testing evidence includes a frozen internal check set (e574595), structured checks (828bd4c), Chrome journeys and consent (1eb6827), then cross-file and reliability checks (cfa1902). See EXCELLENCE_PROGRESS.md and EXCELLENCE_FINAL_REPORT.md. Public deployment remains unapproved.
+
+## Competition review · 23 December 2026
+
+Discovery and requirements came from the user and reviewer artifacts. Design chose an offline declaration allowlist. Implementation at cc48f32 revised compiler, rules, scoring and privacy. Debugging at d5ad600 narrowed a fallback rule. QA at d85ba18 froze expectations. Release preparation adds an explicit free-service configuration and private checksummed archives. Maintenance starts with replaying the grouped holdout. See FINAL_MASTER_PROGRESS.md for verification and remaining steps.

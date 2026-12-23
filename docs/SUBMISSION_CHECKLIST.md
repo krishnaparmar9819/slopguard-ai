@@ -16,3 +16,7 @@
 ## Final review
 
 The previous list is historical. Use FINAL_COMPLETION_REPORT.md and the standalone release checklist for the final revision. Confirm author email exposure before a normal push. Verify public README, AGENTS.md, evidence links and hosted CI after publication. Confirm demo URL or runnable ZIP, review narration and submit manually.
+
+## Competition review · 23 December 2026
+
+Remote HEAD observed at 1f35df4. Review author metadata, free hosting limits and demo narration before publication. Verify the deployed audit and CI after separate approval. Check current competition form fields and deadline manually. No form submitted.

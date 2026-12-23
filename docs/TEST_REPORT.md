@@ -20,3 +20,7 @@ Local PASS for npx tsc --noEmit, zero-warning ESLint, npm test, installed depend
 ## Excellence review
 
 Node 24.24.0 passed npx tsc --noEmit, npm run lint -- --max-warnings=0, npm test and npm run build. All 20 direct version checks matched. npm run evaluate and npm run fresh are measurement commands and report misses. Chrome via npm run browser passed two complete runs after scoping a mock alert assertion. Coverage includes empty and valid inputs, four language modes, malformed revision rejection, missing imports, ZIP caller mismatch, suggestions, copy/download, three mocked failures and cap, history export, health navigation, report downloads, PDF generation, re-audit, restore, undo, cancellation and mobile tabs. Screenshots in private ExcellenceQA-1797968707854. No live model, physical-device, other browser or external deployment test. Previous static-only build checks remain historical.
+
+## Competition review · 23 December 2026
+
+Run npx tsc --noEmit, npm run lint -- --max-warnings=0, npm test, node scripts/check-installed.mjs, npm run evaluate, npm run fresh, npm run holdout, npm run build and npm run browser with local Chrome. Tests cover mocked success, malformed output, authentication, 429, timeout, aborted requests, withheld secrets, three retries and invalid revisions. Live AI NOT RUN. After separate authorization only, use the synthetic formatter typo and the clock interval example once each with no private data. Review spending and response validity before any retry.

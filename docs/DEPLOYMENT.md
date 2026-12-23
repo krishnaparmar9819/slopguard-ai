@@ -21,3 +21,7 @@ For a Render Node Web Service use Node 24, build with `npm ci && npm run build`,
 ## Final review
 
 Proposed demo name slopguard-ai. Use a [Render free web service](https://render.com/docs/free) only if available within free limits. Free instances can sleep. Decline paid upgrades. A public deployment exposes the homepage and audit endpoint. Configure no account-funded secret. The API caps bodies at 160,000 bytes and six source strings of 20,000 UTF-16 units each. Candidate cap is 24,000 units. ZIP extraction runs in the browser. The compiler reads installed standard declarations and uses CPU and memory per request. Measure concurrency and peak memory on the host, enforce request limits and restrict demo access. No hard process isolation or global rate limiter. Provider capacity unverified. Test static, missing-key fallback and ZIP after approval.
+
+## Competition review · 23 December 2026
+
+render.yaml proposes slopguard-ai on a [free Render web service](https://render.com/docs/free) with Node 24 and NEXT_PUBLIC_STATIC_ONLY=1 at build and runtime. No keys or payment method. Disable auto deployment. [Compute limits](https://render.com/docs/compute-plans) of 512 MB and 0.1 CPU leave little headroom. Cold starts after 15 minutes idle and shared monthly hours can interrupt demos. Local process memory is not a hosted capacity test. Avoid paid upgrades, restrict access and stop on resource pressure. Verify / and POST /api/audit with public fixtures and check AI denial before sharing.

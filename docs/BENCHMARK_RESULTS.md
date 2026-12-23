@@ -37,3 +37,7 @@ Separate internal synthetic evaluation frozen at b3c7c90 and first run after 7cb
 ## Excellence review
 
 [Frozen first run and methodology](FRESH_EVALUATION_RESULTS.md). Replaying the original 36 cases now gives exact F1 0.976 (20/21 targets), up from 0.923. The new 44-case suite produced exact F1 0.939. The later cfa1902 regression run preserved both confusion matrices. Development median/P95 33.66/147.77 ms, 36-case replay 45.25/147.90 ms and 44-case replay 31.46/89.30 ms on a busy host. Earlier 8309a51 baseline development and replay medians were 39.69 and 18.99 ms. An intermediate run measured 15.09 and 13.97 ms. Workload contention precludes a reliable speedup claim. No HTTP or browser time included.
+
+## Competition review · 23 December 2026
+
+Use [the current comparison](FINAL_BENCHMARK_COMPARISON.md). Earlier results below or above are historical. Development controls and reviewed examples must stay separate from the first internal holdout.

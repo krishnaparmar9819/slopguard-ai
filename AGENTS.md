@@ -28,3 +28,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 ## Final review
 
 Keep the 22 original proposal positions intact. Run npm run evaluate separately from development checks and report any tuning. Never execute uploads. Run node scripts/check-installed.mjs only against trusted project dependencies. Use local Chrome after a production build for scripts/browser-smoke.mjs. Keep captures outside Git.
+
+## Competition review · 23 December 2026
+
+Keep d5ad600 as the historical analyzer freeze. Run npm run holdout separately. Preserve the raw first run and the corrected grouping replay. Treat future runs as regressions. Test the static-only build separately with node scripts/demo-check.mjs.

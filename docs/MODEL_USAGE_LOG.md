@@ -1,0 +1,7 @@
+# Model usage and attribution
+
+The current development environment identifies Codex based on GPT-6. Exact selectable variant, reasoning-effort control and historical selection rationale are Not Recorded. The implementation used the available session for code edits, shell checks and browser automation. A separate internal reviewer authored cases after the analyzer freeze without inspecting implementation files. It inherited conversation context.
+
+The user set the limits on execution, publishing and paid requests. Earlier GitHub Copilot setup and ChatGPT review are separate from Codex edits. The user attributes the logging observation to Gemini and the supplied evaluation to Claude. Their model settings are Not Recorded. The application requests gpt-4o-mini at temperature 0.2 for optional JSON drafts. SDK behavior was mocked.
+
+The user supplied the rubric covering lifecycle, Codex fit, model discipline, working result and originality. Official wording and weighting could not be independently confirmed. No marks estimated.

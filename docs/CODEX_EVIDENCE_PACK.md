@@ -18,3 +18,7 @@ See [eight-stage record](FINAL_LIFECYCLE.md), [case review](FIX_VERIFICATION_ANA
 ## Excellence review
 
 The review ideas came from the user’s description of a ChatGPT review. No matching update ZIP or REVIEW_UPDATE.md was present. Codex implemented the structural checks and tested them locally. e574595 froze expectations, 828bd4c implemented compiler and retry work, 1eb6827 integrated UI and cfa1902 tightened eligibility. See [first-run evidence](FRESH_EVALUATION_RESULTS.md). Historical model and effort settings remain Not Recorded. Existing Copilot co-author trailers belong to earlier history.
+
+## Competition review · 23 December 2026
+
+Codex reproduced the independent review at 8a21710, implemented bounded declaration resolution and verification at cc48f32, and corrected a fallback false positive at d5ad600. QA expectations and the matcher were committed at d85ba18. See MODEL_USAGE_LOG.md and EXTERNAL_REVIEW_RESPONSE.md for attribution and limits.
