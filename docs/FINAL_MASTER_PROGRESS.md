@@ -9,3 +9,7 @@ Analyzer freeze. Compiler, scanner, score, privacy and draft gate changed. TypeS
 Pre-holdout regression at cc48f32 caught a false positive on intentional JSON parse fallback. Narrowed the null-handler warning to discarded awaited operations before releasing the holdout. No benchmark expectation changed.
 
 Analyzer frozen d5ad600. External replay identical. Separate reviewer supplied 68 internal rows after freeze. Commit cases and matcher before first measurement. tests/master.ts also covers mocked SDK timeout. Pending holdout and UI.
+
+First measurement at d85ba18 stored in FRESH_FINAL_EVALUATION.md. 27 TP, 20 TN, 10 FP, 5 FN. Group keys React and Python collided across language and target. Keep raw first report and separate group names for the corrected breakdown only. No matcher or engine change. Next validate workspace journeys.
+
+Workspace adds three audited examples, a coverage-aware score display, retry deduplication and grouped measurements. TypeScript, ESLint, npm test, dependency metadata and production build passed. Chrome startup race fixed by waiting for a successful response. First controlled capture passed. Rerunning after penalty bar and mobile adjustments. Preserve original bundle. Next package source, verify clean reproduction and finish materials.

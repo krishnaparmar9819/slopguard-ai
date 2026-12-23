@@ -8,7 +8,7 @@ import {
 import {Suggestions,Explanation} from "./ReviewTools";
 import {revisions} from "@/lib/project";
 import {redact} from "@/lib/privacy";
-import type { AuditIssue, AuditMetrics, AuditResult, CraftGrade, Severity } from "@/types/audit";
+import type { AuditIssue, AuditResult, CraftGrade, Severity } from "@/types/audit";
 
 interface ResultsProps {
   result: AuditResult | null;
@@ -31,10 +31,15 @@ const features = [
   [MessageSquareOff, "Dead Comments", "Redundant notes and clutter", "bg-sky-400/10 text-sky-300"],
 ] as const;
 
-const metricLabels: [keyof AuditMetrics, string][] = [
-  ["readability", "Readability"], ["security", "Security"],
-  ["maintainability", "Maintainability"], ["idiomaticCraft", "Idiomatic Craft"],
-];
+function penalties(issues:AuditIssue[]){
+ const buckets={"Correctness":0,"Security":0,"Maintainability":0,"Performance":0};
+ for(const i of issues){
+  const group=i.category==="Security"||i.category==="Performance"?i.category:
+    ["Over-Engineering","Dead Code","Unused import","Unused variable"].includes(i.category)||i.rule==="long-line"?"Maintainability":"Correctness";
+  buckets[group]+=i.points??0;
+ }
+ return Object.entries(buckets);
+}
 
 const grades: Record<CraftGrade, string> = {
   S: "bg-emerald-400/10 text-emerald-300",
@@ -49,14 +54,14 @@ const severityColors: Record<Severity, string> = {
 const action = "inline-flex items-center justify-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-3 py-2 text-xs font-medium text-slate-200 hover:bg-white/10";
 
 function reportText(result:AuditResult,json=false){
- const safe={...result,suggestions:undefined,refactoredCode:undefined,issues:result.issues.map(({rule,line,category,severity,source,points})=>({rule,line,category,severity,source,points})),
+ const safe={...result,quality:undefined,metrics:undefined,penalties:Object.fromEntries(penalties(result.issues)),craftGrade:result.incomplete?undefined:result.craftGrade,suggestions:undefined,refactoredCode:undefined,issues:result.issues.map(({rule,line,category,severity,source,points})=>({rule,line,category,severity,source,points})),
  verification:result.verification&&{...result.verification,unknown:undefined,evidence:undefined,attempts:undefined,warning:result.verification.warning?"Manual review required":"",resolved:result.verification.resolved.length,remaining:result.verification.remaining.length,introduced:result.verification.introduced.length},
  summary:undefined,verdictTitle:undefined,modules:undefined,imports:undefined,files:result.files?.map(redact),
  limitations:"Server static review. No runtime tests. External packages unverified.",
- scoring:"24 high, 12 medium, 5 low divided by occurrence number, rounded, capped at 100."};
+ scoring:"High 24, medium 12, low 5 divided by occurrence and rounded with floors 8/4/1. Missing context 0. Cap 100."};
  if(json)return JSON.stringify({product:"SlopGuard AI",...safe},null,2);
  return ["# SlopGuard AI",result.analyzedAt,result.mode,result.language,safe.files?.join(", "),
- "Score "+result.slopScore+" / 100 · "+result.craftGrade,safe.scoring,
+ "Score "+result.slopScore+" / 100 · "+(safe.craftGrade??"Coverage incomplete"),safe.scoring,
  ...safe.issues.map(i=>"- Line "+i.line+" · "+i.severity+" · "+i.category+" · "+(i.rule??i.source)+" +"+i.points),
  "## SlopGuard Verify",JSON.stringify(safe.verification,null,2),safe.limitations].join("\n\n");
 }
@@ -93,7 +98,7 @@ function EmptyState({ onTry }: Pick<ResultsProps, "onTry">) {
         <ShieldCheck size={46} strokeWidth={1.7} className="relative text-emerald-300" />
       </div>
       <h3 className="text-2xl font-semibold tracking-tight">Ready to audit</h3>
-      <p className="mt-2 text-sm text-slate-400">Run an audit to see your Slop Score, issues, and refactored code.</p>
+      <p className="mt-2 text-sm text-slate-400">Paste code or load an example. Run an audit, compare the draft and review its checks before applying.</p>
       <div className="my-7 grid w-full gap-3 text-left min-[500px]:grid-cols-2">
         {features.map(([Icon, label, detail, color]) => (
           <div key={label} className="flex items-center gap-3 rounded-xl border border-white/[.08] bg-white/[.022] p-3.5">
@@ -128,21 +133,23 @@ function Scores({ result }: { result: AuditResult }) {
           </div>
         </div>
         <span className={`flex items-center gap-2 rounded-lg px-3 py-1 text-xs font-medium ${grades[result.craftGrade]}`}>
-          Craft Grade <strong className="text-2xl">{result.craftGrade}</strong>
+          {result.incomplete?"Incomplete":"Craft Grade"} <strong className="text-2xl">{result.incomplete?"—":result.craftGrade}</strong>
         </span>
       </div>
       <h3 className="mt-4 font-semibold">{result.verdictTitle}</h3>
       <p className="mt-1 text-sm leading-relaxed text-slate-400">{result.summary}</p>
-      <div className="mt-4 grid grid-cols-2 gap-x-5 gap-y-3 border-t border-white/10 pt-4">
-        {metricLabels.map(([key, label]) => (
-          <div key={key}>
-            <div className="mb-1 flex justify-between gap-1 text-xs text-slate-300">{label}<span className="font-mono">{result.metrics[key]}</span></div>
+      {result.slopScore===0&&!result.incomplete&&<p className="mt-2 text-sm text-cyan-200">No matching issues were detected by the checks that ran. Missing context carries zero points.</p>}
+      {result.observations?.map(note=><p key={note} className="mt-2 text-xs text-amber-200">{note}</p>)}
+      {result.incomplete?<p className="mt-2 text-sm text-amber-200">Limited assessment · {result.language==="python"?"Python syntax and selected literal checks only. Full typing unsupported.":"Resolve syntax or missing declarations to improve coverage."}</p>:<div className="mt-4 grid grid-cols-2 gap-x-5 gap-y-3 border-t border-white/10 pt-4">
+        {penalties(result.issues).map(([label, points]) => (
+          <div key={label}>
+            <div className="mb-1 flex justify-between gap-1 text-xs text-slate-300">{label}<span className="font-mono">{points} pts</span></div>
             <div className="h-1.5 rounded-full bg-slate-700">
-              <div className="h-full rounded-full bg-emerald-400" style={{ width: result.metrics[key] + "%" }} />
+              <div className="h-full rounded-full bg-amber-400" style={{ width: Math.min(100,points) + "%" }} />
             </div>
           </div>
         ))}
-      </div>
+      </div>}
     </div>
   );
 }
@@ -295,10 +302,10 @@ function Report({ result, original, previous, onApply,onVerify,onJump,onRetry,re
       {tab===0&&<>
         <Scores result={result}/>
         <details className="my-3 text-sm"><summary className="cursor-pointer text-cyan-300">Score breakdown & coverage</summary>
-        <p className="my-2">High +24, medium +12, low +5. Divide by occurrence number and round. Total capped at 100. Metrics estimate quality from 100 minus related deductions.</p>
-        {Object.entries(result.quality??{}).map(([label,value])=><p key={label}>{label} · {value}</p>)}
+        <p className="my-2">High +24, medium +12, low +5. Divide each repeated rule by occurrence and round, with minimums 8 / 4 / 1. Same rule and location counted once. Missing context adds zero. Total capped at 100. Bars show related penalties, lower is better.</p>
+        <p>Correctness includes compiler, API and error-handling findings. Maintainability includes unused code, complexity and long lines.</p>
         {result.issues.map(i=><p key={i.id}>{i.category} · {i.title} +{i.points}</p>)}
-        <p>Import checks apply to supplied files only. External versions unverified.</p>
+        <p>Parser and structural rules run on source. JS, TS and React also use compiler diagnostics with selected installed declarations. External versions and runtime behavior remain unverified.</p>
         {result.modules?.map((m,i)=><p key={i}>{m}</p>)}</details>
         <ActionPlan result={result} onApply={()=>setTab(2)}/>
       </>}
@@ -325,7 +332,7 @@ function Report({ result, original, previous, onApply,onVerify,onJump,onRetry,re
         <p>Syntax <span className={v.syntax==="PASSED"?"text-emerald-300":"text-rose-200"}>{v.syntax}</span> · Types <span className={v.types==="PASSED"?"text-emerald-300":"text-amber-200"}>{v.types}</span> · Runtime tests {v.tests}</p>
         <Explanation v={v} result={result}/>
         {process.env.NEXT_PUBLIC_STATIC_ONLY!=="1"&&<div className="space-y-2">
-         <p className="text-xs text-slate-300">Each retry sends the redacted active file and rule references. Charges may apply. Select AI mode and enter your key. Maximum three retries per revision.</p>
+         <p className="text-xs text-slate-300">Each retry sends the active file after privacy checks and rule references. Charges may apply. Select AI mode and enter your key. Maximum three retries per revision.</p>
          <button className={action} disabled={!retryReady||retryLog.length>=3} onClick={onRetry}>Retry with AI</button>
          {retryLog.map((entry,i)=><p key={i}>AI retry {i+1}/3 · {entry}</p>)}
          {retryLog.length>=3&&<p>Retry limit reached. Review manually.</p>}

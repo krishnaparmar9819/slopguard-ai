@@ -15,7 +15,18 @@ const examples=[
  {label:"Invalid TypeScript API",code:"export const total = [1,2,3].sumAll();",language:"typescript"},
  {label:"Floating request",code:'fetch("/api/tasks");',language:"javascript"},
  {label:"Clean control",code:"export const double = (n: number) => n * 2;",language:"typescript"},
- {label:"Rejected fix · unsafe evaluation",code:"export function calculate(input: string) { return eval(input); }",language:"typescript"}
+ {label:"Rejected fix · unsafe evaluation",code:"export function calculate(input: string) { return eval(input); }",language:"typescript"},
+ {label:"A · React clock cleanup",language:"react",code:`import { useEffect, useState } from "react";
+
+export function Clock() {
+  const [now, setNow] = useState(new Date());
+  useEffect(() => {
+    setInterval(() => setNow(new Date()), 1000);
+  }, []);
+  return <time>{now.toLocaleTimeString()}</time>;
+}`},
+ {label:"B · Label formatter",language:"typescript",code:"export function label(name: string) {\n  return name.trim().toUppercase();\n}"},
+ {label:"C · Check a caller",language:"typescript",code:"export function price(units: number) {\n  return units * 12;\n}"}
 ] as const;
 function languageOf(file:string):SupportedLanguage{
  return file.endsWith(".py")?"python":file.endsWith("x")?"react":file.endsWith(".js")?"javascript":"typescript";
@@ -36,6 +47,7 @@ export default function Home(){
  const [history,setHistory]=useState<Entry[]>([]);
  const last=useRef(new Map<string,{series:number;score:number;rules:string[]}>());
  const ids=useRef({audit:0,series:0});
+ const tried=useRef(new Map<string,Set<string>>());
  const [aiLog,setLog]=useState<Record<string,string[]>>({});
  function record(name:string,r:AuditResult){
   const prior=last.current.get(name);
@@ -65,11 +77,15 @@ export default function Home(){
  }
  function update(project:Project,name=file,reset=false){
   cancel();setError("");setFiles(project);select(name);setResults({});setPrevious(undefined);
-  setLog({});
+  setLog({});tried.current.clear();
   if(reset){last.current.clear();setVersions({});original.current=project;setUndo(undefined)}
  }
  function example(index:number){
   const e=examples[index],name="example."+ext[e.language];
+  if(index===9){
+   const source={"price.ts":e.code,"order.ts":"import { price } from './price';\nexport const total = price(3);"};
+   update(source,"price.ts",true);return {name:"price.ts",source};
+  }
   update({[name]:e.code},name,true);
   return {name,source:{[name]:e.code}};
  }
@@ -81,7 +97,7 @@ export default function Home(){
   if(selected!=="static"){
    if(!apiKey.trim()){setError("Enter your own API key or switch to Static Analysis.");return}
    if(retryAI&&(!/^sk-\S{8,}$/.test(apiKey.trim())||prior.length>=3)){setError("Check your key or retry limit.");return}
-   if(!window.confirm("Send the active file (redacted where possible)"+(retryAI?" and rule references":"")+" to OpenAI? This request may cost money."))return;
+   if(!window.confirm("Send the active file after best-effort privacy checks"+(retryAI?" and rule references":"")+" to OpenAI? This request may cost money."))return;
   }
   const controller=new AbortController();
   active.current=controller;setError("");setPrevious(before);
@@ -102,13 +118,18 @@ export default function Home(){
     if(!response.ok){logAttempt("Failed · "+response.status);setError(data.error||"Audit failed");return}
     if(retryAI){
       const v=data.verification;
-      const duplicate=data.refactoredCode===results[name]?.refactoredCode;
+      const previousDrafts=tried.current.get(name)??new Set<string>();
+      const duplicate=previousDrafts.has(data.refactoredCode)||data.refactoredCode===results[name]?.refactoredCode||data.refactoredCode===project[name];
+      previousDrafts.add(data.refactoredCode);tried.current.set(name,previousDrafts);
       logAttempt((duplicate?"Repeated draft · ":"")+v.status+" · "+v.remaining.length+" remaining · "+v.introduced.length+" new");
+      if(duplicate){setError("Repeated AI draft. Original and prior review preserved.");return}
     }
     reports[key]={...data,analyzedAt:new Date().toISOString(),language:languageOf(key),files:Object.keys(project)};
    }
    setResults(old=>candidate===undefined&&selected==="static"?reports:{...old,...reports});
    record(name,reports[name]);
+   if(window.matchMedia("(max-width: 1023px)").matches)
+    requestAnimationFrame(()=>document.querySelector('[aria-label="Audit results"]')?.scrollIntoView({block:"start"}));
   }catch(e){if(!controller.signal.aborted)setError(e instanceof DOMException&&e.name==="TimeoutError"?"Audit timed out":"Audit service unavailable")}
   finally{if(active.current===controller){active.current=null;setBusy("")}}
  }
@@ -171,19 +192,19 @@ export default function Home(){
  {Object.entries(versions).map(([n,v])=><p key={n}>{n} · {v}</p>)}
  {!Object.keys(versions).length&&"Unverified"}</div></details>
  <details className="relative"><summary className="cursor-pointer text-cyan-300">Benchmark</summary>
- <div className="absolute right-0 z-30 w-56 rounded-lg border border-slate-700 bg-slate-900 p-4 shadow-xl">
- Development · 52 fixtures
- <p className="my-2 text-white">34 TP · 18 TN · 0 FP · 0 FN</p>
- Precision 1.00 · Recall 1.00 · F1 1.00
- <p className="mt-2">Strict static passes · 5/22 original proposals</p>
- <p className="mt-3 border-t border-slate-700 pt-2 text-white">Regression replay · 36 cases</p>
- <p>20 TP · 15 TN · 0 FP · 1 FN · F1 0.976</p>
- <p className="mt-3 text-white">Fresh synthetic · 44 cases</p>
- <p>23 TP · 18 TN · 0 FP · 3 FN</p>
- <p>Precision 1.00 · Recall 0.885 · F1 0.939</p>
- <p>Median 16.64 ms · P95 47.35 ms · 5/6 drafts passed</p>
- <p>Grouping TS2339 with TS2551 matched 26/26 targets.</p>
- <p className="mt-2 text-cyan-200">Targeted fixtures only. Runtime behavior untested.</p></div></details>
+ <div className="absolute right-0 z-30 w-96 rounded-xl border border-slate-700 bg-slate-900 p-4 shadow-xl">
+ <h2 className="text-sm font-semibold text-white">Benchmark evidence · 23 Dec 2026</h2>
+ <p className="mt-1 text-slate-300">Engine d5ad600 · defects / controls · precision / recall / F1</p>
+ {[
+ ["Internal holdout · 62","32 / 30","0.730 / 0.844 / 0.783","Category match. Ten clean controls flagged for line length. Six extra draft decisions scored separately."],
+ ["External replay · 50","26 / 24","1.000 / 0.923 / 0.960","Reconstructed rule targets after tuning. Baseline F1 0.372 at ea1b8c7. Two Python misses."],
+ ["Earlier synthetic · 44","26 / 18","1.000 / 0.885 / 0.939","Exact rule replay. Three related diagnostic codes missed."],
+ ["Historical replay · 36","21 / 15","1.000 / 0.952 / 0.976","Exact rule replay. One related code missed."],
+ ["Development · 52","34 / 18","1.000 / 1.000 / 1.000","Targeted regressions, including rule exclusions. Static passes on 5/22 original proposals."]
+ ].map(([title,counts,metrics,note])=><section key={title} className="mt-3 border-t border-slate-700 pt-2">
+ <strong className="text-white">{title}</strong><span className="float-right">{counts}</span>
+ <p className="my-1 font-mono text-cyan-200">{metrics}</p><p>{note}</p></section>)}
+ <p className="mt-3 text-amber-200">Small sets. Runtime behavior untested.</p></div></details>
  <Health reports={results} names={ranked} versions={versions} jump={(n,line)=>{cancel();select(n);setPrevious(undefined);requestAnimationFrame(()=>jump(line))}}/>
  <Timeline rows={history} clear={()=>{last.current.clear();setHistory([])}}/>
  </div>
@@ -208,7 +229,7 @@ export default function Home(){
  onJump={jump} onVerify={value=>run(files,file,value)}
  onApply={value=>{
  if(!result||busy||value!==result.refactoredCode||result.verification?.status!=="PARTIALLY VERIFIED")return;
- const next={...files,[file]:value};setLog({});setUndo(files);setFiles(next);setResults({});void run(next,file,undefined,result)
+ const next={...files,[file]:value};setLog({});tried.current.clear();setUndo(files);setFiles(next);setResults({});void run(next,file,undefined,result)
  }}/>
  </div></main></div>
 }

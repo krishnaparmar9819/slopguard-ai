@@ -31,7 +31,7 @@ for(const [lang,source,label,extra,draft] of rows as [SupportedLanguage,string,s
   const hit=r.issues.some(i=>label==="syntax"?/syntax|parser/.test(i.source??""):targets[label]?.includes(i.rule??""));
   const index=label==="clean"?(r.issues.length?2:1):hit?0:3;
   outcome=["TP","TN","FP","FN"][index];
-  for(const group of ["All",lang,label]){
+  for(const group of ["All","language "+lang,"target "+label]){
    const counts=groups.get(group)??[0,0,0,0];counts[index]++;groups.set(group,counts);
   }
  }

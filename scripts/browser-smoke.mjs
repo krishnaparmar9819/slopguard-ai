@@ -19,7 +19,11 @@ const audit=async(action=()=>click("Run Audit"))=>{
 const sample=async i=>{await label("Load example").selectOption(String(i));await audit()};
 const shot=name=>p.screenshot({path:join(dir,name+".png"),fullPage:true});
 try{
-await new Promise(r=>setTimeout(r,2500));
+for(let i=0;i<80;i++){
+ if(server.exitCode!==null)throw Error("Production server exited during startup");
+ if(await fetch("http://127.0.0.1:31927").then(r=>r.ok).catch(()=>false))break;
+ await new Promise(resolve=>setTimeout(resolve,500));
+}
 await p.goto("http://127.0.0.1:31927");
 await editor.waitFor();
 for(const theme of ["light","dark"]){
@@ -139,6 +143,8 @@ await sample(4);
 await p.setViewportSize({width:390,height:844});
 await click("Verification");await click("Compare");await click("Overview");
 await p.setViewportSize({width:1440,height:900});
+let capture=async()=>{};
+let finish;
 if(process.env.RECORD_DEMO){
  const recorder=await browser.newPage();
  await recorder.evaluate(()=>{
@@ -153,22 +159,56 @@ if(process.env.RECORD_DEMO){
   });
   media.start();
  });
- const capture=async()=>{
+ capture=async()=>{
   const data=await p.screenshot({type:"jpeg"});
   await recorder.evaluate(src=>window.frame(src),"data:image/jpeg;base64,"+data.toString("base64"));
-  await new Promise(resolve=>setTimeout(resolve,1800));
+  await new Promise(resolve=>setTimeout(resolve,6800));
  };
- await label("Load example").selectOption("4");await capture();
- await audit();await capture();
- await p.getByRole("navigation").getByText(/Findings/).click();await capture();
- await click("Compare");await capture();await click("Verification");await capture();
- await click("Proposed Fixes");await p.getByText("I reviewed this revision").click();await capture();
- await audit(()=>click("Apply to Editor"));await capture();
- await p.getByText("Benchmark",{exact:true}).click();await capture();
+ finish=async()=>{
  const url=await recorder.evaluate(()=>window.finish());
  await writeFile(join(dir,"controlled-review.webm"),Buffer.from(url.split(",")[1],"base64"));
  await recorder.close();
+ };
 }
+await label("Load example").selectOption("7");
+await capture();
+await audit();await shot("clock");await capture();
+await p.getByRole("navigation").getByText(/Findings/).click();await capture();
+await click("Compare");await shot("clock-diff");await capture();
+await click("Verification");await shot("clock-check");await capture();
+await click("Proposed Fixes");
+assert.match(await label("Proposed revision").inputValue(),/clearInterval/);
+await p.getByText("I reviewed this revision").click();await capture();
+await audit(()=>click("Apply to Editor"));
+await p.getByText("Re-audit complete").waitFor();await shot("clock-after");await capture();
+await sample(8);await shot("label");await capture();
+await click("Compare");await shot("label-diff");await capture();
+await click("Proposed Fixes");
+assert.match(await label("Proposed revision").inputValue(),/toUpperCase/);
+await label("Proposed revision").fill('export function label(name: string) { return "FIXED"; }');await capture();
+await audit(()=>click("Verify candidate"));
+await click("Verification");await shot("behavior");await capture();
+await click("Proposed Fixes");assert(await btn("Apply to Editor").isDisabled());
+assert.match(await editor.inputValue(),/toUppercase/);
+await sample(9);await p.getByText("Project health",{exact:true}).click();await shot("orders");await capture();
+await p.getByText("Project health",{exact:true}).click();
+await click("Proposed Fixes");
+await label("Proposed revision").fill("export function price(units: string) { return Number(units) * 12; }");await capture();
+await audit(()=>click("Verify candidate"));await click("Verification");
+await p.getByText(/order.ts TS2345/).first().waitFor();await shot("caller");await capture();
+await click("Report");await download("Export JSON");await capture();
+await click("Clear workspace");await label("Language").selectOption("typescript");
+await editor.fill("export const normal = 'sample'.trim().toLowercase();");await capture();
+await audit();await capture();
+await p.getByText("Benchmark",{exact:true}).click();await shot("master");await capture();
+await p.getByText("Benchmark",{exact:true}).click();
+await click("Verification");await capture();
+if(finish)await finish();
+await editor.fill("import { join } from 'node:path'; export const file = join('src','main.ts')");
+await audit();await p.getByText("No matching findings").first().waitFor();
+await label("Language").selectOption("javascript");await editor.fill("export const sum=(a,b)=> a+b;");
+await audit();await p.getByText("No matching findings").first().waitFor();
+await p.getByText(/Remove secrets first/).first().waitFor();
 console.log("browser suite passed");
 }catch(e){console.log((await p.locator("body").innerText()).slice(0,850));await shot("failure");throw e}
 }finally{server.kill();await browser.close()}

@@ -57,7 +57,7 @@ export default function CodeEditorPane({ code, language, isLoading, onCode, onLa
   }
 
   return (
-    <section aria-label="Code editor" className="flex h-[72dvh] min-h-[440px] min-w-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#10141d] lg:h-full">
+    <section aria-label="Code editor" className="flex h-[55dvh] min-h-[340px] lg:min-h-[440px] min-w-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#10141d] lg:h-full">
       <div className="flex min-h-15 shrink-0 flex-wrap items-center gap-2 py-2 border-b border-white/10 px-3 sm:gap-4 sm:px-5">
         <h2 className="flex items-center gap-2 text-sm font-semibold sm:text-base"><CodeXml size={20} className="text-emerald-300" />Code Editor</h2>
         <div className="relative flex items-center">
