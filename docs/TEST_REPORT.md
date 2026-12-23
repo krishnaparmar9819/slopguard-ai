@@ -28,3 +28,9 @@ Run npx tsc --noEmit, npm run lint -- --max-warnings=0, npm test, node scripts/c
 ## Ultimate review · 23 December 2026
 
 Baseline and regression used npm run holdout. Node 24 verified tests/ultimate.ts, npm test, trusted dependency versions, npm run evaluate and npm run fresh separately. No existing expectation changed. npm run latest measured 64 new internal examples with 28 exact hits, 32 TN and 4 misses. npm run holdout retained three category misses. See ULTIMATE_FINAL_REPORT.md for final production and browser status.
+
+## Production evidence at eb8656e
+
+Chrome on production output passed scripts/browser-smoke.mjs after one timeout with concurrent dependency extraction. All 11 choices were loaded. Screenshots and overflow assertions cover 390×844, 768×1024, 1366×768, 1440×900 and 1920×1080. The script includes a corrupt ZIP, empty input, valid ZIP, multi-file selection, diagnostic navigation, manual rejection, retry limits with mocked 429 responses, cancellation, history export, report downloads, PDF creation, keyboard, apply and re-audit. These checks cover selected paths in Chrome. They do not certify all browsers or accessibility compliance.
+
+The packaged application at eb8656e installed 361 packages offline with npm ci. npm printed ESLint peer and esbuild install-script warnings. npm test passed. NEXT_PUBLIC_STATIC_ONLY=1 npm run build and node scripts/demo-check.mjs passed. The static-only test checks a six-file request, no-store, AI and key refusal, origin, media, size and throttling controls. No real API calls.
