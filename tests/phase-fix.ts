@@ -7,11 +7,12 @@ import type {SupportedLanguage} from "../types/audit";
 function check(code:string) {
   return verify({"input.ts":code},"input.ts","typescript");
 }
-for(const source of [
+for(const body of [
   "if (Date.now()) { var offset = 2; offset++; }",
   "for (const price of [3, 4]) { var sum = price; sum += 1; }",
   "try {\r\n  var digits = 2; // retain\r\n  digits--;\r\n} finally { Date.now() }"
 ]){
+  const source="(function(){"+body+"})();";
   const result=check(source);
   assert.equal(result.refactoredCode,source.replace("var ","let "));
   assert.equal(result.verification?.decision,"eligible-for-review");
@@ -44,11 +45,11 @@ console.log({cases:safe.length,eligible,strict,introduced});
 // This program is repository-authored. Never execute an upload or a response
 // from an external model. Require exact expected output before evaluating it.
 const fixture=[
-  "const observations=[];",
+  "(function(){const observations=[];",
   "for (const price of [9, 7, 1]) { var total = price; total += 2; observations.push(total); }",
   "if (observations.length) { var first = observations[0]; observations.push(first); }",
   "try { var last = observations.pop(); observations.push(last); } finally { observations.push(0); }",
-  "observations.join(',')"
+  "return observations.join(',')})();"
 ].join("\n");
 const trusted=verify({"fixture.js":fixture},"fixture.js","javascript");
 const expected=fixture.replace("var total","let total").replace("var first","const first").replace("var last","const last");

@@ -53,7 +53,9 @@ export function checkCollectionFix(source:string,candidate:string){
   "--no-site-packages","--no-incremental","--cache-dir="+(process.platform==="win32"?"nul":"/dev/null"),
   "--python-version","3.11","-c",candidate],{
    timeout:12000,killSignal:"SIGKILL",maxBuffer:65536,windowsHide:true,
-   env:{NODE_ENV:"production",SystemRoot:process.env.SystemRoot,PATH:process.env.PATH,TEMP:process.env.TEMP,TMP:process.env.TMP}
+   env:{NODE_ENV:"production",SystemRoot:process.env.SystemRoot,PATH:process.env.PATH,
+    USERPROFILE:process.env.USERPROFILE,LOCALAPPDATA:process.env.LOCALAPPDATA,
+    TEMP:process.env.TEMP,TMP:process.env.TMP}
  });
  if(result.error||result.signal)return "UNSUPPORTED";
  if(result.status===0&&result.stdout.toString().includes("Success: no issues found in 1 source file"))return "PASSED";

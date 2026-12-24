@@ -7,7 +7,7 @@ import type {AuditResult} from "../types/audit";
 function project(count:number){
  const files:Record<string,string>={"src/base/index.ts":"export function add(n:number){return n+1}"};
  for(let i=1;i<count;i++){
-  const declarations=Array.from({length:100},(_,j)=>"export const value"+j+" = "+i+" + "+j+";").join("\n");
+  const declarations=Array.from({length:90},(_,j)=>"export const value"+j+" = "+i+" + "+j+";").join("\n");
   const name="src/features/module"+i;
   switch(i%5){
    case 0: if(i===5)files["utils.py"]="def clean(name: str): return name.strip()";
@@ -15,7 +15,7 @@ function project(count:number){
    case 1: files[name+".ts"]="import {add} from '../base';\nexport const result=add("+(i===1?"'invalid'":i)+");\n"+declarations;break;
    case 2: files[name+".js"]="export function calculate(x){return x*2}\n"+declarations;break;
    case 3: files[name+".tsx"]="import {add} from '../base';\nexport const View=()=> <span>{add(1)}</span>;";break;
-   case 4: files[name+".ts"]=i===4?"var count=1;":"export {add} from '../base';\n"+declarations;break;
+   case 4: files[name+".ts"]=i===4?"function sample(){var count=1;return count} export {sample}":"export {add} from '../base';\n"+declarations;break;
   }
  }
  assert.equal(Object.keys(files).length,count);
@@ -59,6 +59,12 @@ async function run(){
  const response=await request(batch);
  assert.equal(response.status,200);
  assert.equal(Object.keys((await response.json()).reports).length,Object.keys(batch).length);
+ const atLimit=Object.fromEntries(Array.from({length:maxFiles},(_,i)=>[
+  i===0?"src/base/index.ts":"src/extra"+i+".ts","export const value = "+i
+ ]));
+ const limitResponse=await request(atLimit);
+ assert.equal(limitResponse.status,200);
+ assert.equal(Object.keys((await limitResponse.json()).reports).length,maxFiles);
  console.log("Batch API and configured limits passed");
 }
 void run();

@@ -28,7 +28,7 @@ function analyze(files:Sources,file:string,language:SupportedLanguage,extra:Audi
   return {...base,observations:[...(checks.observations??[]),...(
       lines.some(l=>l.length>110&&[...l].length>110&&!/^\s*(?:\/\/|# )/.test(l))
       ?["Formatting note · Lines over 110 characters may be harder to read. Code width alone carries no defect points."]:[])],
-    modules:checks.modules,suggestions,alternative:checks.alternative,strategy:checks.strategy,
+    modules:checks.modules,pythonParsers:checks.pythonParsers,suggestions,alternative:checks.alternative,strategy:checks.strategy,
     dependents:checks.dependents??[],dependencyGaps:checks.dependencyGaps??[],imports:checks.imports,...rated,
     verdictTitle:issues[0]?.title??(limited?"Partial analysis · no matching findings":"No matching findings"),
     summary:issues.length+(issues.length===1?" finding in ":" findings in ")+file+

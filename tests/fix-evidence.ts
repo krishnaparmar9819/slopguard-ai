@@ -4,7 +4,7 @@ import {fixEvidence} from "../lib/fixEvidence";
 import {reportText} from "../lib/reportText";
 
 const check=(code:string,draft?:string)=>verify({"a.ts":code},"a.ts","typescript",draft);
-const accepted=check("var count=1");
+const accepted=check("function sample(){var count=1;return count} export {sample}");
 const v=accepted.verification!;
 assert.equal(fixEvidence(v).eligible,true);
 assert.equal(v.tests,"NOT RUN");

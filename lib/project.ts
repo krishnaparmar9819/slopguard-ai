@@ -1,4 +1,5 @@
-import { validFile } from "./privacy";
+import { validFile,validWorkspacePath } from "./privacy";
+import {frameworkFormat} from "./source-format";
 import {maxFiles,maxArchiveBytes,maxProjectBytes,maxEntries} from "./projectLimits";
 import {diffLines} from "diff";
 import {valid,validRange,satisfies} from "semver";
@@ -69,7 +70,11 @@ export async function unzip(buffer:ArrayBuffer,signal?:AbortSignal){
  const u=(i:number)=>d.getUint16(i,true),v=(i:number)=>d.getUint32(i,true);
  const end=bytes.length-22;
  check(end>=0&&bytes.length<=maxArchiveBytes&&v(end)===0x06054b50&&!v(end+4)&&u(end+8)===u(end+10)&&u(end+10)<=maxEntries);
- let pos=v(end+16),total=0,count=0;
+ const directoryStart=v(end+16);
+ let pos=directoryStart,total=0,count=0,inflated=0;
+ const seen=new Set<string>();
+ const manifests:Record<string,string>=Object.create(null);
+ const skipped:{path:string;reason:string}[]=[];
  const files:Record<string,string>=Object.create(null);
  const decoder=new TextDecoder("utf-8",{fatal:true});
  for(let i=0;i<u(end+10);i++){
@@ -83,16 +88,27 @@ export async function unzip(buffer:ArrayBuffer,signal?:AbortSignal){
   const crc=v(pos+16);
   pos+=46+length+u(pos+30)+u(pos+32);
   check(pos<=end);
-  if(/(^|\/)(\.|dist\/|build\/|venv\/|node_modules\/|coverage\/)/i.test(path))continue;
-  const leaf=path.split("/").at(-1)!;
-  const name=["package.json","package-lock.json"].includes(leaf)?leaf:path;
-  if(!validFile(name)&&!["package.json","package-lock.json"].includes(name))continue;
-  if(!name.endsWith(".json")){total+=size;count++}
-  check(size<= (name.endsWith(".json")?300000:20000)&&count<=maxFiles&&total<=maxProjectBytes&&size<=packed*80&&!(name in files)&&
-    v(local)===0x04034b50&&u(local+8)===method&&u(local+6)===flags&&[0,8].includes(method)&&
-    decoder.decode(bytes.slice(local+30,local+30+u(local+26)))===path);
+  check(!seen.has(path));
+  seen.add(path);
+  check(local+30<=directoryStart&&v(local)===0x04034b50&&u(local+8)===method&&u(local+6)===flags);
   const start=local+30+u(local+26)+u(local+28);
-  check(start+packed<=v(end+16));
+  check(start+packed<=directoryStart&&decoder.decode(bytes.slice(local+30,local+30+u(local+26)))===path);
+  if(path.endsWith("/"))continue;
+  const skip=(reason:string)=>skipped.push({path,reason});
+  const manifest=validWorkspacePath(path)&&/(^|\/)package(?:-lock)?\.json$/.test(path);
+  if(!manifest&&!validFile(path)){
+   const format=frameworkFormat(path);
+   skip(format?format+" syntax is unsupported":"Unsupported format or excluded path");
+   continue;
+  }
+  if(![0,8].includes(method)){skip("Unsupported compression");continue}
+  if(!size){skip("Empty file");continue}
+  if(size>(manifest?300000:20000)){skip("File exceeds size limit");continue}
+  check(size<=packed*80);
+  if(inflated+size>maxProjectBytes+600000||!manifest&&(count>=maxFiles||total+size>maxProjectBytes)){
+   skip("Project size or file limit reached");continue;
+  }
+  inflated+=size;
   const data=bytes.slice(start,start+packed);
   const input=new Blob([data]).stream();
   const reader=(method===8?input.pipeThrough(new DecompressionStream("deflate-raw")):input).getReader();
@@ -110,14 +126,21 @@ export async function unzip(buffer:ArrayBuffer,signal?:AbortSignal){
     }
   }
   check(offset===size&&((~sum)>>>0)===crc);
-  files[name]=decoder.decode(out);
-  check(!files[name].includes("\0")&&!!files[name].trim());
+  let content:string;
+  try{content=decoder.decode(out)}catch{skip("Binary or invalid UTF-8");continue}
+  if(/[\x00-\x08\x0B\x0C\x0E-\x1F]/.test(content)){skip("Binary content");continue}
+  if(!content.trim()){skip("Empty file");continue}
+  if(manifest){manifests[path]=content;continue}
+  files[path]=content;
+  count++;
+  total+=size;
  }
  check(pos===end);
- const versions=dependencies(files["package.json"],files["package-lock.json"]);
- delete files["package.json"];delete files["package-lock.json"];
- check(count>0&&count<=maxFiles);
- const paths=Object.keys(files);
- if(paths.length===1)return {files:{[paths[0].split("/").at(-1)!]:files[paths[0]]} as Record<string,string>,versions};
- return {files,versions};
+ const versions:Record<string,string>=Object.create(null);
+ const workspaces=new Set(Object.keys(manifests).map(path=>path.slice(0,path.lastIndexOf("/")+1)));
+ for(const folder of workspaces){
+  const local=dependencies(manifests[folder+"package.json"],manifests[folder+"package-lock.json"]);
+  for(const [name,status] of Object.entries(local))versions[folder+name]=status;
+ }
+ return {files,versions,manifests,skipped};
 }

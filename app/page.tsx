@@ -42,6 +42,8 @@ const initial={"profile.tsx":examples[0].code};
 const button="rounded-md border border-slate-700 px-2 py-1.5 text-xs hover:border-cyan-400 disabled:opacity-40";
 export default function Home(){
  const [versions,setVersions]=useState<Record<string,string>>({});
+ const [skippedFiles,setSkippedFiles]=useState<{path:string;reason:string}[]>([]);
+ const [zipSourceCount,setZipSourceCount]=useState<number|null>(null);
  const [files,setFiles]=useState<Project>(initial);
  const [file,select]=useState("profile.tsx");
  const original=useRef<Project>(initial);
@@ -82,7 +84,7 @@ export default function Home(){
  function update(project:Project,name=file,reset=false){
   cancel();setError("");setFiles(project);select(name);setResults({});setPrevious(undefined);
   setLog({});tried.current.clear();
-  if(reset){last.current.clear();setVersions({});original.current=project;setUndo(undefined)}
+  if(reset){last.current.clear();setVersions({});setSkippedFiles([]);setZipSourceCount(null);original.current=project;setUndo(undefined)}
  }
  function example(index:number){
   const e=examples[index],name="example."+ext[e.language];
@@ -153,7 +155,14 @@ export default function Home(){
    try{
     if(archive.size>maxArchiveBytes)throw Error();
     const data=await unzip(await archive.arrayBuffer(),controller.signal);
-    if(!controller.signal.aborted){update(data.files,Object.keys(data.files)[0],true);setVersions(data.versions)}
+    if(!controller.signal.aborted){
+     const first=Object.keys(data.files)[0];
+     if(first)update(data.files,first,true);
+     else setError("The ZIP contains no supported source files within the limits.");
+     setVersions(data.versions);
+     setSkippedFiles(data.skipped);
+     setZipSourceCount(Object.keys(data.files).length);
+    }
    }catch{if(!controller.signal.aborted)setError("ZIP rejected. Use up to "+maxFiles+" unique UTF-8 sources within "+maxProjectBytes+" bytes and optional npm metadata.")}
    finally{if(active.current===controller)active.current=null}
    return
@@ -217,6 +226,10 @@ export default function Home(){
  <p className="mt-2 text-slate-300">Codex helped reproduce failures and freeze the analyzer before the paired evaluation. See the repository evidence pack.</p>
  <p className="mt-3 text-amber-200">Small sets. Runtime behavior untested.</p></div></details>
  <Health reports={results} names={ranked} versions={versions} jump={(n,line)=>{cancel();select(n);setPrevious(undefined);requestAnimationFrame(()=>jump(line))}}/>
+ {zipSourceCount!==null&&<details className="text-sm text-amber-200">
+  <summary>{zipSourceCount} source files imported · {skippedFiles.length} ZIP entries skipped</summary>
+  <ul className="max-h-48 overflow-auto">{skippedFiles.map(({path,reason})=><li key={path}>{path} · {reason}</li>)}</ul>
+ </details>}
  <Timeline rows={history} clear={()=>{last.current.clear();setHistory([])}}/>
  </div>
  <div className="flex max-h-36 flex-wrap items-center gap-2 overflow-y-auto text-xs text-slate-400">

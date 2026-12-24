@@ -35,16 +35,39 @@ async function main(){
  const packed=archive(large);
  assert.deepEqual({...((await unzip(packed)).files)},large);
  await assert.rejects(unzip(packed,AbortSignal.abort()));
- await assert.rejects(unzip(archive({...large,"extra.ts":"export const id=0"})));
+ assert.deepEqual((await unzip(archive({...large,"extra.ts":"export const id=0"}))).skipped,
+  [{path:"extra.ts",reason:"Project size or file limit reached"}]);
  const nested={"src/api/index.ts":"export const value=1","src/ui/index.ts":"export {value} from '../api'"};
  const zip=await unzip(archive(nested));
  assert.deepEqual({...zip.files},nested);
  assert.match(verify(zip.files,"src/ui/index.ts","typescript").modules![0],/CONFIRMED VALID/);
  const body="export const a=42";
- assert.equal((await unzip(fixtureZip("src/file.ts",body))).files["file.ts"],body);
- for(const name of ["../a.ts","a.zip","node_modules/a.ts",".env","C:/a.ts","secret.ts"])await assert.rejects(unzip(fixtureZip(name,body)));
+ assert.equal((await unzip(fixtureZip("src/file.ts",body))).files["src/file.ts"],body);
+ for(const name of ["../a.ts","a.zip","C:/a.ts"])await assert.rejects(unzip(fixtureZip(name,body)));
+ for(const name of ["node_modules/a.ts",".env","secret.ts"])assert.equal((await unzip(fixtureZip(name,body))).skipped[0].path,name);
  await assert.rejects(unzip(fixtureZip("link.ts",body,0xa000)));
- await assert.rejects(unzip(fixtureZip("huge.ts","a".repeat(30000))));
+ const corrupt=fixtureZip("src/file.ts",body);
+ const central=new DataView(corrupt).getUint32(corrupt.byteLength-6,true);
+ new DataView(corrupt).setUint32(central+16,0,true);
+ await assert.rejects(unzip(corrupt));
+ await assert.rejects(unzip(fixtureZip("bomb.ts"," ".repeat(19000))));
+ const route="apps/site/app/(store)/@modal/(..)products/[id]/[[...view]]/page.tsx";
+ const mixed=await unzip(archive({
+  "package.json":'{"workspaces":["apps/*"]}',
+  "apps/site/package.json":'{"dependencies":{"example":"1.2.3"}}',
+  "apps/site/package-lock.json":'{"packages":{"node_modules/example":{"version":"1.2.3"}}}',
+  [route]:"export default function Page(){return <main/>}",
+  "logo.png":"binary", "content/index.mdx":"# Example", "content/home.astro":"<main/>",
+  "empty.ts":"", "blank.py":" \n", "binary.js":"a\0b", "huge.ts":"a".repeat(30000)
+ }));
+ assert.deepEqual(Object.keys(mixed.files),[route]);
+ assert.equal(Object.keys(mixed.manifests).length,3);
+ assert.match(mixed.versions["apps/site/example"],/Exact match/);
+ assert.deepEqual(Object.fromEntries(mixed.skipped.map(x=>[x.path,x.reason])),{
+  "logo.png":"Unsupported format or excluded path","content/index.mdx":"MDX syntax is unsupported",
+  "content/home.astro":"Astro syntax is unsupported","empty.ts":"Empty file","blank.py":"Empty file",
+  "binary.js":"Binary content","huge.ts":"File exceeds size limit"
+ });
  assert.equal(dependencies('{"dependencies":{"foo":"1.2.3"}}','{"packages":{"node_modules/foo":{"version":"1.2.4"}}}').foo,"1.2.4 · Version mismatch");
  const parts=revisions("a\nb\nc","A\nb\nC");
  assert.equal(parts.map((p,i)=>i===0?p.next:p.old).join(""),"A\nb\nc");

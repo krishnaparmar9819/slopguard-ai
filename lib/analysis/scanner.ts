@@ -337,7 +337,6 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
   const definitions = new Map<string, number>();
   const references = new Map<string, SyntaxNode[]>();
   const requests: SyntaxNode[] = [];
-  const effectRequests = new Set<number>();
   const declarations: SyntaxNode[] = [];
   const logs = new Set<number>();
   const catches: SyntaxNode[] = [];
@@ -349,26 +348,13 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
     if (credentialPattern.test(literal) ||
         (key && node.parent?.name!=="JSXAttribute" && /^["'`][^"'`]+["'`]$/.test(literal) && !node.getChild("Interpolation"))) {
       report("literal-secret", node.from);
-      if(parser!==reactParser){
-        const env = (key?.[1] ?? "API_KEY").replace(/([a-z])([A-Z])/g, "$1_$2").replace(/-/g, "_").toUpperCase();
-        const value = isPython ? 'os.environ["' + env + '"]'
-          : ['(() => {',
-             '  const value = Reflect.get(globalThis, "process")?.env?.["' + env + '"];',
-             '  if (typeof value !== "string" || !value) throw new Error("Missing server credential");',
-             '  return value;',
-             '})()'].join("\n");
-        if (isPython) needsEnvironment = true;
-        const fallback = node.parent?.name === "BinaryExpression" && /process\.env\.\w+\s*(?:\|\||\?\?)\s*$/.test(prefix);
-        if (fallback && node.parent?.firstChild) replace(node.parent, text(node.parent.firstChild), "removed fallback secrets");
-        else replace(node, node.parent?.name === "JSXAttribute" ? "{" + value + "}" : value, "removed credentials");
-      }
+
     }
     for (const match of literal.matchAll(/\bhttp:\/\/[^\s"'`]+/gi)) {
       if(/^http:\/\/(?:localhost|127(?:\.\d+){3}|\[::1\])(?=[:/?#]|$)/i.test(match[0])||
         /^http:\/\/www\.w3\.org\/(?:2000\/svg|1999\/(?:xhtml|xlink)|XML\/1998\/namespace)$/i.test(match[0]))continue;
       const at = node.from + match.index;
       report("http-url", at);
-      edits.push({ from: at, to: at + 4, replacement: "https", label: "upgraded HTTP URLs" });
     }
     const sql = /^(?:[fFrR]{0,2}["'\x60]+)\s*(?:SELECT\s+[\s\S]+?\s+FROM\s+[\w"\x60[]+|INSERT\s+INTO\s+\w+|UPDATE\s+\w+\s+SET\b|DELETE\s+FROM\s+\w+)/i.exec(literal);
     if (!sql || !(node.getChild("Interpolation") || node.getChild("FormatReplacement") ||
@@ -421,7 +407,6 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
 
   const parseName = uniqueName("parseJsonSafely");
   let needsParser = false;
-  let needsEnvironment = false;
   function uniqueName(base: string) {
     let name = base;
     let suffix = 1;
@@ -461,7 +446,6 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
       if (params[1]) replace(params[1], list, "added effect dependencies");
       else insert(callback.to, ", " + list, "added effect dependencies");
     }
-    for(const call of work)if(call.firstChild&&/\bfetch$/.test(text(call.firstChild)))effectRequests.add(call.from);
     if (cleanup || !work.length) return;
     report("effect-cleanup", node.from);
     const block = callback.getChild("Block");
@@ -470,40 +454,13 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
     const indent = indentAt(node.from) + "  ";
     const cleanups: string[] = [];
     const editsInBody: Edit[] = [];
-    const controller = uniqueName("effectController");
-    let abort = false;
     for (const [i, call] of work.entries()) {
       const callee = call.firstChild;
       const args = call.getChild("ArgList");
       if (!callee || !args) continue;
       const name = text(callee);
       const argList = children(args).filter((a) => !["(", ")", ","].includes(a.name));
-      if (/^(?:(?:window|globalThis)\.)?fetch$/.test(name) && argList.length) {
-        // Do not override a signal, discard a response consumer, or attach a
-        // second handler to an existing promise chain.
-        if(call.parent?.name!=="ExpressionStatement"&&(call.from!==body.from||call.to!==body.to))continue;
-        const options=argList[1];
-        if(argList.length>2||!["String","TemplateString"].includes(argList[0].name)||
-          (options&&(options.name!=="ObjectExpression"||/signal|\.\.\.|\[/.test(text(options)))))continue;
-        const request=text(call).slice(0,-1);
-        const signal=controller+".signal";
-        const withSignal=options
-          ? code.slice(call.from,options.from)+"{ ...("+text(options)+"), signal: "+signal+" })"
-          : request.replace(/,\s*$/,"")+", { signal: "+signal+" })";
-        const response=uniqueName("effectResponse");
-        const failure=uniqueName("requestFailure");
-        editsInBody.push({from:call.from,to:call.to,replacement:[
-          "void (async () => {",
-          indent+"  try {",
-          indent+"    const "+response+" = await "+withSignal+";",
-          indent+"    if (!"+response+".ok) throw new Error('HTTP ' + "+response+".status);",
-          indent+"  } catch ("+failure+") {",
-          indent+"    if (!"+signal+".aborted) globalThis.reportError("+failure+");",
-          indent+"  }",
-          indent+"})();"
-        ].join("\n"),label:"cancelled effect requests"});
-        abort=true;
-      } else if (/\bfetch$/.test(name)) {
+      if (/\bfetch$/.test(name)) {
         continue;
       } else if (name.endsWith("addEventListener")) {
         const listener = argList[1];
@@ -530,7 +487,6 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
           (name.endsWith("setInterval") ? "clearInterval(" : "clearTimeout(") + handle + ");");
       }
     }
-    if (abort) cleanups.push(controller + ".abort();");
     if (!cleanups.length) return;
     const start = block ? body.from + 1 : body.from;
     const end = block ? body.to - 1 : body.to;
@@ -539,7 +495,6 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
       content = content.slice(0, edit.from - start) + edit.replacement + content.slice(edit.to - start);
     }
     const lines = ["{"];
-    if (abort) lines.push(indent + "const " + controller + " = new AbortController();");
     const cleanupName = uniqueName("cleanupEffect");
     lines.push(indent + content.trim(), indent + "function " + cleanupName + "() {");
     for (const cleanup of cleanups) lines.push(indent + "  " + cleanup);
@@ -584,7 +539,6 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
       const chain=node.parent?.parent;
       if(chain?.name==="CallExpression"&&/^\.catch\(\s*console\.error\s*\)$/.test(code.slice(node.to,chain.to))){
         report("fetch-policy",node.from);
-        proposeRequest(node,chain);
       }else if(!handlesPromise(node,text))requests.push(node);
     }
     if (name === "useEffect" || name === "React.useEffect") fixEffect(node, args);
@@ -772,12 +726,7 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
     },
   });
 
-  if (needsEnvironment && !/^import os\s*$/m.test(code)) {
-    const statements = children(tree.topNode);
-    const first = statements.find((node, i) =>
-      !(i === 0 && node.firstChild?.name === "String") && !text(node).startsWith("from __future__ import"));
-    insert(first?.from ?? 0, "import os\n", "loaded credentials from the environment");
-  }
+
 
   if (needsParser) {
     const typed = language === "typescript" || language === "react" || /:\s*(?:any|string|unknown)\b/.test(code);
@@ -803,35 +752,6 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
       if (uses.some((use) => use.from >= request.to && handlesPromise(use, text))) continue;
     }
     report("unhandled-fetch", request.from);
-    const member=request.parent;
-    const next=member?.parent;
-    const transform=member?.name==="MemberExpression"&&member.lastChild&&text(member.lastChild)==="then"&&next?.name==="CallExpression";
-    proposeRequest(request,transform?next:request,!!transform);
-  }
-
-  function proposeRequest(request:SyntaxNode,chain:SyntaxNode,transform=false){
-    if(effectRequests.has(request.from)||chain.parent?.name!=="ExpressionStatement")return;
-    const statement=chain.parent;
-    const scope=statement.parent;
-    // Never serialize unrelated operations or change a sync function's return type.
-    const standalone=scope?.name==="Script"&&children(tree.topNode).length===1;
-    const asyncTail=scope?.name==="Block"&&scope.parent?.name==="FunctionDeclaration"&&
-      scope.parent.getChild("async")&&scope.lastChild?.prevSibling?.from===statement.from;
-    if(!standalone&&!asyncTail)return;
-    // A local binding can implement a different request or exception contract.
-    if(definitions.has("fetch")||definitions.has("Error"))return;
-    const response=uniqueName("response");
-    const guard="if (!"+response+".ok) throw new Error('HTTP ' + "+response+".status);";
-    const lines=standalone?["export {};"]:[];
-    if(transform){
-      // Keep the original chain and let the caller observe handler failures.
-      lines.push("await "+text(request)+".then("+response+" => {",
-        "  "+guard,"  return "+response+";","})"+code.slice(request.to,chain.to)+";");
-    }else{
-      lines.push("const "+response+" = await "+text(request)+";",guard);
-    }
-    replace(statement,lines.join("\n"+indentAt(statement.from)),
-      standalone?"checked HTTP status and propagated failures in an ES module":"propagated request failures to the async caller");
   }
 
   const repeated = new Map<string, SyntaxNode[]>();
@@ -853,6 +773,15 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
         !["Script", "Block", "ForSpec", "ExportDeclaration"].includes(declaration.parent?.name ?? ""))) continue;
     // Keep var when block scoping would hide a binding or make redeclaration illegal.
     const scope = declaration.parent;
+    // Script bindings can be observed by other scripts and global properties.
+    let owner = declaration.parent;
+    while(owner&&!functionNodes.has(owner.name))owner=owner.parent;
+    if(!owner||/\beval\b|\\u|\bwith\s*\(/.test(code))continue;
+    if(bindings.some(binding=>(references.get(text(binding))??[]).some(use=>{
+      let enclosing=use.parent;
+      while(enclosing&&!functionNodes.has(enclosing.name))enclosing=enclosing.parent;
+      return enclosing?.from!==owner?.from||enclosing?.to!==owner?.to;
+    })))continue;
     // A loop header can change the identity of captured bindings. For a
     // block-local declaration require a fresh initializer on every entry
     // and account for every occurrence, including shorthand and JSX uses.

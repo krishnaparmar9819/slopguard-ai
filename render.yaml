@@ -1,14 +1,16 @@
 services:
   - type: web
     name: slopguard-ai
-    runtime: node
+    runtime: docker
     plan: free
     autoDeploy: false
-    buildCommand: npm ci --include=dev && npm run build
-    startCommand: npm start -- -H 0.0.0.0 -p $PORT
     healthCheckPath: /
     envVars:
-      - key: NODE_VERSION
-        value: "24"
+      - key: SLOPGUARD_SYNTAX_PYTHON
+        value: "/usr/bin/python3"
       - key: NEXT_PUBLIC_STATIC_ONLY
         value: "1"
+      - key: NEXT_PUBLIC_PROJECT_FILES
+        value: "12"
+      - key: NEXT_PUBLIC_PROJECT_BYTES
+        value: "60000"

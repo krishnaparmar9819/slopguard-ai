@@ -40,7 +40,20 @@ flowchart LR
 
 A lower Slop Score means fewer detected penalties. Quality estimates start at 100 and subtract category penalties. Higher is better. Missing declarations add no penalty and limit coverage. Repeated issues use diminishing penalties with floors. See [architecture](docs/ARCHITECTURE.md).
 
-## Evidence at a glance
+## Verified syntax benchmark
+
+| Run | Scope | F1 | Accuracy | Coverage |
+|---|---|---:|---:|---:|
+| Original holdout with Lezer fallback | 1,991 cases | 90.63% | 91.71% | 99.35% |
+| CPython 3.14.8 configuration comparison | Same 1,991 cases | 92.31% | 93.07% | 99.35% |
+| Python subset with Lezer fallback | 397 cases | 78.92% | 82.37% | 100% |
+| Python subset with CPython 3.14.8 | Same 397 cases | 88.15% | 89.17% | 100% |
+
+Both runs returned 1,978 syntax verdicts. Accuracy and F1 use those verdicts. The configuration comparison reuses the original cases. See the [frozen cases](docs/reserve-evaluation-freeze.json), [original results](docs/reserve-evaluation-results.json), [CPython comparison](docs/reserve-cpython-comparison.json), and [limitations](docs/KNOWN_LIMITATIONS.md).
+
+Local production QA passed the Chrome suite, mixed ZIP ingestion, cancellation, Python fallback, and configured file-limit checks. The current default strict verifier accepted 1 of 22 original proposals with zero new findings in that cohort.
+
+## Historical development evidence
 
 | Set | Result |
 |---|---|
@@ -77,8 +90,13 @@ Use local Chrome for the last step. Build separately with NEXT_PUBLIC_STATIC_ONL
 
 ## December 2026 engineering review
 
-See [the issue register and replay instructions](docs/MASTER_REVIEW.md). Preserve the frozen matrix. The 512 correlated internal checks measured 93.33% target-rule F1. Independent validation remains pending. Static review sends source to the server. Avoid sensitive inputs.
+See [the issue register and replay instructions](docs/MASTER_REVIEW.md). The latest development QA replay measured 95.08% target-rule F1 across the 512 correlated internal checks. Static review sends source to the server. Avoid sensitive inputs.
 
 ## Phase 2 review
 
 See [measured results and replay instructions](docs/PHASE_2_MASTER_REPORT.md) and [isolation requirements](docs/DEPLOYMENT_GUIDE.md). A zero penalty now displays Unrated.
+## Python syntax checking
+
+Set `SLOPGUARD_SYNTAX_PYTHON` to the absolute path of a trusted CPython 3.10 or newer executable in `.env.local` for local use. In production, provision CPython on the Node host and set the same variable in the service environment before starting Next.js. The executable must be accessible to the server process. Restart after changing it. For example, use `/usr/bin/python3` when that path points to a supported version on your host.
+
+Next.js checks the executable and its version at startup and logs the result. If validation or a syntax check fails to run, audits use Lezer and display limited Python coverage. The audit result and exported report record the parser used and the available parser versions. CPython checks syntax against the configured version and never executes the submitted code. Python type checking is configured separately.

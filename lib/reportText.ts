@@ -15,5 +15,6 @@ export function reportText(result:AuditResult,json=false){
  "Score "+result.slopScore+" / 100 · "+safe.scoreLabel,safe.scoring,
  "Coverage · "+(result.coverage??"Unknown"),
  ...safe.issues.map(i=>"- Line "+i.line+" · "+i.severity+" · "+i.category+" · "+(i.classification??"Unverified")+" · "+(i.rule??i.source)+" +"+i.points),
+ ...(result.pythonParsers?["Python parsers · "+JSON.stringify(result.pythonParsers)]:[]),
  "## SlopGuard Verify",safe.fixEvidence.label,safe.fixEvidence.detail,JSON.stringify(safe.verification,null,2),safe.limitations].join("\n\n");
 }

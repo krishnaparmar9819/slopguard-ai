@@ -183,7 +183,7 @@ async function audit(req: Request) {
   function stopped(err:unknown){
     if(req.signal.aborted)return errorResponse("Cancelled",499);
     if(deadline.aborted||err instanceof AnalysisError&&err.reason==="timeout")return errorResponse("Analysis timed out. Try a smaller project.",504);
-    if(err instanceof AnalysisError&&err.reason==="limit")return errorResponse("Analysis output too large. Split the project.",413);
+    if(err instanceof AnalysisError&&err.reason==="limit")return errorResponse("Analysis exceeded its memory or output budget. Split the project and retry.",413);
     return errorResponse("Analysis unavailable. Retry with a smaller input.",503);
   }
   const run=async(ai?:AuditResult)=>{

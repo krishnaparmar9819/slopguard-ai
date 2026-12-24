@@ -55,6 +55,7 @@ export interface AuditResult {
   incomplete?:boolean;
   coverage?:"STATIC"|"PARTIAL"|"UNSUPPORTED";
   observations?:string[];
+  pythonParsers?:{syntax:"CPython"|"Lezer";cpythonVersion?:string;lezerVersion:string};
   suggestions?:string;
   verification?: Verification;
   isDemoResult?: boolean;

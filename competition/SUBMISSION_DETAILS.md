@@ -1,5 +1,11 @@
 # SlopGuard AI
 
+## Final verified results
+
+The original external syntax holdout measured 91.71% accuracy and 90.63% F1 across the 1,978 verdicts returned for 1,991 frozen cases. A separately recorded CPython 3.14.8 configuration comparison on the same cases measured 93.07% accuracy and 92.31% F1. Python accuracy rose from 82.37% to 89.17% across 397 cases. Both runs returned verdicts for 99.35% of the full set.
+
+The local production build and Chrome QA passed. The local production server also returned CPython parser metadata with the static demonstration profile. The Docker deployment configuration is prepared. Hosted deployment and a public demo URL remain unverified.
+
 ## One line
 
 Check whether an AI-generated change fixes the reported problem before applying it.

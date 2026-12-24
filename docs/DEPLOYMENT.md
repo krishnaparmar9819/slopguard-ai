@@ -1,5 +1,13 @@
 # Deployment record
 
+## Current competition configuration
+
+The Render Blueprint now targets a Docker web service on the Free plan with automatic deployment disabled. The Dockerfile installs CPython, sets `SLOPGUARD_SYNTAX_PYTHON=/usr/bin/python3`, and requires CPython 3.10 or later before starting Next.js. `NEXT_PUBLIC_STATIC_ONLY=1` applies at build and runtime. The service needs no AI key. [Render Docker configuration](https://render.com/docs/docker)
+
+After an authorized deployment, confirm the startup log reports CPython. Submit the Python snippet `return 1` in Static Analysis and confirm the response reports `pythonParsers.syntax` as `CPython`, the actual `cpythonVersion`, and `verification.syntax` as `FAILED`. The Debian package can provide a different supported version from the benchmark's CPython 3.14.8.
+
+This release has not been applied to a hosted service. The entries below describe earlier proposed configurations.
+
 ## Free public demo profile
 
 Use a Render Free web service named slopguard-ai only in a workspace with no payment method, no paid add-ons and sufficient free usage. Stop if the dashboard offers only paid resources. Check current [free limits](https://render.com/docs/free) and [compute plans](https://render.com/docs/compute-plans). Keep automatic deployments off until CI passes. Use Node 24. Set NEXT_PUBLIC_STATIC_ONLY=1 before building and at runtime. Do not configure API keys or import local environment files.

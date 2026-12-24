@@ -41,28 +41,22 @@ const logged=check(floating+".catch(console.error)");
 assert.equal(logged.slopScore,16);
 assert.equal(logged.craftGrade,"A");
 assert.equal(logged.metrics.security,84);
-assert.match(logged.refactoredCode,/response\.ok/);
-assert.doesNotMatch(logged.refactoredCode,/console\.error/);
+assert.equal(logged.refactoredCode,floating+".catch(console.error)");
 assert.deepEqual(logged.verification?.introduced,[]);
 const nonFetch=check("Promise.reject(new Error()).catch(console.error)");
 assert(nonFetch.slopScore>15&&nonFetch.metrics.security<100);
 for(const s of [floating,"fetch('http://example.org')"]){
  const r=check(s);
- assert.match(r.refactoredCode,/await fetch/);
- assert.match(r.refactoredCode,/if \(!response\.ok\)/);
- assert.doesNotMatch(r.refactoredCode,/console\.error/);
- assert.equal(r.verification?.status,"PARTIALLY VERIFIED");
- assert.deepEqual(r.verification?.introduced,[]);
+ assert.equal(r.refactoredCode,s);
+ assert.equal(r.verification?.decision,"manual-review-required");
 }
 const effect=(body:string)=>{
  const code="import {useEffect} from 'react';export function App(){useEffect(()=>{"+body+"},[]);return null}";
  return verify({"view.tsx":code},"view.tsx","react");
 };
 const request=effect("fetch('/data', {credentials:'omit'});");
-assert.equal(request.verification?.status,"PARTIALLY VERIFIED");
-for(const token of ["AbortController","signal: effectController.signal","effectController.abort()","effectResponse.ok","catch (","credentials:'omit'"])
- assert(request.refactoredCode.includes(token),token);
-assert.deepEqual(request.verification?.introduced,[]);
+assert(!request.refactoredCode.includes("AbortController"));
+assert.match(request.refactoredCode,/fetch\(/);
 assert(!effect("fetch('/data', {signal: AbortSignal.timeout(10)});").refactoredCode.includes("effectController"));
 const py=(code:string)=>verify({"test.py":code},"test.py","python");
 for(const item of ["str","int","object"]){
@@ -90,9 +84,7 @@ assert.match(py("print('status')").issues[0].fixSuggestion,/value: str/);
 assert.equal(check("const n=1;fetch('/task');save(n)").refactoredCode,"const n=1;fetch('/task');save(n)");
 
 const tail=check("export async function refresh(){fetch('/data')}");
-assert.equal(tail.verification?.status,"PARTIALLY VERIFIED");
-assert.match(tail.refactoredCode,/await fetch/);
-const chain=check("fetch('/text').then(r=>r.text())");
-assert.match(chain.refactoredCode,/\.then\(r=>r.text\(\)\)/);
-assert.equal(chain.verification?.status,"PARTIALLY VERIFIED");
+assert.equal(tail.refactoredCode,"export async function refresh(){fetch('/data')}");
+const chainSource="fetch('/text').then(r=>r.text())";
+assert.equal(check(chainSource).refactoredCode,chainSource);
 assert.match(py("def index(entries={}): return entries").refactoredCode,/Optional\[Dict\[object, object\]\]/);

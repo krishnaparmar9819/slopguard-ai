@@ -4,7 +4,7 @@ import {category} from "./diagnostics";
 import {structural,pythonHints} from "./structure";
 import {classification,semantic} from "./category";
 import ts from "typescript";
-import {pythonSyntax} from "./python-syntax";
+import {lezerPythonVersion,pythonSyntax,pythonSyntaxStatus} from "./python-syntax";
 import {parse} from "acorn";
 import {componentGrammar,grammarDiagnostic,jsxDiagnostic,typescriptGrammar} from "./typescript-grammar";
 import {isBuiltin} from "node:module";
@@ -68,6 +68,8 @@ export function diagnose(files:Sources, file:string, context?:ReviewContext) {
     const code=files[file];
     const tree=parserFor(code,"python").parse(code);
     const native=pythonSyntax(code);
+    const pythonParsers={syntax:native===undefined?"Lezer" as const:"CPython" as const,
+      cpythonVersion:native===undefined?undefined:pythonSyntaxStatus().version,lezerVersion:lezerPythonVersion()};
     if(native)add("syntax",native.line,native.column,native.message,
       "Check Python grammar, indentation and the configured interpreter version.","CPython syntax");
     let lezerGap=false;
@@ -79,10 +81,13 @@ export function diagnose(files:Sources, file:string, context?:ReviewContext) {
         add("syntax",before.split("\n").length,n.from-before.lastIndexOf("\n"),"Incomplete Python syntax","Check the expression, delimiters and indentation.","Lezer parser");
       }
     }});
-    if(native===null&&lezerGap)return {issues,imports,observations:["CPython accepted the syntax. Structural analysis is limited by the local parser."]};
+    if(native===null&&lezerGap)return {issues,imports,pythonParsers,observations:["CPython accepted the syntax. Structural analysis is limited by the local parser."]};
     const suggestions=issues.length?"":pythonHints(tree.topNode,code,report);
     const observations=issues.some(i=>i.rule==='syntax')?[]:inspectPython(tree.topNode,code,report,files,file);
-    return {issues,imports,suggestions,observations};
+    return {issues,imports,suggestions,pythonParsers,observations:[
+      ...native===undefined?["Limited Python coverage · Lezer "+pythonParsers.lezerVersion+" is checking syntax. "+(pythonSyntaxStatus().reason??"CPython did not complete this check.")]:
+        ["Python syntax · CPython "+pythonParsers.cpythonVersion+" · Lezer "+pythonParsers.lezerVersion+" for structural analysis."],
+      ...observations]};
   }
   function build(){
   const sources=new Map<string,ts.SourceFile>();

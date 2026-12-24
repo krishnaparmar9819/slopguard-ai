@@ -1,5 +1,5 @@
 import {chromium} from "playwright-core";
-import {spawn} from "node:child_process";
+import {execFileSync,spawn} from "node:child_process";
 import {mkdir,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 import assert from "node:assert/strict";
@@ -13,7 +13,7 @@ const p=await browser.newPage();
 p.setDefaultTimeout(12000);
 const label=name=>p.getByLabel(name,{exact:true}), btn=name=>p.getByRole("button",{name,exact:true}),click=name=>btn(name).click(), editor=label("Code to audit");
 const audit=async(action=()=>click("Run Audit"))=>{
- const [res]=await Promise.all([p.waitForResponse(r=>r.url().endsWith("/api/audit")),action()]);
+ const [res]=await Promise.all([p.waitForResponse(r=>r.url().endsWith("/api/audit"),{timeout:31000}),action()]);
  assert.equal(res.status(),200);await btn("Overview").waitFor();
 };
 const sample=async i=>{await label("Load example").selectOption(String(i));await audit()};
@@ -33,6 +33,24 @@ for(const theme of ["light","dark"]){
 await shot("home");
 await p.locator("input[type=file]").setInputFiles({name:"invalid.zip",mimeType:"application/zip",buffer:Buffer.from("invalid")});
 await p.getByRole("alert").filter({hasText:"ZIP rejected"}).waitFor();
+const mixed=execFileSync("python",["-I","-c",`
+import io, sys, zipfile
+data = io.BytesIO()
+with zipfile.ZipFile(data, "w") as z:
+    z.writestr("package.json", '{"workspaces":["apps/*"]}')
+    z.writestr("apps/site/package.json", '{"dependencies":{"example":"1.0.0"}}')
+    z.writestr("apps/site/app/(shop)/[id]/page.tsx", "export default function Page(){return <main/>}")
+    z.writestr("apps/site/content.mdx", "# Guide")
+    z.writestr("apps/site/empty.ts", "")
+    z.writestr("apps/site/binary.js", bytes([0, 1, 2]))
+sys.stdout.buffer.write(data.getvalue())
+`]);
+await p.locator("input[type=file]").setInputFiles({name:"workspace.zip",mimeType:"application/zip",buffer:mixed});
+await p.getByText("1 source files imported · 3 ZIP entries skipped").click();
+await p.getByText("apps/site/content.mdx · MDX syntax is unsupported").waitFor();
+await p.getByText("apps/site/binary.js · Binary content").waitFor();
+await audit();
+console.log("Mixed workspace ZIP passed in Chrome");
 await sample(1);await sample(3);await sample(6);await sample(10);
 await click("Verification");await p.getByText(/Missing context · .*policy/).waitFor();await shot("manual");
 await click("Proposed Fixes");assert(await btn("Apply to Editor").isDisabled());
@@ -42,7 +60,8 @@ await click("Clear workspace");await click("Run Audit");
 await p.getByText(/Enter code to audit/).waitFor();
 await sample(5);await p.getByText("No matching findings").first().waitFor();
 await sample(0);await shot("react");
-await sample(2);await click("Verification");await p.getByText(/Types UNSUPPORTED/).waitFor();
+await sample(2);await p.getByText(/Limited Python coverage · Lezer/).waitFor();
+await click("Verification");await p.getByText(/Types UNSUPPORTED/).waitFor();
 await p.route("**/api/audit",async route=>{
  await new Promise(resolve=>setTimeout(resolve,800));
  await route.abort().catch(()=>{});
@@ -51,7 +70,7 @@ await click("Run Audit");await p.getByText(/Cancel audit/).click();
 await p.getByText(/Cancel audit/).waitFor({state:"hidden"});
 await p.locator("summary").filter({hasText:"History"}).click();
 await click("Clear session");await p.getByText("History (0)").click();
-await sample(4);
+await sample(7);
 for(const [width,height] of [[320,568],[360,800],[412,915],[1024,768],[2560,1440],[390,844],[768,1024],[1920,1080],[1366,768],[1440,900]]){
  await p.setViewportSize({width,height});
  await shot(String(width));
@@ -78,7 +97,7 @@ await click("Verification");await p.getByText(/Syntax FAILED/).waitFor();
 await click("Proposed Fixes");
 assert(await btn("Apply to Editor").isDisabled());
 await shot("blocked");
-await sample(4);
+await sample(7);
 await click("Verification");await shot("verification");
 await click("Compare");await shot("compare");
 await click("Proposed Fixes");await p.getByText("I reviewed this revision").click();
@@ -146,7 +165,7 @@ for(let i=1;i<=3;i++){
 }
 assert.equal(calls,3);assert(await btn("Retry with AI").isDisabled());
 await label("OpenAI API Key").fill("");await click("Switch to static");
-await sample(4);
+await sample(7);
 await p.setViewportSize({width:390,height:844});
 await click("Verification");await click("Compare");await click("Overview");
 await p.setViewportSize({width:1440,height:900});

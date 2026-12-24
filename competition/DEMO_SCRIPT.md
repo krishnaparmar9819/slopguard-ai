@@ -53,3 +53,6 @@ Codex helped replay failures, add cross-file regression tests and exercise the p
 *Close on the application.*
 
 Try a change yourself and inspect what remains unresolved.
+## Final benchmark cue
+
+Use [the final walkthrough](FINAL_DEMO_SCRIPT.md) and the updated HTML deck. Show the original Lezer holdout and the CPython configuration comparison as separate results.
