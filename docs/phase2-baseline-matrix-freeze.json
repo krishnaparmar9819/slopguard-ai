@@ -1,0 +1,4116 @@
+{
+  "date": "2026-12-23T14:18:23.306Z",
+  "revision": "4da36dee3f220f175c5ce166268a07d00f01b8df",
+  "hashes": {
+    "lib/analysis/category.ts": "50ec80c93fee0201650b4bdbb0874bb5ba63a4ab7c5ab78c4fee9b9f1b3e34ec",
+    "lib/analysis/compiler.ts": "73b53caa0fba42b83dde1127862eb2332c53b35d7512e4ccc4b359d6d2ee69eb",
+    "lib/analysis/diagnostics.ts": "0662be31c682afc7e9ca0b27a9a34b73f14c425edcbc849e2c05a4520c76645b",
+    "lib/analysis/engine.ts": "6035e752422a0264f6c4093359794675f93ba6485f66dff0da0cf9483f3432a1",
+    "lib/analysis/review.ts": "267e0b97b3d745f2372553431ece932210d5dee2a5d77aa61f038f8994d8cca7",
+    "lib/analysis/scanner.ts": "34dd010a22aaeb5543c720addbd402f4590478834e4243794ab00ecd56222149",
+    "lib/analysis/score.ts": "69a1bb872e870d8eb7e01eea2005e7f9f100ba2300c38aaead5da03db51fa383",
+    "lib/analysis/structure.ts": "a8bd8769981c43d1276a411f5ee006c17621f6b1c52837452d520d746bf6b156",
+    "lib/analysis/trusted.ts": "78ffac8c60c427806dd4942f68d69e5fd50019b5498c404f9d46180c0c43becd",
+    "lib/privacy.ts": "0386fe1e7dd2b239effa462f01e11cdb0c817ccbaa1571a1eecbe0ac825d282a",
+    "types/audit.ts": "b32d35807218c74342ef8c8287ddbe4d27afef49780980c7add7fec1b417f204",
+    "package-lock.json": "422d6944439f3bd014b6fef4a2a96100ebca7605f2f3204545db5849b1f563e3"
+  },
+  "cases": [
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "legacy-var",
+      "badCase": true,
+      "fix": "safe",
+      "code": "var counter=1; counter++;"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "legacy-var",
+      "badCase": false,
+      "fix": "none",
+      "code": "let counter=1; counter++;"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "legacy-var",
+      "badCase": true,
+      "fix": "safe",
+      "code": "export function run(){ var counter=1; counter++; }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "legacy-var",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function run(){ let counter=1; counter++; }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "legacy-var",
+      "badCase": true,
+      "fix": "safe",
+      "code": "if (Date.now()){ var counter=1; counter++; }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "legacy-var",
+      "badCase": false,
+      "fix": "none",
+      "code": "if (Date.now()){ let counter=1; counter++; }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "legacy-var",
+      "badCase": true,
+      "fix": "safe",
+      "code": "export class Job { run(){ var counter=1; counter++; } }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "legacy-var",
+      "badCase": false,
+      "fix": "none",
+      "code": "export class Job { run(){ let counter=1; counter++; } }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "legacy-var",
+      "badCase": true,
+      "fix": "safe",
+      "code": "for(const item of [1]){ void item; var counter=1; counter++; }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "legacy-var",
+      "badCase": false,
+      "fix": "none",
+      "code": "for(const item of [1]){ void item; let counter=1; counter++; }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "legacy-var",
+      "badCase": true,
+      "fix": "safe",
+      "code": "export async function task(){ var counter=1; counter++; }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "legacy-var",
+      "badCase": false,
+      "fix": "none",
+      "code": "export async function task(){ let counter=1; counter++; }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "legacy-var",
+      "badCase": true,
+      "fix": "safe",
+      "code": "try { var counter=1; counter++; } finally { Date.now() }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "legacy-var",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { let counter=1; counter++; } finally { Date.now() }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "legacy-var",
+      "badCase": true,
+      "fix": "safe",
+      "code": "export const op=()=>{ var counter=1; counter++; };"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "legacy-var",
+      "badCase": false,
+      "fix": "none",
+      "code": "export const op=()=>{ let counter=1; counter++; };"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unsafe-json",
+      "badCase": true,
+      "fix": "review",
+      "code": "JSON.parse('bad');"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unsafe-json",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { JSON.parse('3') } catch { throw Error() }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unsafe-json",
+      "badCase": true,
+      "fix": "review",
+      "code": "export function run(){ JSON.parse('bad'); }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unsafe-json",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function run(){ try { JSON.parse('3') } catch { throw Error() } }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unsafe-json",
+      "badCase": true,
+      "fix": "review",
+      "code": "if (Date.now()){ JSON.parse('bad'); }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unsafe-json",
+      "badCase": false,
+      "fix": "none",
+      "code": "if (Date.now()){ try { JSON.parse('3') } catch { throw Error() } }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unsafe-json",
+      "badCase": true,
+      "fix": "review",
+      "code": "export class Job { run(){ JSON.parse('bad'); } }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unsafe-json",
+      "badCase": false,
+      "fix": "none",
+      "code": "export class Job { run(){ try { JSON.parse('3') } catch { throw Error() } } }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unsafe-json",
+      "badCase": true,
+      "fix": "review",
+      "code": "for(const item of [1]){ void item; JSON.parse('bad'); }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unsafe-json",
+      "badCase": false,
+      "fix": "none",
+      "code": "for(const item of [1]){ void item; try { JSON.parse('3') } catch { throw Error() } }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unsafe-json",
+      "badCase": true,
+      "fix": "review",
+      "code": "export async function task(){ JSON.parse('bad'); }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unsafe-json",
+      "badCase": false,
+      "fix": "none",
+      "code": "export async function task(){ try { JSON.parse('3') } catch { throw Error() } }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unsafe-json",
+      "badCase": true,
+      "fix": "review",
+      "code": "try { JSON.parse('bad'); } finally { Date.now() }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unsafe-json",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { try { JSON.parse('3') } catch { throw Error() } } finally { Date.now() }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unsafe-json",
+      "badCase": true,
+      "fix": "review",
+      "code": "export const op=()=>{ JSON.parse('bad'); };"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unsafe-json",
+      "badCase": false,
+      "fix": "none",
+      "code": "export const op=()=>{ try { JSON.parse('3') } catch { throw Error() } };"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dynamic-eval",
+      "badCase": true,
+      "fix": "review",
+      "code": "eval('2+3');"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dynamic-eval",
+      "badCase": false,
+      "fix": "none",
+      "code": "Number('2');"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dynamic-eval",
+      "badCase": true,
+      "fix": "review",
+      "code": "export function run(){ eval('2+3'); }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dynamic-eval",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function run(){ Number('2'); }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dynamic-eval",
+      "badCase": true,
+      "fix": "review",
+      "code": "if (Date.now()){ eval('2+3'); }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dynamic-eval",
+      "badCase": false,
+      "fix": "none",
+      "code": "if (Date.now()){ Number('2'); }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dynamic-eval",
+      "badCase": true,
+      "fix": "review",
+      "code": "export class Job { run(){ eval('2+3'); } }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dynamic-eval",
+      "badCase": false,
+      "fix": "none",
+      "code": "export class Job { run(){ Number('2'); } }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dynamic-eval",
+      "badCase": true,
+      "fix": "review",
+      "code": "for(const item of [1]){ void item; eval('2+3'); }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dynamic-eval",
+      "badCase": false,
+      "fix": "none",
+      "code": "for(const item of [1]){ void item; Number('2'); }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dynamic-eval",
+      "badCase": true,
+      "fix": "review",
+      "code": "export async function task(){ eval('2+3'); }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dynamic-eval",
+      "badCase": false,
+      "fix": "none",
+      "code": "export async function task(){ Number('2'); }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dynamic-eval",
+      "badCase": true,
+      "fix": "review",
+      "code": "try { eval('2+3'); } finally { Date.now() }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dynamic-eval",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { Number('2'); } finally { Date.now() }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dynamic-eval",
+      "badCase": true,
+      "fix": "review",
+      "code": "export const op=()=>{ eval('2+3'); };"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dynamic-eval",
+      "badCase": false,
+      "fix": "none",
+      "code": "export const op=()=>{ Number('2'); };"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "const password='demo-passphrase'; void password;"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "const password=process.env.PASSWORD; void password;"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "export function run(){ const password='demo-passphrase'; void password; }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function run(){ const password=process.env.PASSWORD; void password; }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "if (Date.now()){ const password='demo-passphrase'; void password; }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "if (Date.now()){ const password=process.env.PASSWORD; void password; }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "export class Job { run(){ const password='demo-passphrase'; void password; } }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "export class Job { run(){ const password=process.env.PASSWORD; void password; } }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "for(const item of [1]){ void item; const password='demo-passphrase'; void password; }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "for(const item of [1]){ void item; const password=process.env.PASSWORD; void password; }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "export async function task(){ const password='demo-passphrase'; void password; }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "export async function task(){ const password=process.env.PASSWORD; void password; }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "try { const password='demo-passphrase'; void password; } finally { Date.now() }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { const password=process.env.PASSWORD; void password; } finally { Date.now() }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "export const op=()=>{ const password='demo-passphrase'; void password; };"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "export const op=()=>{ const password=process.env.PASSWORD; void password; };"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unhandled-fetch",
+      "badCase": true,
+      "fix": "review",
+      "code": "fetch('/orders');"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unhandled-fetch",
+      "badCase": false,
+      "fix": "none",
+      "code": "fetch('/orders').catch(()=>null);"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unhandled-fetch",
+      "badCase": true,
+      "fix": "review",
+      "code": "export function run(){ fetch('/orders'); }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unhandled-fetch",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function run(){ fetch('/orders').catch(()=>null); }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unhandled-fetch",
+      "badCase": true,
+      "fix": "review",
+      "code": "if (Date.now()){ fetch('/orders'); }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unhandled-fetch",
+      "badCase": false,
+      "fix": "none",
+      "code": "if (Date.now()){ fetch('/orders').catch(()=>null); }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unhandled-fetch",
+      "badCase": true,
+      "fix": "review",
+      "code": "export class Job { run(){ fetch('/orders'); } }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unhandled-fetch",
+      "badCase": false,
+      "fix": "none",
+      "code": "export class Job { run(){ fetch('/orders').catch(()=>null); } }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unhandled-fetch",
+      "badCase": true,
+      "fix": "review",
+      "code": "for(const item of [1]){ void item; fetch('/orders'); }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unhandled-fetch",
+      "badCase": false,
+      "fix": "none",
+      "code": "for(const item of [1]){ void item; fetch('/orders').catch(()=>null); }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unhandled-fetch",
+      "badCase": true,
+      "fix": "review",
+      "code": "export async function task(){ fetch('/orders'); }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unhandled-fetch",
+      "badCase": false,
+      "fix": "none",
+      "code": "export async function task(){ fetch('/orders').catch(()=>null); }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unhandled-fetch",
+      "badCase": true,
+      "fix": "review",
+      "code": "try { fetch('/orders'); } finally { Date.now() }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unhandled-fetch",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { fetch('/orders').catch(()=>null); } finally { Date.now() }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unhandled-fetch",
+      "badCase": true,
+      "fix": "review",
+      "code": "export const op=()=>{ fetch('/orders'); };"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "unhandled-fetch",
+      "badCase": false,
+      "fix": "none",
+      "code": "export const op=()=>{ fetch('/orders').catch(()=>null); };"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dom-html",
+      "badCase": true,
+      "fix": "review",
+      "code": "document.body.innerHTML=location.hash;"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dom-html",
+      "badCase": false,
+      "fix": "none",
+      "code": "document.body.textContent=location.hash;"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dom-html",
+      "badCase": true,
+      "fix": "review",
+      "code": "export function run(){ document.body.innerHTML=location.hash; }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dom-html",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function run(){ document.body.textContent=location.hash; }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dom-html",
+      "badCase": true,
+      "fix": "review",
+      "code": "if (Date.now()){ document.body.innerHTML=location.hash; }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dom-html",
+      "badCase": false,
+      "fix": "none",
+      "code": "if (Date.now()){ document.body.textContent=location.hash; }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dom-html",
+      "badCase": true,
+      "fix": "review",
+      "code": "export class Job { run(){ document.body.innerHTML=location.hash; } }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dom-html",
+      "badCase": false,
+      "fix": "none",
+      "code": "export class Job { run(){ document.body.textContent=location.hash; } }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dom-html",
+      "badCase": true,
+      "fix": "review",
+      "code": "for(const item of [1]){ void item; document.body.innerHTML=location.hash; }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dom-html",
+      "badCase": false,
+      "fix": "none",
+      "code": "for(const item of [1]){ void item; document.body.textContent=location.hash; }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dom-html",
+      "badCase": true,
+      "fix": "review",
+      "code": "export async function task(){ document.body.innerHTML=location.hash; }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dom-html",
+      "badCase": false,
+      "fix": "none",
+      "code": "export async function task(){ document.body.textContent=location.hash; }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dom-html",
+      "badCase": true,
+      "fix": "review",
+      "code": "try { document.body.innerHTML=location.hash; } finally { Date.now() }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dom-html",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { document.body.textContent=location.hash; } finally { Date.now() }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dom-html",
+      "badCase": true,
+      "fix": "review",
+      "code": "export const op=()=>{ document.body.innerHTML=location.hash; };"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "dom-html",
+      "badCase": false,
+      "fix": "none",
+      "code": "export const op=()=>{ document.body.textContent=location.hash; };"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "empty-catch",
+      "badCase": true,
+      "fix": "review",
+      "code": "try { decodeURI('%') } catch {}"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "empty-catch",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { decodeURI('%') } catch { throw Error() }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "empty-catch",
+      "badCase": true,
+      "fix": "review",
+      "code": "export function run(){ try { decodeURI('%') } catch {} }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "empty-catch",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function run(){ try { decodeURI('%') } catch { throw Error() } }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "empty-catch",
+      "badCase": true,
+      "fix": "review",
+      "code": "if (Date.now()){ try { decodeURI('%') } catch {} }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "empty-catch",
+      "badCase": false,
+      "fix": "none",
+      "code": "if (Date.now()){ try { decodeURI('%') } catch { throw Error() } }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "empty-catch",
+      "badCase": true,
+      "fix": "review",
+      "code": "export class Job { run(){ try { decodeURI('%') } catch {} } }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "empty-catch",
+      "badCase": false,
+      "fix": "none",
+      "code": "export class Job { run(){ try { decodeURI('%') } catch { throw Error() } } }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "empty-catch",
+      "badCase": true,
+      "fix": "review",
+      "code": "for(const item of [1]){ void item; try { decodeURI('%') } catch {} }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "empty-catch",
+      "badCase": false,
+      "fix": "none",
+      "code": "for(const item of [1]){ void item; try { decodeURI('%') } catch { throw Error() } }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "empty-catch",
+      "badCase": true,
+      "fix": "review",
+      "code": "export async function task(){ try { decodeURI('%') } catch {} }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "empty-catch",
+      "badCase": false,
+      "fix": "none",
+      "code": "export async function task(){ try { decodeURI('%') } catch { throw Error() } }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "empty-catch",
+      "badCase": true,
+      "fix": "review",
+      "code": "try { try { decodeURI('%') } catch {} } finally { Date.now() }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "empty-catch",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { try { decodeURI('%') } catch { throw Error() } } finally { Date.now() }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "empty-catch",
+      "badCase": true,
+      "fix": "review",
+      "code": "export const op=()=>{ try { decodeURI('%') } catch {} };"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "empty-catch",
+      "badCase": false,
+      "fix": "none",
+      "code": "export const op=()=>{ try { decodeURI('%') } catch { throw Error() } };"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "http-url",
+      "badCase": true,
+      "fix": "review",
+      "code": "fetch('http://api.example.org/v1').catch(()=>null);"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "http-url",
+      "badCase": false,
+      "fix": "none",
+      "code": "fetch('http://localhost:8000').catch(()=>null);"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "http-url",
+      "badCase": true,
+      "fix": "review",
+      "code": "export function run(){ fetch('http://api.example.org/v1').catch(()=>null); }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "http-url",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function run(){ fetch('http://localhost:8000').catch(()=>null); }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "http-url",
+      "badCase": true,
+      "fix": "review",
+      "code": "if (Date.now()){ fetch('http://api.example.org/v1').catch(()=>null); }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "http-url",
+      "badCase": false,
+      "fix": "none",
+      "code": "if (Date.now()){ fetch('http://localhost:8000').catch(()=>null); }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "http-url",
+      "badCase": true,
+      "fix": "review",
+      "code": "export class Job { run(){ fetch('http://api.example.org/v1').catch(()=>null); } }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "http-url",
+      "badCase": false,
+      "fix": "none",
+      "code": "export class Job { run(){ fetch('http://localhost:8000').catch(()=>null); } }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "http-url",
+      "badCase": true,
+      "fix": "review",
+      "code": "for(const item of [1]){ void item; fetch('http://api.example.org/v1').catch(()=>null); }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "http-url",
+      "badCase": false,
+      "fix": "none",
+      "code": "for(const item of [1]){ void item; fetch('http://localhost:8000').catch(()=>null); }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "http-url",
+      "badCase": true,
+      "fix": "review",
+      "code": "export async function task(){ fetch('http://api.example.org/v1').catch(()=>null); }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "http-url",
+      "badCase": false,
+      "fix": "none",
+      "code": "export async function task(){ fetch('http://localhost:8000').catch(()=>null); }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "http-url",
+      "badCase": true,
+      "fix": "review",
+      "code": "try { fetch('http://api.example.org/v1').catch(()=>null); } finally { Date.now() }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "http-url",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { fetch('http://localhost:8000').catch(()=>null); } finally { Date.now() }"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "http-url",
+      "badCase": true,
+      "fix": "review",
+      "code": "export const op=()=>{ fetch('http://api.example.org/v1').catch(()=>null); };"
+    },
+    {
+      "language": "typescript",
+      "ext": "ts",
+      "rule": "http-url",
+      "badCase": false,
+      "fix": "none",
+      "code": "export const op=()=>{ fetch('http://localhost:8000').catch(()=>null); };"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "legacy-var",
+      "badCase": true,
+      "fix": "safe",
+      "code": "var counter=1; counter++;"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "legacy-var",
+      "badCase": false,
+      "fix": "none",
+      "code": "let counter=1; counter++;"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "legacy-var",
+      "badCase": true,
+      "fix": "safe",
+      "code": "export function run(){ var counter=1; counter++; }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "legacy-var",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function run(){ let counter=1; counter++; }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "legacy-var",
+      "badCase": true,
+      "fix": "safe",
+      "code": "if (Date.now()){ var counter=1; counter++; }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "legacy-var",
+      "badCase": false,
+      "fix": "none",
+      "code": "if (Date.now()){ let counter=1; counter++; }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "legacy-var",
+      "badCase": true,
+      "fix": "safe",
+      "code": "export class Job { run(){ var counter=1; counter++; } }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "legacy-var",
+      "badCase": false,
+      "fix": "none",
+      "code": "export class Job { run(){ let counter=1; counter++; } }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "legacy-var",
+      "badCase": true,
+      "fix": "safe",
+      "code": "for(const item of [1]){ void item; var counter=1; counter++; }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "legacy-var",
+      "badCase": false,
+      "fix": "none",
+      "code": "for(const item of [1]){ void item; let counter=1; counter++; }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "legacy-var",
+      "badCase": true,
+      "fix": "safe",
+      "code": "export async function task(){ var counter=1; counter++; }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "legacy-var",
+      "badCase": false,
+      "fix": "none",
+      "code": "export async function task(){ let counter=1; counter++; }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "legacy-var",
+      "badCase": true,
+      "fix": "safe",
+      "code": "try { var counter=1; counter++; } finally { Date.now() }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "legacy-var",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { let counter=1; counter++; } finally { Date.now() }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "legacy-var",
+      "badCase": true,
+      "fix": "safe",
+      "code": "export const op=()=>{ var counter=1; counter++; };"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "legacy-var",
+      "badCase": false,
+      "fix": "none",
+      "code": "export const op=()=>{ let counter=1; counter++; };"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unsafe-json",
+      "badCase": true,
+      "fix": "review",
+      "code": "JSON.parse('bad');"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unsafe-json",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { JSON.parse('3') } catch { throw Error() }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unsafe-json",
+      "badCase": true,
+      "fix": "review",
+      "code": "export function run(){ JSON.parse('bad'); }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unsafe-json",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function run(){ try { JSON.parse('3') } catch { throw Error() } }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unsafe-json",
+      "badCase": true,
+      "fix": "review",
+      "code": "if (Date.now()){ JSON.parse('bad'); }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unsafe-json",
+      "badCase": false,
+      "fix": "none",
+      "code": "if (Date.now()){ try { JSON.parse('3') } catch { throw Error() } }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unsafe-json",
+      "badCase": true,
+      "fix": "review",
+      "code": "export class Job { run(){ JSON.parse('bad'); } }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unsafe-json",
+      "badCase": false,
+      "fix": "none",
+      "code": "export class Job { run(){ try { JSON.parse('3') } catch { throw Error() } } }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unsafe-json",
+      "badCase": true,
+      "fix": "review",
+      "code": "for(const item of [1]){ void item; JSON.parse('bad'); }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unsafe-json",
+      "badCase": false,
+      "fix": "none",
+      "code": "for(const item of [1]){ void item; try { JSON.parse('3') } catch { throw Error() } }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unsafe-json",
+      "badCase": true,
+      "fix": "review",
+      "code": "export async function task(){ JSON.parse('bad'); }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unsafe-json",
+      "badCase": false,
+      "fix": "none",
+      "code": "export async function task(){ try { JSON.parse('3') } catch { throw Error() } }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unsafe-json",
+      "badCase": true,
+      "fix": "review",
+      "code": "try { JSON.parse('bad'); } finally { Date.now() }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unsafe-json",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { try { JSON.parse('3') } catch { throw Error() } } finally { Date.now() }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unsafe-json",
+      "badCase": true,
+      "fix": "review",
+      "code": "export const op=()=>{ JSON.parse('bad'); };"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unsafe-json",
+      "badCase": false,
+      "fix": "none",
+      "code": "export const op=()=>{ try { JSON.parse('3') } catch { throw Error() } };"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dynamic-eval",
+      "badCase": true,
+      "fix": "review",
+      "code": "eval('2+3');"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dynamic-eval",
+      "badCase": false,
+      "fix": "none",
+      "code": "Number('2');"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dynamic-eval",
+      "badCase": true,
+      "fix": "review",
+      "code": "export function run(){ eval('2+3'); }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dynamic-eval",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function run(){ Number('2'); }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dynamic-eval",
+      "badCase": true,
+      "fix": "review",
+      "code": "if (Date.now()){ eval('2+3'); }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dynamic-eval",
+      "badCase": false,
+      "fix": "none",
+      "code": "if (Date.now()){ Number('2'); }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dynamic-eval",
+      "badCase": true,
+      "fix": "review",
+      "code": "export class Job { run(){ eval('2+3'); } }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dynamic-eval",
+      "badCase": false,
+      "fix": "none",
+      "code": "export class Job { run(){ Number('2'); } }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dynamic-eval",
+      "badCase": true,
+      "fix": "review",
+      "code": "for(const item of [1]){ void item; eval('2+3'); }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dynamic-eval",
+      "badCase": false,
+      "fix": "none",
+      "code": "for(const item of [1]){ void item; Number('2'); }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dynamic-eval",
+      "badCase": true,
+      "fix": "review",
+      "code": "export async function task(){ eval('2+3'); }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dynamic-eval",
+      "badCase": false,
+      "fix": "none",
+      "code": "export async function task(){ Number('2'); }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dynamic-eval",
+      "badCase": true,
+      "fix": "review",
+      "code": "try { eval('2+3'); } finally { Date.now() }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dynamic-eval",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { Number('2'); } finally { Date.now() }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dynamic-eval",
+      "badCase": true,
+      "fix": "review",
+      "code": "export const op=()=>{ eval('2+3'); };"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dynamic-eval",
+      "badCase": false,
+      "fix": "none",
+      "code": "export const op=()=>{ Number('2'); };"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "const password='demo-passphrase'; void password;"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "const password=process.env.PASSWORD; void password;"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "export function run(){ const password='demo-passphrase'; void password; }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function run(){ const password=process.env.PASSWORD; void password; }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "if (Date.now()){ const password='demo-passphrase'; void password; }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "if (Date.now()){ const password=process.env.PASSWORD; void password; }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "export class Job { run(){ const password='demo-passphrase'; void password; } }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "export class Job { run(){ const password=process.env.PASSWORD; void password; } }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "for(const item of [1]){ void item; const password='demo-passphrase'; void password; }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "for(const item of [1]){ void item; const password=process.env.PASSWORD; void password; }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "export async function task(){ const password='demo-passphrase'; void password; }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "export async function task(){ const password=process.env.PASSWORD; void password; }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "try { const password='demo-passphrase'; void password; } finally { Date.now() }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { const password=process.env.PASSWORD; void password; } finally { Date.now() }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "export const op=()=>{ const password='demo-passphrase'; void password; };"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "export const op=()=>{ const password=process.env.PASSWORD; void password; };"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unhandled-fetch",
+      "badCase": true,
+      "fix": "review",
+      "code": "fetch('/orders');"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unhandled-fetch",
+      "badCase": false,
+      "fix": "none",
+      "code": "fetch('/orders').catch(()=>null);"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unhandled-fetch",
+      "badCase": true,
+      "fix": "review",
+      "code": "export function run(){ fetch('/orders'); }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unhandled-fetch",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function run(){ fetch('/orders').catch(()=>null); }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unhandled-fetch",
+      "badCase": true,
+      "fix": "review",
+      "code": "if (Date.now()){ fetch('/orders'); }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unhandled-fetch",
+      "badCase": false,
+      "fix": "none",
+      "code": "if (Date.now()){ fetch('/orders').catch(()=>null); }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unhandled-fetch",
+      "badCase": true,
+      "fix": "review",
+      "code": "export class Job { run(){ fetch('/orders'); } }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unhandled-fetch",
+      "badCase": false,
+      "fix": "none",
+      "code": "export class Job { run(){ fetch('/orders').catch(()=>null); } }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unhandled-fetch",
+      "badCase": true,
+      "fix": "review",
+      "code": "for(const item of [1]){ void item; fetch('/orders'); }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unhandled-fetch",
+      "badCase": false,
+      "fix": "none",
+      "code": "for(const item of [1]){ void item; fetch('/orders').catch(()=>null); }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unhandled-fetch",
+      "badCase": true,
+      "fix": "review",
+      "code": "export async function task(){ fetch('/orders'); }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unhandled-fetch",
+      "badCase": false,
+      "fix": "none",
+      "code": "export async function task(){ fetch('/orders').catch(()=>null); }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unhandled-fetch",
+      "badCase": true,
+      "fix": "review",
+      "code": "try { fetch('/orders'); } finally { Date.now() }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unhandled-fetch",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { fetch('/orders').catch(()=>null); } finally { Date.now() }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unhandled-fetch",
+      "badCase": true,
+      "fix": "review",
+      "code": "export const op=()=>{ fetch('/orders'); };"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "unhandled-fetch",
+      "badCase": false,
+      "fix": "none",
+      "code": "export const op=()=>{ fetch('/orders').catch(()=>null); };"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dom-html",
+      "badCase": true,
+      "fix": "review",
+      "code": "document.body.innerHTML=location.hash;"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dom-html",
+      "badCase": false,
+      "fix": "none",
+      "code": "document.body.textContent=location.hash;"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dom-html",
+      "badCase": true,
+      "fix": "review",
+      "code": "export function run(){ document.body.innerHTML=location.hash; }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dom-html",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function run(){ document.body.textContent=location.hash; }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dom-html",
+      "badCase": true,
+      "fix": "review",
+      "code": "if (Date.now()){ document.body.innerHTML=location.hash; }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dom-html",
+      "badCase": false,
+      "fix": "none",
+      "code": "if (Date.now()){ document.body.textContent=location.hash; }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dom-html",
+      "badCase": true,
+      "fix": "review",
+      "code": "export class Job { run(){ document.body.innerHTML=location.hash; } }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dom-html",
+      "badCase": false,
+      "fix": "none",
+      "code": "export class Job { run(){ document.body.textContent=location.hash; } }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dom-html",
+      "badCase": true,
+      "fix": "review",
+      "code": "for(const item of [1]){ void item; document.body.innerHTML=location.hash; }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dom-html",
+      "badCase": false,
+      "fix": "none",
+      "code": "for(const item of [1]){ void item; document.body.textContent=location.hash; }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dom-html",
+      "badCase": true,
+      "fix": "review",
+      "code": "export async function task(){ document.body.innerHTML=location.hash; }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dom-html",
+      "badCase": false,
+      "fix": "none",
+      "code": "export async function task(){ document.body.textContent=location.hash; }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dom-html",
+      "badCase": true,
+      "fix": "review",
+      "code": "try { document.body.innerHTML=location.hash; } finally { Date.now() }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dom-html",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { document.body.textContent=location.hash; } finally { Date.now() }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dom-html",
+      "badCase": true,
+      "fix": "review",
+      "code": "export const op=()=>{ document.body.innerHTML=location.hash; };"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "dom-html",
+      "badCase": false,
+      "fix": "none",
+      "code": "export const op=()=>{ document.body.textContent=location.hash; };"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "empty-catch",
+      "badCase": true,
+      "fix": "review",
+      "code": "try { decodeURI('%') } catch {}"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "empty-catch",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { decodeURI('%') } catch { throw Error() }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "empty-catch",
+      "badCase": true,
+      "fix": "review",
+      "code": "export function run(){ try { decodeURI('%') } catch {} }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "empty-catch",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function run(){ try { decodeURI('%') } catch { throw Error() } }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "empty-catch",
+      "badCase": true,
+      "fix": "review",
+      "code": "if (Date.now()){ try { decodeURI('%') } catch {} }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "empty-catch",
+      "badCase": false,
+      "fix": "none",
+      "code": "if (Date.now()){ try { decodeURI('%') } catch { throw Error() } }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "empty-catch",
+      "badCase": true,
+      "fix": "review",
+      "code": "export class Job { run(){ try { decodeURI('%') } catch {} } }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "empty-catch",
+      "badCase": false,
+      "fix": "none",
+      "code": "export class Job { run(){ try { decodeURI('%') } catch { throw Error() } } }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "empty-catch",
+      "badCase": true,
+      "fix": "review",
+      "code": "for(const item of [1]){ void item; try { decodeURI('%') } catch {} }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "empty-catch",
+      "badCase": false,
+      "fix": "none",
+      "code": "for(const item of [1]){ void item; try { decodeURI('%') } catch { throw Error() } }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "empty-catch",
+      "badCase": true,
+      "fix": "review",
+      "code": "export async function task(){ try { decodeURI('%') } catch {} }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "empty-catch",
+      "badCase": false,
+      "fix": "none",
+      "code": "export async function task(){ try { decodeURI('%') } catch { throw Error() } }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "empty-catch",
+      "badCase": true,
+      "fix": "review",
+      "code": "try { try { decodeURI('%') } catch {} } finally { Date.now() }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "empty-catch",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { try { decodeURI('%') } catch { throw Error() } } finally { Date.now() }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "empty-catch",
+      "badCase": true,
+      "fix": "review",
+      "code": "export const op=()=>{ try { decodeURI('%') } catch {} };"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "empty-catch",
+      "badCase": false,
+      "fix": "none",
+      "code": "export const op=()=>{ try { decodeURI('%') } catch { throw Error() } };"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "http-url",
+      "badCase": true,
+      "fix": "review",
+      "code": "fetch('http://api.example.org/v1').catch(()=>null);"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "http-url",
+      "badCase": false,
+      "fix": "none",
+      "code": "fetch('http://localhost:8000').catch(()=>null);"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "http-url",
+      "badCase": true,
+      "fix": "review",
+      "code": "export function run(){ fetch('http://api.example.org/v1').catch(()=>null); }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "http-url",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function run(){ fetch('http://localhost:8000').catch(()=>null); }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "http-url",
+      "badCase": true,
+      "fix": "review",
+      "code": "if (Date.now()){ fetch('http://api.example.org/v1').catch(()=>null); }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "http-url",
+      "badCase": false,
+      "fix": "none",
+      "code": "if (Date.now()){ fetch('http://localhost:8000').catch(()=>null); }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "http-url",
+      "badCase": true,
+      "fix": "review",
+      "code": "export class Job { run(){ fetch('http://api.example.org/v1').catch(()=>null); } }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "http-url",
+      "badCase": false,
+      "fix": "none",
+      "code": "export class Job { run(){ fetch('http://localhost:8000').catch(()=>null); } }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "http-url",
+      "badCase": true,
+      "fix": "review",
+      "code": "for(const item of [1]){ void item; fetch('http://api.example.org/v1').catch(()=>null); }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "http-url",
+      "badCase": false,
+      "fix": "none",
+      "code": "for(const item of [1]){ void item; fetch('http://localhost:8000').catch(()=>null); }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "http-url",
+      "badCase": true,
+      "fix": "review",
+      "code": "export async function task(){ fetch('http://api.example.org/v1').catch(()=>null); }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "http-url",
+      "badCase": false,
+      "fix": "none",
+      "code": "export async function task(){ fetch('http://localhost:8000').catch(()=>null); }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "http-url",
+      "badCase": true,
+      "fix": "review",
+      "code": "try { fetch('http://api.example.org/v1').catch(()=>null); } finally { Date.now() }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "http-url",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { fetch('http://localhost:8000').catch(()=>null); } finally { Date.now() }"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "http-url",
+      "badCase": true,
+      "fix": "review",
+      "code": "export const op=()=>{ fetch('http://api.example.org/v1').catch(()=>null); };"
+    },
+    {
+      "language": "javascript",
+      "ext": "js",
+      "rule": "http-url",
+      "badCase": false,
+      "fix": "none",
+      "code": "export const op=()=>{ fetch('http://localhost:8000').catch(()=>null); };"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "legacy-var",
+      "badCase": true,
+      "fix": "safe",
+      "code": "var counter=1; counter++;"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "legacy-var",
+      "badCase": false,
+      "fix": "none",
+      "code": "let counter=1; counter++;"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "legacy-var",
+      "badCase": true,
+      "fix": "safe",
+      "code": "export function run(){ var counter=1; counter++; }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "legacy-var",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function run(){ let counter=1; counter++; }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "legacy-var",
+      "badCase": true,
+      "fix": "safe",
+      "code": "if (Date.now()){ var counter=1; counter++; }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "legacy-var",
+      "badCase": false,
+      "fix": "none",
+      "code": "if (Date.now()){ let counter=1; counter++; }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "legacy-var",
+      "badCase": true,
+      "fix": "safe",
+      "code": "export class Job { run(){ var counter=1; counter++; } }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "legacy-var",
+      "badCase": false,
+      "fix": "none",
+      "code": "export class Job { run(){ let counter=1; counter++; } }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "legacy-var",
+      "badCase": true,
+      "fix": "safe",
+      "code": "for(const item of [1]){ void item; var counter=1; counter++; }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "legacy-var",
+      "badCase": false,
+      "fix": "none",
+      "code": "for(const item of [1]){ void item; let counter=1; counter++; }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "legacy-var",
+      "badCase": true,
+      "fix": "safe",
+      "code": "export async function task(){ var counter=1; counter++; }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "legacy-var",
+      "badCase": false,
+      "fix": "none",
+      "code": "export async function task(){ let counter=1; counter++; }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "legacy-var",
+      "badCase": true,
+      "fix": "safe",
+      "code": "try { var counter=1; counter++; } finally { Date.now() }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "legacy-var",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { let counter=1; counter++; } finally { Date.now() }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "legacy-var",
+      "badCase": true,
+      "fix": "safe",
+      "code": "export function Widget(){ var counter=1; counter++; return <div/> }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "legacy-var",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function Widget(){ let counter=1; counter++; return <div/> }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unsafe-json",
+      "badCase": true,
+      "fix": "review",
+      "code": "JSON.parse('bad');"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unsafe-json",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { JSON.parse('3') } catch { throw Error() }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unsafe-json",
+      "badCase": true,
+      "fix": "review",
+      "code": "export function run(){ JSON.parse('bad'); }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unsafe-json",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function run(){ try { JSON.parse('3') } catch { throw Error() } }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unsafe-json",
+      "badCase": true,
+      "fix": "review",
+      "code": "if (Date.now()){ JSON.parse('bad'); }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unsafe-json",
+      "badCase": false,
+      "fix": "none",
+      "code": "if (Date.now()){ try { JSON.parse('3') } catch { throw Error() } }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unsafe-json",
+      "badCase": true,
+      "fix": "review",
+      "code": "export class Job { run(){ JSON.parse('bad'); } }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unsafe-json",
+      "badCase": false,
+      "fix": "none",
+      "code": "export class Job { run(){ try { JSON.parse('3') } catch { throw Error() } } }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unsafe-json",
+      "badCase": true,
+      "fix": "review",
+      "code": "for(const item of [1]){ void item; JSON.parse('bad'); }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unsafe-json",
+      "badCase": false,
+      "fix": "none",
+      "code": "for(const item of [1]){ void item; try { JSON.parse('3') } catch { throw Error() } }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unsafe-json",
+      "badCase": true,
+      "fix": "review",
+      "code": "export async function task(){ JSON.parse('bad'); }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unsafe-json",
+      "badCase": false,
+      "fix": "none",
+      "code": "export async function task(){ try { JSON.parse('3') } catch { throw Error() } }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unsafe-json",
+      "badCase": true,
+      "fix": "review",
+      "code": "try { JSON.parse('bad'); } finally { Date.now() }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unsafe-json",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { try { JSON.parse('3') } catch { throw Error() } } finally { Date.now() }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unsafe-json",
+      "badCase": true,
+      "fix": "review",
+      "code": "export function Widget(){ JSON.parse('bad'); return <div/> }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unsafe-json",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function Widget(){ try { JSON.parse('3') } catch { throw Error() } return <div/> }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dynamic-eval",
+      "badCase": true,
+      "fix": "review",
+      "code": "eval('2+3');"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dynamic-eval",
+      "badCase": false,
+      "fix": "none",
+      "code": "Number('2');"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dynamic-eval",
+      "badCase": true,
+      "fix": "review",
+      "code": "export function run(){ eval('2+3'); }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dynamic-eval",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function run(){ Number('2'); }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dynamic-eval",
+      "badCase": true,
+      "fix": "review",
+      "code": "if (Date.now()){ eval('2+3'); }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dynamic-eval",
+      "badCase": false,
+      "fix": "none",
+      "code": "if (Date.now()){ Number('2'); }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dynamic-eval",
+      "badCase": true,
+      "fix": "review",
+      "code": "export class Job { run(){ eval('2+3'); } }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dynamic-eval",
+      "badCase": false,
+      "fix": "none",
+      "code": "export class Job { run(){ Number('2'); } }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dynamic-eval",
+      "badCase": true,
+      "fix": "review",
+      "code": "for(const item of [1]){ void item; eval('2+3'); }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dynamic-eval",
+      "badCase": false,
+      "fix": "none",
+      "code": "for(const item of [1]){ void item; Number('2'); }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dynamic-eval",
+      "badCase": true,
+      "fix": "review",
+      "code": "export async function task(){ eval('2+3'); }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dynamic-eval",
+      "badCase": false,
+      "fix": "none",
+      "code": "export async function task(){ Number('2'); }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dynamic-eval",
+      "badCase": true,
+      "fix": "review",
+      "code": "try { eval('2+3'); } finally { Date.now() }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dynamic-eval",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { Number('2'); } finally { Date.now() }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dynamic-eval",
+      "badCase": true,
+      "fix": "review",
+      "code": "export function Widget(){ eval('2+3'); return <div/> }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dynamic-eval",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function Widget(){ Number('2'); return <div/> }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "const password='demo-passphrase'; void password;"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "const password=process.env.PASSWORD; void password;"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "export function run(){ const password='demo-passphrase'; void password; }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function run(){ const password=process.env.PASSWORD; void password; }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "if (Date.now()){ const password='demo-passphrase'; void password; }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "if (Date.now()){ const password=process.env.PASSWORD; void password; }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "export class Job { run(){ const password='demo-passphrase'; void password; } }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "export class Job { run(){ const password=process.env.PASSWORD; void password; } }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "for(const item of [1]){ void item; const password='demo-passphrase'; void password; }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "for(const item of [1]){ void item; const password=process.env.PASSWORD; void password; }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "export async function task(){ const password='demo-passphrase'; void password; }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "export async function task(){ const password=process.env.PASSWORD; void password; }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "try { const password='demo-passphrase'; void password; } finally { Date.now() }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { const password=process.env.PASSWORD; void password; } finally { Date.now() }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "export function Widget(){ const password='demo-passphrase'; void password; return <div/> }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function Widget(){ const password=process.env.PASSWORD; void password; return <div/> }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unhandled-fetch",
+      "badCase": true,
+      "fix": "review",
+      "code": "fetch('/orders');"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unhandled-fetch",
+      "badCase": false,
+      "fix": "none",
+      "code": "fetch('/orders').catch(()=>null);"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unhandled-fetch",
+      "badCase": true,
+      "fix": "review",
+      "code": "export function run(){ fetch('/orders'); }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unhandled-fetch",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function run(){ fetch('/orders').catch(()=>null); }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unhandled-fetch",
+      "badCase": true,
+      "fix": "review",
+      "code": "if (Date.now()){ fetch('/orders'); }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unhandled-fetch",
+      "badCase": false,
+      "fix": "none",
+      "code": "if (Date.now()){ fetch('/orders').catch(()=>null); }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unhandled-fetch",
+      "badCase": true,
+      "fix": "review",
+      "code": "export class Job { run(){ fetch('/orders'); } }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unhandled-fetch",
+      "badCase": false,
+      "fix": "none",
+      "code": "export class Job { run(){ fetch('/orders').catch(()=>null); } }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unhandled-fetch",
+      "badCase": true,
+      "fix": "review",
+      "code": "for(const item of [1]){ void item; fetch('/orders'); }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unhandled-fetch",
+      "badCase": false,
+      "fix": "none",
+      "code": "for(const item of [1]){ void item; fetch('/orders').catch(()=>null); }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unhandled-fetch",
+      "badCase": true,
+      "fix": "review",
+      "code": "export async function task(){ fetch('/orders'); }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unhandled-fetch",
+      "badCase": false,
+      "fix": "none",
+      "code": "export async function task(){ fetch('/orders').catch(()=>null); }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unhandled-fetch",
+      "badCase": true,
+      "fix": "review",
+      "code": "try { fetch('/orders'); } finally { Date.now() }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unhandled-fetch",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { fetch('/orders').catch(()=>null); } finally { Date.now() }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unhandled-fetch",
+      "badCase": true,
+      "fix": "review",
+      "code": "export function Widget(){ fetch('/orders'); return <div/> }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "unhandled-fetch",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function Widget(){ fetch('/orders').catch(()=>null); return <div/> }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dom-html",
+      "badCase": true,
+      "fix": "review",
+      "code": "document.body.innerHTML=location.hash;"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dom-html",
+      "badCase": false,
+      "fix": "none",
+      "code": "document.body.textContent=location.hash;"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dom-html",
+      "badCase": true,
+      "fix": "review",
+      "code": "export function run(){ document.body.innerHTML=location.hash; }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dom-html",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function run(){ document.body.textContent=location.hash; }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dom-html",
+      "badCase": true,
+      "fix": "review",
+      "code": "if (Date.now()){ document.body.innerHTML=location.hash; }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dom-html",
+      "badCase": false,
+      "fix": "none",
+      "code": "if (Date.now()){ document.body.textContent=location.hash; }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dom-html",
+      "badCase": true,
+      "fix": "review",
+      "code": "export class Job { run(){ document.body.innerHTML=location.hash; } }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dom-html",
+      "badCase": false,
+      "fix": "none",
+      "code": "export class Job { run(){ document.body.textContent=location.hash; } }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dom-html",
+      "badCase": true,
+      "fix": "review",
+      "code": "for(const item of [1]){ void item; document.body.innerHTML=location.hash; }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dom-html",
+      "badCase": false,
+      "fix": "none",
+      "code": "for(const item of [1]){ void item; document.body.textContent=location.hash; }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dom-html",
+      "badCase": true,
+      "fix": "review",
+      "code": "export async function task(){ document.body.innerHTML=location.hash; }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dom-html",
+      "badCase": false,
+      "fix": "none",
+      "code": "export async function task(){ document.body.textContent=location.hash; }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dom-html",
+      "badCase": true,
+      "fix": "review",
+      "code": "try { document.body.innerHTML=location.hash; } finally { Date.now() }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dom-html",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { document.body.textContent=location.hash; } finally { Date.now() }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dom-html",
+      "badCase": true,
+      "fix": "review",
+      "code": "export function Widget(){ document.body.innerHTML=location.hash; return <div/> }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "dom-html",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function Widget(){ document.body.textContent=location.hash; return <div/> }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "empty-catch",
+      "badCase": true,
+      "fix": "review",
+      "code": "try { decodeURI('%') } catch {}"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "empty-catch",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { decodeURI('%') } catch { throw Error() }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "empty-catch",
+      "badCase": true,
+      "fix": "review",
+      "code": "export function run(){ try { decodeURI('%') } catch {} }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "empty-catch",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function run(){ try { decodeURI('%') } catch { throw Error() } }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "empty-catch",
+      "badCase": true,
+      "fix": "review",
+      "code": "if (Date.now()){ try { decodeURI('%') } catch {} }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "empty-catch",
+      "badCase": false,
+      "fix": "none",
+      "code": "if (Date.now()){ try { decodeURI('%') } catch { throw Error() } }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "empty-catch",
+      "badCase": true,
+      "fix": "review",
+      "code": "export class Job { run(){ try { decodeURI('%') } catch {} } }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "empty-catch",
+      "badCase": false,
+      "fix": "none",
+      "code": "export class Job { run(){ try { decodeURI('%') } catch { throw Error() } } }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "empty-catch",
+      "badCase": true,
+      "fix": "review",
+      "code": "for(const item of [1]){ void item; try { decodeURI('%') } catch {} }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "empty-catch",
+      "badCase": false,
+      "fix": "none",
+      "code": "for(const item of [1]){ void item; try { decodeURI('%') } catch { throw Error() } }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "empty-catch",
+      "badCase": true,
+      "fix": "review",
+      "code": "export async function task(){ try { decodeURI('%') } catch {} }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "empty-catch",
+      "badCase": false,
+      "fix": "none",
+      "code": "export async function task(){ try { decodeURI('%') } catch { throw Error() } }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "empty-catch",
+      "badCase": true,
+      "fix": "review",
+      "code": "try { try { decodeURI('%') } catch {} } finally { Date.now() }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "empty-catch",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { try { decodeURI('%') } catch { throw Error() } } finally { Date.now() }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "empty-catch",
+      "badCase": true,
+      "fix": "review",
+      "code": "export function Widget(){ try { decodeURI('%') } catch {} return <div/> }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "empty-catch",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function Widget(){ try { decodeURI('%') } catch { throw Error() } return <div/> }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "http-url",
+      "badCase": true,
+      "fix": "review",
+      "code": "fetch('http://api.example.org/v1').catch(()=>null);"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "http-url",
+      "badCase": false,
+      "fix": "none",
+      "code": "fetch('http://localhost:8000').catch(()=>null);"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "http-url",
+      "badCase": true,
+      "fix": "review",
+      "code": "export function run(){ fetch('http://api.example.org/v1').catch(()=>null); }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "http-url",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function run(){ fetch('http://localhost:8000').catch(()=>null); }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "http-url",
+      "badCase": true,
+      "fix": "review",
+      "code": "if (Date.now()){ fetch('http://api.example.org/v1').catch(()=>null); }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "http-url",
+      "badCase": false,
+      "fix": "none",
+      "code": "if (Date.now()){ fetch('http://localhost:8000').catch(()=>null); }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "http-url",
+      "badCase": true,
+      "fix": "review",
+      "code": "export class Job { run(){ fetch('http://api.example.org/v1').catch(()=>null); } }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "http-url",
+      "badCase": false,
+      "fix": "none",
+      "code": "export class Job { run(){ fetch('http://localhost:8000').catch(()=>null); } }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "http-url",
+      "badCase": true,
+      "fix": "review",
+      "code": "for(const item of [1]){ void item; fetch('http://api.example.org/v1').catch(()=>null); }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "http-url",
+      "badCase": false,
+      "fix": "none",
+      "code": "for(const item of [1]){ void item; fetch('http://localhost:8000').catch(()=>null); }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "http-url",
+      "badCase": true,
+      "fix": "review",
+      "code": "export async function task(){ fetch('http://api.example.org/v1').catch(()=>null); }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "http-url",
+      "badCase": false,
+      "fix": "none",
+      "code": "export async function task(){ fetch('http://localhost:8000').catch(()=>null); }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "http-url",
+      "badCase": true,
+      "fix": "review",
+      "code": "try { fetch('http://api.example.org/v1').catch(()=>null); } finally { Date.now() }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "http-url",
+      "badCase": false,
+      "fix": "none",
+      "code": "try { fetch('http://localhost:8000').catch(()=>null); } finally { Date.now() }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "http-url",
+      "badCase": true,
+      "fix": "review",
+      "code": "export function Widget(){ fetch('http://api.example.org/v1').catch(()=>null); return <div/> }"
+    },
+    {
+      "language": "react",
+      "ext": "tsx",
+      "rule": "http-url",
+      "badCase": false,
+      "fix": "none",
+      "code": "export function Widget(){ fetch('http://localhost:8000').catch(()=>null); return <div/> }"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "mutable-default",
+      "badCase": true,
+      "fix": "review",
+      "code": "def items(xs=[]): return xs"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "mutable-default",
+      "badCase": false,
+      "fix": "none",
+      "code": "def items(xs=None): return xs"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "mutable-default",
+      "badCase": true,
+      "fix": "review",
+      "code": "def run():\n  def items(xs=[]): return xs"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "mutable-default",
+      "badCase": false,
+      "fix": "none",
+      "code": "def run():\n  def items(xs=None): return xs"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "mutable-default",
+      "badCase": true,
+      "fix": "review",
+      "code": "if ready:\n  def items(xs=[]): return xs"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "mutable-default",
+      "badCase": false,
+      "fix": "none",
+      "code": "if ready:\n  def items(xs=None): return xs"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "mutable-default",
+      "badCase": true,
+      "fix": "review",
+      "code": "class Job:\n  def items(xs=[]): return xs"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "mutable-default",
+      "badCase": false,
+      "fix": "none",
+      "code": "class Job:\n  def items(xs=None): return xs"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "mutable-default",
+      "badCase": true,
+      "fix": "review",
+      "code": "for job in queue:\n  def items(xs=[]): return xs"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "mutable-default",
+      "badCase": false,
+      "fix": "none",
+      "code": "for job in queue:\n  def items(xs=None): return xs"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "mutable-default",
+      "badCase": true,
+      "fix": "review",
+      "code": "async def task():\n  def items(xs=[]): return xs"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "mutable-default",
+      "badCase": false,
+      "fix": "none",
+      "code": "async def task():\n  def items(xs=None): return xs"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "mutable-default",
+      "badCase": true,
+      "fix": "review",
+      "code": "try:\n  def items(xs=[]): return xs\nfinally: cleanup()"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "mutable-default",
+      "badCase": false,
+      "fix": "none",
+      "code": "try:\n  def items(xs=None): return xs\nfinally: cleanup()"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "mutable-default",
+      "badCase": true,
+      "fix": "review",
+      "code": "with guard:\n  def items(xs=[]): return xs"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "mutable-default",
+      "badCase": false,
+      "fix": "none",
+      "code": "with guard:\n  def items(xs=None): return xs"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "bare-except",
+      "badCase": true,
+      "fix": "review",
+      "code": "try: int('3')\nexcept: pass"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "bare-except",
+      "badCase": false,
+      "fix": "none",
+      "code": "try: int('3')\nexcept ValueError: pass"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "bare-except",
+      "badCase": true,
+      "fix": "review",
+      "code": "def run():\n  try: int('3')\n  except: pass"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "bare-except",
+      "badCase": false,
+      "fix": "none",
+      "code": "def run():\n  try: int('3')\n  except ValueError: pass"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "bare-except",
+      "badCase": true,
+      "fix": "review",
+      "code": "if ready:\n  try: int('3')\n  except: pass"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "bare-except",
+      "badCase": false,
+      "fix": "none",
+      "code": "if ready:\n  try: int('3')\n  except ValueError: pass"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "bare-except",
+      "badCase": true,
+      "fix": "review",
+      "code": "class Job:\n  try: int('3')\n  except: pass"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "bare-except",
+      "badCase": false,
+      "fix": "none",
+      "code": "class Job:\n  try: int('3')\n  except ValueError: pass"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "bare-except",
+      "badCase": true,
+      "fix": "review",
+      "code": "for job in queue:\n  try: int('3')\n  except: pass"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "bare-except",
+      "badCase": false,
+      "fix": "none",
+      "code": "for job in queue:\n  try: int('3')\n  except ValueError: pass"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "bare-except",
+      "badCase": true,
+      "fix": "review",
+      "code": "async def task():\n  try: int('3')\n  except: pass"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "bare-except",
+      "badCase": false,
+      "fix": "none",
+      "code": "async def task():\n  try: int('3')\n  except ValueError: pass"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "bare-except",
+      "badCase": true,
+      "fix": "review",
+      "code": "try:\n  try: int('3')\n  except: pass\nfinally: cleanup()"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "bare-except",
+      "badCase": false,
+      "fix": "none",
+      "code": "try:\n  try: int('3')\n  except ValueError: pass\nfinally: cleanup()"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "bare-except",
+      "badCase": true,
+      "fix": "review",
+      "code": "with guard:\n  try: int('3')\n  except: pass"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "bare-except",
+      "badCase": false,
+      "fix": "none",
+      "code": "with guard:\n  try: int('3')\n  except ValueError: pass"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "password = 'demo-passphrase'"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "password = os.getenv('PASSWORD')"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "def run():\n  password = 'demo-passphrase'"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "def run():\n  password = os.getenv('PASSWORD')"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "if ready:\n  password = 'demo-passphrase'"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "if ready:\n  password = os.getenv('PASSWORD')"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "class Job:\n  password = 'demo-passphrase'"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "class Job:\n  password = os.getenv('PASSWORD')"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "for job in queue:\n  password = 'demo-passphrase'"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "for job in queue:\n  password = os.getenv('PASSWORD')"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "async def task():\n  password = 'demo-passphrase'"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "async def task():\n  password = os.getenv('PASSWORD')"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "try:\n  password = 'demo-passphrase'\nfinally: cleanup()"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "try:\n  password = os.getenv('PASSWORD')\nfinally: cleanup()"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "literal-secret",
+      "badCase": true,
+      "fix": "review",
+      "code": "with guard:\n  password = 'demo-passphrase'"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "literal-secret",
+      "badCase": false,
+      "fix": "none",
+      "code": "with guard:\n  password = os.getenv('PASSWORD')"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "debug-print",
+      "badCase": true,
+      "fix": "review",
+      "code": "print('debug')"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "debug-print",
+      "badCase": false,
+      "fix": "none",
+      "code": "logger.info('ready')"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "debug-print",
+      "badCase": true,
+      "fix": "review",
+      "code": "def run():\n  print('debug')"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "debug-print",
+      "badCase": false,
+      "fix": "none",
+      "code": "def run():\n  logger.info('ready')"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "debug-print",
+      "badCase": true,
+      "fix": "review",
+      "code": "if ready:\n  print('debug')"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "debug-print",
+      "badCase": false,
+      "fix": "none",
+      "code": "if ready:\n  logger.info('ready')"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "debug-print",
+      "badCase": true,
+      "fix": "review",
+      "code": "class Job:\n  print('debug')"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "debug-print",
+      "badCase": false,
+      "fix": "none",
+      "code": "class Job:\n  logger.info('ready')"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "debug-print",
+      "badCase": true,
+      "fix": "review",
+      "code": "for job in queue:\n  print('debug')"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "debug-print",
+      "badCase": false,
+      "fix": "none",
+      "code": "for job in queue:\n  logger.info('ready')"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "debug-print",
+      "badCase": true,
+      "fix": "review",
+      "code": "async def task():\n  print('debug')"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "debug-print",
+      "badCase": false,
+      "fix": "none",
+      "code": "async def task():\n  logger.info('ready')"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "debug-print",
+      "badCase": true,
+      "fix": "review",
+      "code": "try:\n  print('debug')\nfinally: cleanup()"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "debug-print",
+      "badCase": false,
+      "fix": "none",
+      "code": "try:\n  logger.info('ready')\nfinally: cleanup()"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "debug-print",
+      "badCase": true,
+      "fix": "review",
+      "code": "with guard:\n  print('debug')"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "debug-print",
+      "badCase": false,
+      "fix": "none",
+      "code": "with guard:\n  logger.info('ready')"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "unsafe-deserialization",
+      "badCase": true,
+      "fix": "review",
+      "code": "pickle.loads(raw)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "unsafe-deserialization",
+      "badCase": false,
+      "fix": "none",
+      "code": "json.loads(raw)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "unsafe-deserialization",
+      "badCase": true,
+      "fix": "review",
+      "code": "def run():\n  pickle.loads(raw)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "unsafe-deserialization",
+      "badCase": false,
+      "fix": "none",
+      "code": "def run():\n  json.loads(raw)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "unsafe-deserialization",
+      "badCase": true,
+      "fix": "review",
+      "code": "if ready:\n  pickle.loads(raw)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "unsafe-deserialization",
+      "badCase": false,
+      "fix": "none",
+      "code": "if ready:\n  json.loads(raw)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "unsafe-deserialization",
+      "badCase": true,
+      "fix": "review",
+      "code": "class Job:\n  pickle.loads(raw)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "unsafe-deserialization",
+      "badCase": false,
+      "fix": "none",
+      "code": "class Job:\n  json.loads(raw)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "unsafe-deserialization",
+      "badCase": true,
+      "fix": "review",
+      "code": "for job in queue:\n  pickle.loads(raw)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "unsafe-deserialization",
+      "badCase": false,
+      "fix": "none",
+      "code": "for job in queue:\n  json.loads(raw)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "unsafe-deserialization",
+      "badCase": true,
+      "fix": "review",
+      "code": "async def task():\n  pickle.loads(raw)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "unsafe-deserialization",
+      "badCase": false,
+      "fix": "none",
+      "code": "async def task():\n  json.loads(raw)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "unsafe-deserialization",
+      "badCase": true,
+      "fix": "review",
+      "code": "try:\n  pickle.loads(raw)\nfinally: cleanup()"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "unsafe-deserialization",
+      "badCase": false,
+      "fix": "none",
+      "code": "try:\n  json.loads(raw)\nfinally: cleanup()"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "unsafe-deserialization",
+      "badCase": true,
+      "fix": "review",
+      "code": "with guard:\n  pickle.loads(raw)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "unsafe-deserialization",
+      "badCase": false,
+      "fix": "none",
+      "code": "with guard:\n  json.loads(raw)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "shell-command",
+      "badCase": true,
+      "fix": "review",
+      "code": "os.system(cmd)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "shell-command",
+      "badCase": false,
+      "fix": "none",
+      "code": "subprocess.run(['date'])"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "shell-command",
+      "badCase": true,
+      "fix": "review",
+      "code": "def run():\n  os.system(cmd)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "shell-command",
+      "badCase": false,
+      "fix": "none",
+      "code": "def run():\n  subprocess.run(['date'])"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "shell-command",
+      "badCase": true,
+      "fix": "review",
+      "code": "if ready:\n  os.system(cmd)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "shell-command",
+      "badCase": false,
+      "fix": "none",
+      "code": "if ready:\n  subprocess.run(['date'])"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "shell-command",
+      "badCase": true,
+      "fix": "review",
+      "code": "class Job:\n  os.system(cmd)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "shell-command",
+      "badCase": false,
+      "fix": "none",
+      "code": "class Job:\n  subprocess.run(['date'])"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "shell-command",
+      "badCase": true,
+      "fix": "review",
+      "code": "for job in queue:\n  os.system(cmd)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "shell-command",
+      "badCase": false,
+      "fix": "none",
+      "code": "for job in queue:\n  subprocess.run(['date'])"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "shell-command",
+      "badCase": true,
+      "fix": "review",
+      "code": "async def task():\n  os.system(cmd)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "shell-command",
+      "badCase": false,
+      "fix": "none",
+      "code": "async def task():\n  subprocess.run(['date'])"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "shell-command",
+      "badCase": true,
+      "fix": "review",
+      "code": "try:\n  os.system(cmd)\nfinally: cleanup()"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "shell-command",
+      "badCase": false,
+      "fix": "none",
+      "code": "try:\n  subprocess.run(['date'])\nfinally: cleanup()"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "shell-command",
+      "badCase": true,
+      "fix": "review",
+      "code": "with guard:\n  os.system(cmd)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "shell-command",
+      "badCase": false,
+      "fix": "none",
+      "code": "with guard:\n  subprocess.run(['date'])"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "tls-disabled",
+      "badCase": true,
+      "fix": "review",
+      "code": "requests.get(url, verify=False)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "tls-disabled",
+      "badCase": false,
+      "fix": "none",
+      "code": "requests.get(url, verify=True)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "tls-disabled",
+      "badCase": true,
+      "fix": "review",
+      "code": "def run():\n  requests.get(url, verify=False)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "tls-disabled",
+      "badCase": false,
+      "fix": "none",
+      "code": "def run():\n  requests.get(url, verify=True)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "tls-disabled",
+      "badCase": true,
+      "fix": "review",
+      "code": "if ready:\n  requests.get(url, verify=False)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "tls-disabled",
+      "badCase": false,
+      "fix": "none",
+      "code": "if ready:\n  requests.get(url, verify=True)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "tls-disabled",
+      "badCase": true,
+      "fix": "review",
+      "code": "class Job:\n  requests.get(url, verify=False)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "tls-disabled",
+      "badCase": false,
+      "fix": "none",
+      "code": "class Job:\n  requests.get(url, verify=True)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "tls-disabled",
+      "badCase": true,
+      "fix": "review",
+      "code": "for job in queue:\n  requests.get(url, verify=False)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "tls-disabled",
+      "badCase": false,
+      "fix": "none",
+      "code": "for job in queue:\n  requests.get(url, verify=True)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "tls-disabled",
+      "badCase": true,
+      "fix": "review",
+      "code": "async def task():\n  requests.get(url, verify=False)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "tls-disabled",
+      "badCase": false,
+      "fix": "none",
+      "code": "async def task():\n  requests.get(url, verify=True)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "tls-disabled",
+      "badCase": true,
+      "fix": "review",
+      "code": "try:\n  requests.get(url, verify=False)\nfinally: cleanup()"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "tls-disabled",
+      "badCase": false,
+      "fix": "none",
+      "code": "try:\n  requests.get(url, verify=True)\nfinally: cleanup()"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "tls-disabled",
+      "badCase": true,
+      "fix": "review",
+      "code": "with guard:\n  requests.get(url, verify=False)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "tls-disabled",
+      "badCase": false,
+      "fix": "none",
+      "code": "with guard:\n  requests.get(url, verify=True)"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "python-api",
+      "badCase": true,
+      "fix": "review",
+      "code": "'word'.toUpperCase()"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "python-api",
+      "badCase": false,
+      "fix": "none",
+      "code": "'word'.upper()"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "python-api",
+      "badCase": true,
+      "fix": "review",
+      "code": "def run():\n  'word'.toUpperCase()"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "python-api",
+      "badCase": false,
+      "fix": "none",
+      "code": "def run():\n  'word'.upper()"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "python-api",
+      "badCase": true,
+      "fix": "review",
+      "code": "if ready:\n  'word'.toUpperCase()"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "python-api",
+      "badCase": false,
+      "fix": "none",
+      "code": "if ready:\n  'word'.upper()"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "python-api",
+      "badCase": true,
+      "fix": "review",
+      "code": "class Job:\n  'word'.toUpperCase()"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "python-api",
+      "badCase": false,
+      "fix": "none",
+      "code": "class Job:\n  'word'.upper()"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "python-api",
+      "badCase": true,
+      "fix": "review",
+      "code": "for job in queue:\n  'word'.toUpperCase()"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "python-api",
+      "badCase": false,
+      "fix": "none",
+      "code": "for job in queue:\n  'word'.upper()"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "python-api",
+      "badCase": true,
+      "fix": "review",
+      "code": "async def task():\n  'word'.toUpperCase()"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "python-api",
+      "badCase": false,
+      "fix": "none",
+      "code": "async def task():\n  'word'.upper()"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "python-api",
+      "badCase": true,
+      "fix": "review",
+      "code": "try:\n  'word'.toUpperCase()\nfinally: cleanup()"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "python-api",
+      "badCase": false,
+      "fix": "none",
+      "code": "try:\n  'word'.upper()\nfinally: cleanup()"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "python-api",
+      "badCase": true,
+      "fix": "review",
+      "code": "with guard:\n  'word'.toUpperCase()"
+    },
+    {
+      "language": "python",
+      "ext": "py",
+      "rule": "python-api",
+      "badCase": false,
+      "fix": "none",
+      "code": "with guard:\n  'word'.upper()"
+    }
+  ]
+}

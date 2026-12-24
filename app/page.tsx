@@ -1,7 +1,10 @@
 "use client";
 
 import {useEffect,useRef,useState} from "react";
+import {scoreLabel} from "@/lib/analysis/score";
+import {fixEvidence} from "@/lib/fixEvidence";
 import {unzip} from "@/lib/project";
+import {maxArchiveBytes,maxFiles,maxProjectBytes} from "@/lib/projectLimits";
 import {Health,Timeline,type Entry} from "@/components/ReviewTools";
 import Header from "@/components/Header";
 import CodeEditorPane from "@/components/CodeEditorPane";
@@ -61,9 +64,9 @@ export default function Home(){
    if(index===-1)fixed++;else rest.splice(index,1);
   }
   last.current.set(name,{series,score:r.slopScore,rules});
-  const entry:Entry={id:++ids.current.audit,series,time:new Date().toISOString(),score:r.slopScore,grade:r.incomplete?'Limited Coverage':r.craftGrade,total:rules.length,
+  const entry:Entry={id:++ids.current.audit,series,time:new Date().toISOString(),score:r.slopScore,grade:scoreLabel(r),total:rules.length,
     high:r.issues.filter(i=>i.severity==="high").length,resolved:r.verification?.resolved.length??0,remaining:r.verification?.remaining.length??0,
-    status:r.verification?.status??"NOT RUN",mode:r.mode??"static",delta:prior?r.slopScore-prior.score:undefined,newCount:prior?rest.length:undefined,fixed:prior?fixed:undefined};
+    status:fixEvidence(r.verification).label,mode:r.mode??"static",delta:prior?r.slopScore-prior.score:undefined,newCount:prior?rest.length:undefined,fixed:prior?fixed:undefined};
   setHistory(old=>[entry,...old].slice(0,20));
  }
  const [mode,setMode]=useState("static");
@@ -148,20 +151,21 @@ export default function Home(){
   if(list.length===1&&/\.zip$/i.test(list[0].name)){
    const archive=list[0],controller=new AbortController();active.current=controller;
    try{
-    if(archive.size>512000)throw Error();
-    const data=await unzip(await archive.arrayBuffer());
+    if(archive.size>maxArchiveBytes)throw Error();
+    const data=await unzip(await archive.arrayBuffer(),controller.signal);
     if(!controller.signal.aborted){update(data.files,Object.keys(data.files)[0],true);setVersions(data.versions)}
-   }catch{if(!controller.signal.aborted)setError("ZIP rejected. Use up to six unique UTF-8 sources and optional npm metadata.")}
+   }catch{if(!controller.signal.aborted)setError("ZIP rejected. Use up to "+maxFiles+" unique UTF-8 sources within "+maxProjectBytes+" bytes and optional npm metadata.")}
    finally{if(active.current===controller)active.current=null}
    return
   }
-  if(!list.length||list.length>6||list.some(f=>!validFile(f.name)||f.size>20000)||new Set(list.map(f=>f.name)).size!==list.length){
-   setError("Choose up to six uniquely named JS, JSX, TS, TSX or Python files, 20 KB each.");return
+  if(!list.length||list.length>maxFiles||list.reduce((sum,f)=>sum+f.size,0)>maxProjectBytes||list.some(f=>!validFile(f.name)||f.size>20000)||new Set(list.map(f=>f.name)).size!==list.length){
+   setError("Choose up to "+maxFiles+" unique JS, JSX, TS, TSX or Python files, 20 KB each and "+maxProjectBytes+" bytes total.");return
   }
   const controller=new AbortController();active.current=controller;
   try{
    const project:Project={};
    for(const f of list){
+    controller.signal.throwIfAborted();
     const content=new TextDecoder("utf-8",{fatal:true}).decode(await f.arrayBuffer());
     if(content.includes("\0")||!content.trim())throw Error();
     project[f.name]=content;
@@ -215,7 +219,7 @@ export default function Home(){
  <Health reports={results} names={ranked} versions={versions} jump={(n,line)=>{cancel();select(n);setPrevious(undefined);requestAnimationFrame(()=>jump(line))}}/>
  <Timeline rows={history} clear={()=>{last.current.clear();setHistory([])}}/>
  </div>
- <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+ <div className="flex max-h-36 flex-wrap items-center gap-2 overflow-y-auto text-xs text-slate-400">
  {ranked.map(name=><div key={name} className="flex items-center gap-1"><button className={button+" max-w-52 truncate aria-pressed:border-cyan-400 aria-pressed:text-cyan-300"} aria-pressed={file===name} onClick={()=>{cancel();select(name);setPrevious(undefined)}}>{name} {results[name]&&" · "+results[name].issues.length+" findings"}</button>
  {ranked.length>1&&<button aria-label={"Remove "+name} onClick={()=>{const next={...files};delete next[name];update(next,file===name?Object.keys(next)[0]:file)}}>×</button>}</div>)}
  <span>{Object.values(results).reduce((n,r)=>n+r.issues.length,0)} findings · highest score first</span>
@@ -235,7 +239,7 @@ export default function Home(){
  onRetry={()=>void run(files,file,undefined,undefined,true)}
  onJump={jump} onVerify={value=>run(files,file,value)}
  onApply={value=>{
- if(!result||busy||value!==result.refactoredCode||result.verification?.status!=="PARTIALLY VERIFIED")return;
+ if(!result||busy||value!==result.refactoredCode||!fixEvidence(result.verification).eligible)return;
  const next={...files,[file]:value};setLog({});tried.current.clear();setUndo(files);setFiles(next);setResults({});void run(next,file,undefined,result)
  }}/>
  </div></main></div>

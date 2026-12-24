@@ -52,7 +52,7 @@ await p.getByText(/Cancel audit/).waitFor({state:"hidden"});
 await p.locator("summary").filter({hasText:"History"}).click();
 await click("Clear session");await p.getByText("History (0)").click();
 await sample(4);
-for(const [width,height] of [[390,844],[768,1024],[1920,1080],[1366,768],[1440,900]]){
+for(const [width,height] of [[320,568],[360,800],[412,915],[1024,768],[2560,1440],[390,844],[768,1024],[1920,1080],[1366,768],[1440,900]]){
  await p.setViewportSize({width,height});
  await shot(String(width));
  for(const menu of ["Dependencies","Benchmark","Project health"]){

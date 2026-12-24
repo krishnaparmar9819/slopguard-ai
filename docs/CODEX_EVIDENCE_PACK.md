@@ -26,3 +26,8 @@ Codex reproduced the independent review at 8a21710, implemented bounded declarat
 ## Ultimate review · 23 December 2026
 
 The [official challenge](https://www.geeksforgeeks.org/build-with-codex-access-code) confirms the five user-supplied categories and weights. The public deliverables include a repository with history and AGENTS.md, lifecycle and model evidence and either a runnable release or hosted URL. See FINAL_LIFECYCLE.md, MODEL_SELECTION.md, ULTIMATE_PROGRESS.md and ULTIMATE_FINAL_REPORT.md. Copilot setup, ChatGPT feedback, Gemini's fetch observation and Claude's earlier review remain distinct from Codex implementation. Attribution follows user records. Current paired evaluation is internal.
+
+
+## December 2026 engineering review
+
+See [the issue register and replay instructions](../docs/MASTER_REVIEW.md). Preserve the frozen matrix. The 512 correlated internal checks measured 93.33% target-rule F1. Independent validation remains pending. Static review sends source to the server. Avoid sensitive inputs.

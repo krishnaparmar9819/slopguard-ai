@@ -1,0 +1,13 @@
+id,language,previous,current,unsupportedTypes
+C01,typescript,FP,FP,false
+C04,typescript,TN,TN,false
+C02,typescript,TN,TN,false
+C03,typescript,TN,TN,false
+C05,python,TN,TN,true
+C06,python,TN,TN,true
+D04,javascript,FN,FN,false
+D05,python,FN,FN,true
+D06,python,TP,TP,true
+D01,javascript,TP,TP,false
+D02,javascript,TP,TP,false
+D03,javascript,TP,TP,false

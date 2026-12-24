@@ -1,0 +1,7054 @@
+{
+  "freeze": "5e650aad938de2151c87143b3525b235725f0513631c6a904c382259a706c7a4",
+  "overall": {
+    "n": 512,
+    "tp": 224,
+    "fp": 0,
+    "tn": 256,
+    "fn": 32,
+    "precision": 1,
+    "recall": 0.875,
+    "f1": 0.9333333333333333,
+    "accuracy": 0.9375,
+    "specificity": 1,
+    "fpr": 0,
+    "fnr": 0.125,
+    "median": 15.447650000000522,
+    "p95": 88.56800000000112,
+    "safe": 24,
+    "safeAccepted": 15,
+    "proposed": 94,
+    "accepted": 85,
+    "introduced": 0
+  },
+  "languages": {
+    "typescript": {
+      "n": 128,
+      "tp": 64,
+      "fp": 0,
+      "tn": 64,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "accuracy": 1,
+      "specificity": 1,
+      "fpr": 0,
+      "fnr": 0,
+      "median": 19.10575000000108,
+      "p95": 74.40729999999985,
+      "safe": 8,
+      "safeAccepted": 5,
+      "proposed": 31,
+      "accepted": 31,
+      "introduced": 0
+    },
+    "javascript": {
+      "n": 128,
+      "tp": 64,
+      "fp": 0,
+      "tn": 64,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "accuracy": 1,
+      "specificity": 1,
+      "fpr": 0,
+      "fnr": 0,
+      "median": 15.700600000000122,
+      "p95": 75.46949999999924,
+      "safe": 8,
+      "safeAccepted": 5,
+      "proposed": 31,
+      "accepted": 31,
+      "introduced": 0
+    },
+    "react": {
+      "n": 128,
+      "tp": 64,
+      "fp": 0,
+      "tn": 64,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "accuracy": 1,
+      "specificity": 1,
+      "fpr": 0,
+      "fnr": 0,
+      "median": 31.925249999998414,
+      "p95": 155.95440000000053,
+      "safe": 8,
+      "safeAccepted": 5,
+      "proposed": 23,
+      "accepted": 23,
+      "introduced": 0
+    },
+    "python": {
+      "n": 128,
+      "tp": 32,
+      "fp": 0,
+      "tn": 64,
+      "fn": 32,
+      "precision": 1,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "accuracy": 0.75,
+      "specificity": 1,
+      "fpr": 0,
+      "fnr": 0.5,
+      "median": 1.073949999999968,
+      "p95": 5.419799999999668,
+      "safe": 0,
+      "safeAccepted": 0,
+      "proposed": 9,
+      "accepted": 0,
+      "introduced": 0
+    }
+  },
+  "categories": {
+    "legacy-var": {
+      "n": 48,
+      "tp": 24,
+      "fp": 0,
+      "tn": 24,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "accuracy": 1,
+      "specificity": 1,
+      "fpr": 0,
+      "fnr": 0,
+      "median": 24.633099999999104,
+      "p95": 469.6909000000014,
+      "safe": 24,
+      "safeAccepted": 15,
+      "proposed": 15,
+      "accepted": 15,
+      "introduced": 0
+    },
+    "unsafe-json": {
+      "n": 48,
+      "tp": 24,
+      "fp": 0,
+      "tn": 24,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "accuracy": 1,
+      "specificity": 1,
+      "fpr": 0,
+      "fnr": 0,
+      "median": 35.48660000000109,
+      "p95": 88.95670000000064,
+      "safe": 0,
+      "safeAccepted": 0,
+      "proposed": 24,
+      "accepted": 24,
+      "introduced": 0
+    },
+    "dynamic-eval": {
+      "n": 48,
+      "tp": 24,
+      "fp": 0,
+      "tn": 24,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "accuracy": 1,
+      "specificity": 1,
+      "fpr": 0,
+      "fnr": 0,
+      "median": 13.726149999999961,
+      "p95": 155.29429999999775,
+      "safe": 0,
+      "safeAccepted": 0,
+      "proposed": 0,
+      "accepted": 0,
+      "introduced": 0
+    },
+    "literal-secret": {
+      "n": 64,
+      "tp": 32,
+      "fp": 0,
+      "tn": 32,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "accuracy": 1,
+      "specificity": 1,
+      "fpr": 0,
+      "fnr": 0,
+      "median": 44.57745000000068,
+      "p95": 99.11559999999918,
+      "safe": 0,
+      "safeAccepted": 0,
+      "proposed": 24,
+      "accepted": 16,
+      "introduced": 0
+    },
+    "unhandled-fetch": {
+      "n": 48,
+      "tp": 24,
+      "fp": 0,
+      "tn": 24,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "accuracy": 1,
+      "specificity": 1,
+      "fpr": 0,
+      "fnr": 0,
+      "median": 17.747850000000653,
+      "p95": 45.51290000000154,
+      "safe": 0,
+      "safeAccepted": 0,
+      "proposed": 6,
+      "accepted": 6,
+      "introduced": 0
+    },
+    "dom-html": {
+      "n": 48,
+      "tp": 24,
+      "fp": 0,
+      "tn": 24,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "accuracy": 1,
+      "specificity": 1,
+      "fpr": 0,
+      "fnr": 0,
+      "median": 15.924800000000687,
+      "p95": 43.54700000000048,
+      "safe": 0,
+      "safeAccepted": 0,
+      "proposed": 0,
+      "accepted": 0,
+      "introduced": 0
+    },
+    "empty-catch": {
+      "n": 48,
+      "tp": 24,
+      "fp": 0,
+      "tn": 24,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "accuracy": 1,
+      "specificity": 1,
+      "fpr": 0,
+      "fnr": 0,
+      "median": 13.285649999999805,
+      "p95": 28.557299999996758,
+      "safe": 0,
+      "safeAccepted": 0,
+      "proposed": 0,
+      "accepted": 0,
+      "introduced": 0
+    },
+    "http-url": {
+      "n": 48,
+      "tp": 24,
+      "fp": 0,
+      "tn": 24,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "accuracy": 1,
+      "specificity": 1,
+      "fpr": 0,
+      "fnr": 0,
+      "median": 31.757549999999355,
+      "p95": 111.4958000000006,
+      "safe": 0,
+      "safeAccepted": 0,
+      "proposed": 24,
+      "accepted": 24,
+      "introduced": 0
+    },
+    "mutable-default": {
+      "n": 16,
+      "tp": 8,
+      "fp": 0,
+      "tn": 8,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "accuracy": 1,
+      "specificity": 1,
+      "fpr": 0,
+      "fnr": 0,
+      "median": 2.2713500000008935,
+      "p95": 31.206899999997404,
+      "safe": 0,
+      "safeAccepted": 0,
+      "proposed": 1,
+      "accepted": 0,
+      "introduced": 0
+    },
+    "bare-except": {
+      "n": 16,
+      "tp": 8,
+      "fp": 0,
+      "tn": 8,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "accuracy": 1,
+      "specificity": 1,
+      "fpr": 0,
+      "fnr": 0,
+      "median": 1.3360499999998865,
+      "p95": 3.7889000000031956,
+      "safe": 0,
+      "safeAccepted": 0,
+      "proposed": 0,
+      "accepted": 0,
+      "introduced": 0
+    },
+    "debug-print": {
+      "n": 16,
+      "tp": 8,
+      "fp": 0,
+      "tn": 8,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "accuracy": 1,
+      "specificity": 1,
+      "fpr": 0,
+      "fnr": 0,
+      "median": 0.8315499999989697,
+      "p95": 2.7242000000005646,
+      "safe": 0,
+      "safeAccepted": 0,
+      "proposed": 0,
+      "accepted": 0,
+      "introduced": 0
+    },
+    "unsafe-deserialization": {
+      "n": 16,
+      "tp": 0,
+      "fp": 0,
+      "tn": 8,
+      "fn": 8,
+      "precision": null,
+      "recall": 0,
+      "f1": 0,
+      "accuracy": 0.5,
+      "specificity": 1,
+      "fpr": 0,
+      "fnr": 1,
+      "median": 0.5924999999988358,
+      "p95": 3.3423000000002503,
+      "safe": 0,
+      "safeAccepted": 0,
+      "proposed": 0,
+      "accepted": 0,
+      "introduced": 0
+    },
+    "shell-command": {
+      "n": 16,
+      "tp": 0,
+      "fp": 0,
+      "tn": 8,
+      "fn": 8,
+      "precision": null,
+      "recall": 0,
+      "f1": 0,
+      "accuracy": 0.5,
+      "specificity": 1,
+      "fpr": 0,
+      "fnr": 1,
+      "median": 0.6548000000002503,
+      "p95": 1.5423000000009779,
+      "safe": 0,
+      "safeAccepted": 0,
+      "proposed": 0,
+      "accepted": 0,
+      "introduced": 0
+    },
+    "tls-disabled": {
+      "n": 16,
+      "tp": 0,
+      "fp": 0,
+      "tn": 8,
+      "fn": 8,
+      "precision": null,
+      "recall": 0,
+      "f1": 0,
+      "accuracy": 0.5,
+      "specificity": 1,
+      "fpr": 0,
+      "fnr": 1,
+      "median": 0.7574499999991531,
+      "p95": 13.494800000000396,
+      "safe": 0,
+      "safeAccepted": 0,
+      "proposed": 0,
+      "accepted": 0,
+      "introduced": 0
+    },
+    "python-api": {
+      "n": 16,
+      "tp": 0,
+      "fp": 0,
+      "tn": 8,
+      "fn": 8,
+      "precision": null,
+      "recall": 0,
+      "f1": 0,
+      "accuracy": 0.5,
+      "specificity": 1,
+      "fpr": 0,
+      "fnr": 1,
+      "median": 1.6651500000007218,
+      "p95": 13.530000000002474,
+      "safe": 0,
+      "safeAccepted": 0,
+      "proposed": 0,
+      "accepted": 0,
+      "introduced": 0
+    }
+  },
+  "maxRssKiB": 561432,
+  "rows": [
+    {
+      "index": 0,
+      "language": "typescript",
+      "rule": "legacy-var",
+      "fix": "safe",
+      "ms": 1686.9711999999995,
+      "rules": [
+        "legacy-var"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 1,
+      "language": "typescript",
+      "rule": "legacy-var",
+      "fix": "none",
+      "ms": 19.610099999999875,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 2,
+      "language": "typescript",
+      "rule": "legacy-var",
+      "fix": "safe",
+      "ms": 69.62880000000041,
+      "rules": [
+        "legacy-var"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 3,
+      "language": "typescript",
+      "rule": "legacy-var",
+      "fix": "none",
+      "ms": 19.48279999999977,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 4,
+      "language": "typescript",
+      "rule": "legacy-var",
+      "fix": "safe",
+      "ms": 46.34310000000005,
+      "rules": [
+        "legacy-var"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 5,
+      "language": "typescript",
+      "rule": "legacy-var",
+      "fix": "none",
+      "ms": 39.13340000000062,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 6,
+      "language": "typescript",
+      "rule": "legacy-var",
+      "fix": "safe",
+      "ms": 39.65610000000015,
+      "rules": [
+        "legacy-var"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 7,
+      "language": "typescript",
+      "rule": "legacy-var",
+      "fix": "none",
+      "ms": 20.455200000000332,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 8,
+      "language": "typescript",
+      "rule": "legacy-var",
+      "fix": "safe",
+      "ms": 28.146600000000035,
+      "rules": [
+        "legacy-var"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 9,
+      "language": "typescript",
+      "rule": "legacy-var",
+      "fix": "none",
+      "ms": 15.542399999999361,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 10,
+      "language": "typescript",
+      "rule": "legacy-var",
+      "fix": "safe",
+      "ms": 70.1290999999992,
+      "rules": [
+        "legacy-var"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 11,
+      "language": "typescript",
+      "rule": "legacy-var",
+      "fix": "none",
+      "ms": 16.521099999999933,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 12,
+      "language": "typescript",
+      "rule": "legacy-var",
+      "fix": "safe",
+      "ms": 23.128099999999904,
+      "rules": [
+        "legacy-var"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 13,
+      "language": "typescript",
+      "rule": "legacy-var",
+      "fix": "none",
+      "ms": 16.45259999999962,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 14,
+      "language": "typescript",
+      "rule": "legacy-var",
+      "fix": "safe",
+      "ms": 26.545600000000377,
+      "rules": [
+        "legacy-var"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 15,
+      "language": "typescript",
+      "rule": "legacy-var",
+      "fix": "none",
+      "ms": 10.454999999999927,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 16,
+      "language": "typescript",
+      "rule": "unsafe-json",
+      "fix": "review",
+      "ms": 88.95670000000064,
+      "rules": [
+        "unsafe-json"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 17,
+      "language": "typescript",
+      "rule": "unsafe-json",
+      "fix": "none",
+      "ms": 19.637499999999818,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 18,
+      "language": "typescript",
+      "rule": "unsafe-json",
+      "fix": "review",
+      "ms": 60.255199999999604,
+      "rules": [
+        "unsafe-json"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 19,
+      "language": "typescript",
+      "rule": "unsafe-json",
+      "fix": "none",
+      "ms": 12.970900000000256,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 20,
+      "language": "typescript",
+      "rule": "unsafe-json",
+      "fix": "review",
+      "ms": 51.96240000000034,
+      "rules": [
+        "unsafe-json"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 21,
+      "language": "typescript",
+      "rule": "unsafe-json",
+      "fix": "none",
+      "ms": 18.075600000000122,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 22,
+      "language": "typescript",
+      "rule": "unsafe-json",
+      "fix": "review",
+      "ms": 45.69790000000012,
+      "rules": [
+        "unsafe-json"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 23,
+      "language": "typescript",
+      "rule": "unsafe-json",
+      "fix": "none",
+      "ms": 15.424200000000383,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 24,
+      "language": "typescript",
+      "rule": "unsafe-json",
+      "fix": "review",
+      "ms": 59.309299999999894,
+      "rules": [
+        "unsafe-json"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 25,
+      "language": "typescript",
+      "rule": "unsafe-json",
+      "fix": "none",
+      "ms": 19.282200000000557,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 26,
+      "language": "typescript",
+      "rule": "unsafe-json",
+      "fix": "review",
+      "ms": 28.954600000000028,
+      "rules": [
+        "unsafe-json"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 27,
+      "language": "typescript",
+      "rule": "unsafe-json",
+      "fix": "none",
+      "ms": 10.369499999999789,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 28,
+      "language": "typescript",
+      "rule": "unsafe-json",
+      "fix": "review",
+      "ms": 44.55330000000049,
+      "rules": [
+        "unsafe-json"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 29,
+      "language": "typescript",
+      "rule": "unsafe-json",
+      "fix": "none",
+      "ms": 8.254100000000108,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 30,
+      "language": "typescript",
+      "rule": "unsafe-json",
+      "fix": "review",
+      "ms": 49.64349999999922,
+      "rules": [
+        "unsafe-json"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 31,
+      "language": "typescript",
+      "rule": "unsafe-json",
+      "fix": "none",
+      "ms": 15.644999999999527,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 32,
+      "language": "typescript",
+      "rule": "dynamic-eval",
+      "fix": "review",
+      "ms": 14.3795999999993,
+      "rules": [
+        "dynamic-eval"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 33,
+      "language": "typescript",
+      "rule": "dynamic-eval",
+      "fix": "none",
+      "ms": 7.386499999999614,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 34,
+      "language": "typescript",
+      "rule": "dynamic-eval",
+      "fix": "review",
+      "ms": 11.19549999999981,
+      "rules": [
+        "dynamic-eval"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 35,
+      "language": "typescript",
+      "rule": "dynamic-eval",
+      "fix": "none",
+      "ms": 16.69050000000061,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 36,
+      "language": "typescript",
+      "rule": "dynamic-eval",
+      "fix": "review",
+      "ms": 15.208000000000538,
+      "rules": [
+        "dynamic-eval"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 37,
+      "language": "typescript",
+      "rule": "dynamic-eval",
+      "fix": "none",
+      "ms": 14.152000000000044,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 38,
+      "language": "typescript",
+      "rule": "dynamic-eval",
+      "fix": "review",
+      "ms": 11.772899999999936,
+      "rules": [
+        "dynamic-eval"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 39,
+      "language": "typescript",
+      "rule": "dynamic-eval",
+      "fix": "none",
+      "ms": 23.52059999999983,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 40,
+      "language": "typescript",
+      "rule": "dynamic-eval",
+      "fix": "review",
+      "ms": 13.427599999999984,
+      "rules": [
+        "dynamic-eval"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 41,
+      "language": "typescript",
+      "rule": "dynamic-eval",
+      "fix": "none",
+      "ms": 20.913300000000163,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 42,
+      "language": "typescript",
+      "rule": "dynamic-eval",
+      "fix": "review",
+      "ms": 16.429599999999482,
+      "rules": [
+        "dynamic-eval"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 43,
+      "language": "typescript",
+      "rule": "dynamic-eval",
+      "fix": "none",
+      "ms": 14.024699999999939,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 44,
+      "language": "typescript",
+      "rule": "dynamic-eval",
+      "fix": "review",
+      "ms": 10.28480000000036,
+      "rules": [
+        "dynamic-eval"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 45,
+      "language": "typescript",
+      "rule": "dynamic-eval",
+      "fix": "none",
+      "ms": 9.035499999999956,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 46,
+      "language": "typescript",
+      "rule": "dynamic-eval",
+      "fix": "review",
+      "ms": 8.23449999999957,
+      "rules": [
+        "dynamic-eval"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 47,
+      "language": "typescript",
+      "rule": "dynamic-eval",
+      "fix": "none",
+      "ms": 9.941800000000512,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 48,
+      "language": "typescript",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 1113.0920999999998,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 49,
+      "language": "typescript",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 68.23729999999978,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 50,
+      "language": "typescript",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 78.52930000000015,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 51,
+      "language": "typescript",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 49.88639999999941,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 52,
+      "language": "typescript",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 74.40729999999985,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 53,
+      "language": "typescript",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 52.856799999999566,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 54,
+      "language": "typescript",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 72.88529999999992,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 55,
+      "language": "typescript",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 26.922700000000077,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 56,
+      "language": "typescript",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 60.778699999999844,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 57,
+      "language": "typescript",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 28.29439999999977,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 58,
+      "language": "typescript",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 68.67680000000018,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 59,
+      "language": "typescript",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 42.93069999999989,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 60,
+      "language": "typescript",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 60.70350000000053,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 61,
+      "language": "typescript",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 43.88220000000001,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 62,
+      "language": "typescript",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 70.03520000000026,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 63,
+      "language": "typescript",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 28.24539999999979,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 64,
+      "language": "typescript",
+      "rule": "unhandled-fetch",
+      "fix": "review",
+      "ms": 37.59160000000065,
+      "rules": [
+        "fetch-policy",
+        "unhandled-fetch"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 65,
+      "language": "typescript",
+      "rule": "unhandled-fetch",
+      "fix": "none",
+      "ms": 18.74039999999968,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 66,
+      "language": "typescript",
+      "rule": "unhandled-fetch",
+      "fix": "review",
+      "ms": 16.227600000000166,
+      "rules": [
+        "fetch-policy",
+        "unhandled-fetch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 67,
+      "language": "typescript",
+      "rule": "unhandled-fetch",
+      "fix": "none",
+      "ms": 10.266700000000128,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 68,
+      "language": "typescript",
+      "rule": "unhandled-fetch",
+      "fix": "review",
+      "ms": 14.835000000000036,
+      "rules": [
+        "fetch-policy",
+        "unhandled-fetch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 69,
+      "language": "typescript",
+      "rule": "unhandled-fetch",
+      "fix": "none",
+      "ms": 15.764600000000428,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 70,
+      "language": "typescript",
+      "rule": "unhandled-fetch",
+      "fix": "review",
+      "ms": 9.910300000000461,
+      "rules": [
+        "fetch-policy",
+        "unhandled-fetch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 71,
+      "language": "typescript",
+      "rule": "unhandled-fetch",
+      "fix": "none",
+      "ms": 10.164099999999962,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 72,
+      "language": "typescript",
+      "rule": "unhandled-fetch",
+      "fix": "review",
+      "ms": 8.118400000000292,
+      "rules": [
+        "fetch-policy",
+        "unhandled-fetch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 73,
+      "language": "typescript",
+      "rule": "unhandled-fetch",
+      "fix": "none",
+      "ms": 11.016399999999521,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 74,
+      "language": "typescript",
+      "rule": "unhandled-fetch",
+      "fix": "review",
+      "ms": 40.305099999999584,
+      "rules": [
+        "fetch-policy",
+        "unhandled-fetch"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 75,
+      "language": "typescript",
+      "rule": "unhandled-fetch",
+      "fix": "none",
+      "ms": 32.03390000000036,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 76,
+      "language": "typescript",
+      "rule": "unhandled-fetch",
+      "fix": "review",
+      "ms": 17.585699999999633,
+      "rules": [
+        "fetch-policy",
+        "unhandled-fetch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 77,
+      "language": "typescript",
+      "rule": "unhandled-fetch",
+      "fix": "none",
+      "ms": 34.914200000000164,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 78,
+      "language": "typescript",
+      "rule": "unhandled-fetch",
+      "fix": "review",
+      "ms": 20.3741,
+      "rules": [
+        "fetch-policy",
+        "unhandled-fetch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 79,
+      "language": "typescript",
+      "rule": "unhandled-fetch",
+      "fix": "none",
+      "ms": 28.000200000000405,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 80,
+      "language": "typescript",
+      "rule": "dom-html",
+      "fix": "review",
+      "ms": 32.29179999999906,
+      "rules": [
+        "dom-html"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 81,
+      "language": "typescript",
+      "rule": "dom-html",
+      "fix": "none",
+      "ms": 19.46610000000146,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 82,
+      "language": "typescript",
+      "rule": "dom-html",
+      "fix": "review",
+      "ms": 15.960800000000745,
+      "rules": [
+        "dom-html"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 83,
+      "language": "typescript",
+      "rule": "dom-html",
+      "fix": "none",
+      "ms": 17.603900000000067,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 84,
+      "language": "typescript",
+      "rule": "dom-html",
+      "fix": "review",
+      "ms": 43.54700000000048,
+      "rules": [
+        "dom-html"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 85,
+      "language": "typescript",
+      "rule": "dom-html",
+      "fix": "none",
+      "ms": 9.011599999999817,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 86,
+      "language": "typescript",
+      "rule": "dom-html",
+      "fix": "review",
+      "ms": 15.300399999998263,
+      "rules": [
+        "dom-html"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 87,
+      "language": "typescript",
+      "rule": "dom-html",
+      "fix": "none",
+      "ms": 15.068300000000818,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 88,
+      "language": "typescript",
+      "rule": "dom-html",
+      "fix": "review",
+      "ms": 15.771600000000035,
+      "rules": [
+        "dom-html"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 89,
+      "language": "typescript",
+      "rule": "dom-html",
+      "fix": "none",
+      "ms": 18.929300000001604,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 90,
+      "language": "typescript",
+      "rule": "dom-html",
+      "fix": "review",
+      "ms": 17.691800000000512,
+      "rules": [
+        "dom-html"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 91,
+      "language": "typescript",
+      "rule": "dom-html",
+      "fix": "none",
+      "ms": 13.493899999999485,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 92,
+      "language": "typescript",
+      "rule": "dom-html",
+      "fix": "review",
+      "ms": 15.772999999999229,
+      "rules": [
+        "dom-html"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 93,
+      "language": "typescript",
+      "rule": "dom-html",
+      "fix": "none",
+      "ms": 30.54689999999937,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 94,
+      "language": "typescript",
+      "rule": "dom-html",
+      "fix": "review",
+      "ms": 17.120300000000498,
+      "rules": [
+        "dom-html"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 95,
+      "language": "typescript",
+      "rule": "dom-html",
+      "fix": "none",
+      "ms": 13.148599999998623,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 96,
+      "language": "typescript",
+      "rule": "empty-catch",
+      "fix": "review",
+      "ms": 8.997200000001612,
+      "rules": [
+        "empty-catch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 97,
+      "language": "typescript",
+      "rule": "empty-catch",
+      "fix": "none",
+      "ms": 8.745600000000195,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 98,
+      "language": "typescript",
+      "rule": "empty-catch",
+      "fix": "review",
+      "ms": 8.143099999999322,
+      "rules": [
+        "empty-catch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 99,
+      "language": "typescript",
+      "rule": "empty-catch",
+      "fix": "none",
+      "ms": 10.326999999999316,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 100,
+      "language": "typescript",
+      "rule": "empty-catch",
+      "fix": "review",
+      "ms": 17.10950000000048,
+      "rules": [
+        "empty-catch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 101,
+      "language": "typescript",
+      "rule": "empty-catch",
+      "fix": "none",
+      "ms": 10.104400000000169,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 102,
+      "language": "typescript",
+      "rule": "empty-catch",
+      "fix": "review",
+      "ms": 10.690800000000309,
+      "rules": [
+        "empty-catch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 103,
+      "language": "typescript",
+      "rule": "empty-catch",
+      "fix": "none",
+      "ms": 27.734699999999066,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 104,
+      "language": "typescript",
+      "rule": "empty-catch",
+      "fix": "review",
+      "ms": 9.45720000000074,
+      "rules": [
+        "empty-catch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 105,
+      "language": "typescript",
+      "rule": "empty-catch",
+      "fix": "none",
+      "ms": 14.755600000000413,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 106,
+      "language": "typescript",
+      "rule": "empty-catch",
+      "fix": "review",
+      "ms": 18.565199999999095,
+      "rules": [
+        "empty-catch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 107,
+      "language": "typescript",
+      "rule": "empty-catch",
+      "fix": "none",
+      "ms": 15.338999999999942,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 108,
+      "language": "typescript",
+      "rule": "empty-catch",
+      "fix": "review",
+      "ms": 11.254399999999805,
+      "rules": [
+        "empty-catch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 109,
+      "language": "typescript",
+      "rule": "empty-catch",
+      "fix": "none",
+      "ms": 12.782199999999648,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 110,
+      "language": "typescript",
+      "rule": "empty-catch",
+      "fix": "review",
+      "ms": 9.1179000000011,
+      "rules": [
+        "empty-catch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 111,
+      "language": "typescript",
+      "rule": "empty-catch",
+      "fix": "none",
+      "ms": 8.867400000000998,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 112,
+      "language": "typescript",
+      "rule": "http-url",
+      "fix": "review",
+      "ms": 50.797599999999875,
+      "rules": [
+        "http-url"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 113,
+      "language": "typescript",
+      "rule": "http-url",
+      "fix": "none",
+      "ms": 70.28909999999996,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 114,
+      "language": "typescript",
+      "rule": "http-url",
+      "fix": "review",
+      "ms": 79.15210000000116,
+      "rules": [
+        "http-url"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 115,
+      "language": "typescript",
+      "rule": "http-url",
+      "fix": "none",
+      "ms": 30.39680000000044,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 116,
+      "language": "typescript",
+      "rule": "http-url",
+      "fix": "review",
+      "ms": 113.07070000000022,
+      "rules": [
+        "http-url"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 117,
+      "language": "typescript",
+      "rule": "http-url",
+      "fix": "none",
+      "ms": 27.377699999999095,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 118,
+      "language": "typescript",
+      "rule": "http-url",
+      "fix": "review",
+      "ms": 31.66139999999905,
+      "rules": [
+        "http-url"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 119,
+      "language": "typescript",
+      "rule": "http-url",
+      "fix": "none",
+      "ms": 31.853699999999662,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 120,
+      "language": "typescript",
+      "rule": "http-url",
+      "fix": "review",
+      "ms": 24.737600000000384,
+      "rules": [
+        "http-url"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 121,
+      "language": "typescript",
+      "rule": "http-url",
+      "fix": "none",
+      "ms": 20.63090000000011,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 122,
+      "language": "typescript",
+      "rule": "http-url",
+      "fix": "review",
+      "ms": 26.539200000001074,
+      "rules": [
+        "http-url"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 123,
+      "language": "typescript",
+      "rule": "http-url",
+      "fix": "none",
+      "ms": 11.779300000000148,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 124,
+      "language": "typescript",
+      "rule": "http-url",
+      "fix": "review",
+      "ms": 35.3765999999996,
+      "rules": [
+        "http-url"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 125,
+      "language": "typescript",
+      "rule": "http-url",
+      "fix": "none",
+      "ms": 14.341100000001461,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 126,
+      "language": "typescript",
+      "rule": "http-url",
+      "fix": "review",
+      "ms": 35.75890000000072,
+      "rules": [
+        "http-url"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 127,
+      "language": "typescript",
+      "rule": "http-url",
+      "fix": "none",
+      "ms": 10.706200000000536,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 128,
+      "language": "javascript",
+      "rule": "legacy-var",
+      "fix": "safe",
+      "ms": 33.70060000000012,
+      "rules": [
+        "legacy-var"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 129,
+      "language": "javascript",
+      "rule": "legacy-var",
+      "fix": "none",
+      "ms": 13.347700000000259,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 130,
+      "language": "javascript",
+      "rule": "legacy-var",
+      "fix": "safe",
+      "ms": 19.344699999999648,
+      "rules": [
+        "legacy-var"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 131,
+      "language": "javascript",
+      "rule": "legacy-var",
+      "fix": "none",
+      "ms": 8.644599999999627,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 132,
+      "language": "javascript",
+      "rule": "legacy-var",
+      "fix": "safe",
+      "ms": 8.127199999998993,
+      "rules": [
+        "legacy-var"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 133,
+      "language": "javascript",
+      "rule": "legacy-var",
+      "fix": "none",
+      "ms": 34.14649999999892,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 134,
+      "language": "javascript",
+      "rule": "legacy-var",
+      "fix": "safe",
+      "ms": 24.422199999999066,
+      "rules": [
+        "legacy-var"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 135,
+      "language": "javascript",
+      "rule": "legacy-var",
+      "fix": "none",
+      "ms": 13.09820000000036,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 136,
+      "language": "javascript",
+      "rule": "legacy-var",
+      "fix": "safe",
+      "ms": 8.842899999999645,
+      "rules": [
+        "legacy-var"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 137,
+      "language": "javascript",
+      "rule": "legacy-var",
+      "fix": "none",
+      "ms": 15.512399999999616,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 138,
+      "language": "javascript",
+      "rule": "legacy-var",
+      "fix": "safe",
+      "ms": 22.668799999999464,
+      "rules": [
+        "legacy-var"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 139,
+      "language": "javascript",
+      "rule": "legacy-var",
+      "fix": "none",
+      "ms": 8.315999999998894,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 140,
+      "language": "javascript",
+      "rule": "legacy-var",
+      "fix": "safe",
+      "ms": 7.293099999998958,
+      "rules": [
+        "legacy-var"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 141,
+      "language": "javascript",
+      "rule": "legacy-var",
+      "fix": "none",
+      "ms": 8.402299999999741,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 142,
+      "language": "javascript",
+      "rule": "legacy-var",
+      "fix": "safe",
+      "ms": 36.57749999999942,
+      "rules": [
+        "legacy-var"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 143,
+      "language": "javascript",
+      "rule": "legacy-var",
+      "fix": "none",
+      "ms": 12.37380000000121,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 144,
+      "language": "javascript",
+      "rule": "unsafe-json",
+      "fix": "review",
+      "ms": 40.51879999999983,
+      "rules": [
+        "unsafe-json"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 145,
+      "language": "javascript",
+      "rule": "unsafe-json",
+      "fix": "none",
+      "ms": 65.505799999999,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 146,
+      "language": "javascript",
+      "rule": "unsafe-json",
+      "fix": "review",
+      "ms": 302.90350000000035,
+      "rules": [
+        "unsafe-json"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 147,
+      "language": "javascript",
+      "rule": "unsafe-json",
+      "fix": "none",
+      "ms": 20.9966000000004,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 148,
+      "language": "javascript",
+      "rule": "unsafe-json",
+      "fix": "review",
+      "ms": 43.34450000000106,
+      "rules": [
+        "unsafe-json"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 149,
+      "language": "javascript",
+      "rule": "unsafe-json",
+      "fix": "none",
+      "ms": 15.47110000000066,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 150,
+      "language": "javascript",
+      "rule": "unsafe-json",
+      "fix": "review",
+      "ms": 41.2437000000009,
+      "rules": [
+        "unsafe-json"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 151,
+      "language": "javascript",
+      "rule": "unsafe-json",
+      "fix": "none",
+      "ms": 15.937700000000405,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 152,
+      "language": "javascript",
+      "rule": "unsafe-json",
+      "fix": "review",
+      "ms": 39.48210000000108,
+      "rules": [
+        "unsafe-json"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 153,
+      "language": "javascript",
+      "rule": "unsafe-json",
+      "fix": "none",
+      "ms": 11.49449999999888,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 154,
+      "language": "javascript",
+      "rule": "unsafe-json",
+      "fix": "review",
+      "ms": 48.64309999999932,
+      "rules": [
+        "unsafe-json"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 155,
+      "language": "javascript",
+      "rule": "unsafe-json",
+      "fix": "none",
+      "ms": 14.78229999999894,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 156,
+      "language": "javascript",
+      "rule": "unsafe-json",
+      "fix": "review",
+      "ms": 37.297200000000885,
+      "rules": [
+        "unsafe-json"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 157,
+      "language": "javascript",
+      "rule": "unsafe-json",
+      "fix": "none",
+      "ms": 18.314300000000003,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 158,
+      "language": "javascript",
+      "rule": "unsafe-json",
+      "fix": "review",
+      "ms": 33.676000000001295,
+      "rules": [
+        "unsafe-json"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 159,
+      "language": "javascript",
+      "rule": "unsafe-json",
+      "fix": "none",
+      "ms": 12.716800000000148,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 160,
+      "language": "javascript",
+      "rule": "dynamic-eval",
+      "fix": "review",
+      "ms": 12.720399999998335,
+      "rules": [
+        "dynamic-eval"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 161,
+      "language": "javascript",
+      "rule": "dynamic-eval",
+      "fix": "none",
+      "ms": 29.092399999999543,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 162,
+      "language": "javascript",
+      "rule": "dynamic-eval",
+      "fix": "review",
+      "ms": 10.618999999998778,
+      "rules": [
+        "dynamic-eval"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 163,
+      "language": "javascript",
+      "rule": "dynamic-eval",
+      "fix": "none",
+      "ms": 12.874499999999898,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 164,
+      "language": "javascript",
+      "rule": "dynamic-eval",
+      "fix": "review",
+      "ms": 9.062799999999697,
+      "rules": [
+        "dynamic-eval"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 165,
+      "language": "javascript",
+      "rule": "dynamic-eval",
+      "fix": "none",
+      "ms": 8.217899999999645,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 166,
+      "language": "javascript",
+      "rule": "dynamic-eval",
+      "fix": "review",
+      "ms": 9.240700000000288,
+      "rules": [
+        "dynamic-eval"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 167,
+      "language": "javascript",
+      "rule": "dynamic-eval",
+      "fix": "none",
+      "ms": 7.010599999999613,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 168,
+      "language": "javascript",
+      "rule": "dynamic-eval",
+      "fix": "review",
+      "ms": 9.263199999999415,
+      "rules": [
+        "dynamic-eval"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 169,
+      "language": "javascript",
+      "rule": "dynamic-eval",
+      "fix": "none",
+      "ms": 13.006900000000314,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 170,
+      "language": "javascript",
+      "rule": "dynamic-eval",
+      "fix": "review",
+      "ms": 9.748099999998885,
+      "rules": [
+        "dynamic-eval"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 171,
+      "language": "javascript",
+      "rule": "dynamic-eval",
+      "fix": "none",
+      "ms": 11.204500000001644,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 172,
+      "language": "javascript",
+      "rule": "dynamic-eval",
+      "fix": "review",
+      "ms": 18.45970000000125,
+      "rules": [
+        "dynamic-eval"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 173,
+      "language": "javascript",
+      "rule": "dynamic-eval",
+      "fix": "none",
+      "ms": 7.641999999999825,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 174,
+      "language": "javascript",
+      "rule": "dynamic-eval",
+      "fix": "review",
+      "ms": 9.628999999998996,
+      "rules": [
+        "dynamic-eval"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 175,
+      "language": "javascript",
+      "rule": "dynamic-eval",
+      "fix": "none",
+      "ms": 9.084600000000137,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 176,
+      "language": "javascript",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 55.509500000000116,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 177,
+      "language": "javascript",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 38.612600000000384,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 178,
+      "language": "javascript",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 63.95399999999972,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 179,
+      "language": "javascript",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 85.70910000000003,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 180,
+      "language": "javascript",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 107.90139999999883,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 181,
+      "language": "javascript",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 43.18039999999928,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 182,
+      "language": "javascript",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 82.57560000000012,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 183,
+      "language": "javascript",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 48.60080000000016,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 184,
+      "language": "javascript",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 79.09369999999944,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 185,
+      "language": "javascript",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 45.9992000000002,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 186,
+      "language": "javascript",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 57.649100000000544,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 187,
+      "language": "javascript",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 23.1859000000004,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 188,
+      "language": "javascript",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 99.11559999999918,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 189,
+      "language": "javascript",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 39.932300000000396,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 190,
+      "language": "javascript",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 56.965000000000146,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 191,
+      "language": "javascript",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 39.9434999999994,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 192,
+      "language": "javascript",
+      "rule": "unhandled-fetch",
+      "fix": "review",
+      "ms": 20.332900000001246,
+      "rules": [
+        "fetch-policy",
+        "unhandled-fetch"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 193,
+      "language": "javascript",
+      "rule": "unhandled-fetch",
+      "fix": "none",
+      "ms": 17.86959999999999,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 194,
+      "language": "javascript",
+      "rule": "unhandled-fetch",
+      "fix": "review",
+      "ms": 12.624100000000908,
+      "rules": [
+        "fetch-policy",
+        "unhandled-fetch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 195,
+      "language": "javascript",
+      "rule": "unhandled-fetch",
+      "fix": "none",
+      "ms": 13.372299999999086,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 196,
+      "language": "javascript",
+      "rule": "unhandled-fetch",
+      "fix": "review",
+      "ms": 12.69130000000041,
+      "rules": [
+        "fetch-policy",
+        "unhandled-fetch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 197,
+      "language": "javascript",
+      "rule": "unhandled-fetch",
+      "fix": "none",
+      "ms": 13.492400000000998,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 198,
+      "language": "javascript",
+      "rule": "unhandled-fetch",
+      "fix": "review",
+      "ms": 9.525100000000748,
+      "rules": [
+        "fetch-policy",
+        "unhandled-fetch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 199,
+      "language": "javascript",
+      "rule": "unhandled-fetch",
+      "fix": "none",
+      "ms": 23.93999999999869,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 200,
+      "language": "javascript",
+      "rule": "unhandled-fetch",
+      "fix": "review",
+      "ms": 14.008299999999508,
+      "rules": [
+        "fetch-policy",
+        "unhandled-fetch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 201,
+      "language": "javascript",
+      "rule": "unhandled-fetch",
+      "fix": "none",
+      "ms": 14.043900000000576,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 202,
+      "language": "javascript",
+      "rule": "unhandled-fetch",
+      "fix": "review",
+      "ms": 20.220900000000256,
+      "rules": [
+        "fetch-policy",
+        "unhandled-fetch"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 203,
+      "language": "javascript",
+      "rule": "unhandled-fetch",
+      "fix": "none",
+      "ms": 10.727600000000166,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 204,
+      "language": "javascript",
+      "rule": "unhandled-fetch",
+      "fix": "review",
+      "ms": 7.981899999998859,
+      "rules": [
+        "fetch-policy",
+        "unhandled-fetch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 205,
+      "language": "javascript",
+      "rule": "unhandled-fetch",
+      "fix": "none",
+      "ms": 23.45980000000054,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 206,
+      "language": "javascript",
+      "rule": "unhandled-fetch",
+      "fix": "review",
+      "ms": 14.755499999999302,
+      "rules": [
+        "fetch-policy",
+        "unhandled-fetch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 207,
+      "language": "javascript",
+      "rule": "unhandled-fetch",
+      "fix": "none",
+      "ms": 12.17280000000028,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 208,
+      "language": "javascript",
+      "rule": "dom-html",
+      "fix": "review",
+      "ms": 30.345499999999447,
+      "rules": [
+        "dom-html"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 209,
+      "language": "javascript",
+      "rule": "dom-html",
+      "fix": "none",
+      "ms": 25.524499999999534,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 210,
+      "language": "javascript",
+      "rule": "dom-html",
+      "fix": "review",
+      "ms": 15.265999999999622,
+      "rules": [
+        "dom-html"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 211,
+      "language": "javascript",
+      "rule": "dom-html",
+      "fix": "none",
+      "ms": 9.941100000000006,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 212,
+      "language": "javascript",
+      "rule": "dom-html",
+      "fix": "review",
+      "ms": 23.462000000001353,
+      "rules": [
+        "dom-html"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 213,
+      "language": "javascript",
+      "rule": "dom-html",
+      "fix": "none",
+      "ms": 13.07629999999881,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 214,
+      "language": "javascript",
+      "rule": "dom-html",
+      "fix": "review",
+      "ms": 15.888800000000629,
+      "rules": [
+        "dom-html"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 215,
+      "language": "javascript",
+      "rule": "dom-html",
+      "fix": "none",
+      "ms": 22.355499999999665,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 216,
+      "language": "javascript",
+      "rule": "dom-html",
+      "fix": "review",
+      "ms": 9.135399999999208,
+      "rules": [
+        "dom-html"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 217,
+      "language": "javascript",
+      "rule": "dom-html",
+      "fix": "none",
+      "ms": 18.045099999999366,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 218,
+      "language": "javascript",
+      "rule": "dom-html",
+      "fix": "review",
+      "ms": 10.533400000000256,
+      "rules": [
+        "dom-html"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 219,
+      "language": "javascript",
+      "rule": "dom-html",
+      "fix": "none",
+      "ms": 7.647899999999936,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 220,
+      "language": "javascript",
+      "rule": "dom-html",
+      "fix": "review",
+      "ms": 28.668499999999767,
+      "rules": [
+        "dom-html"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 221,
+      "language": "javascript",
+      "rule": "dom-html",
+      "fix": "none",
+      "ms": 16.255600000000413,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 222,
+      "language": "javascript",
+      "rule": "dom-html",
+      "fix": "review",
+      "ms": 9.2507999999998,
+      "rules": [
+        "dom-html"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 223,
+      "language": "javascript",
+      "rule": "dom-html",
+      "fix": "none",
+      "ms": 8.963700000000244,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 224,
+      "language": "javascript",
+      "rule": "empty-catch",
+      "fix": "review",
+      "ms": 10.721399999998539,
+      "rules": [
+        "empty-catch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 225,
+      "language": "javascript",
+      "rule": "empty-catch",
+      "fix": "none",
+      "ms": 6.88379999999961,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 226,
+      "language": "javascript",
+      "rule": "empty-catch",
+      "fix": "review",
+      "ms": 15.254500000000917,
+      "rules": [
+        "empty-catch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 227,
+      "language": "javascript",
+      "rule": "empty-catch",
+      "fix": "none",
+      "ms": 26.727499999999054,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 228,
+      "language": "javascript",
+      "rule": "empty-catch",
+      "fix": "review",
+      "ms": 10.714700000000448,
+      "rules": [
+        "empty-catch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 229,
+      "language": "javascript",
+      "rule": "empty-catch",
+      "fix": "none",
+      "ms": 12.825600000000122,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 230,
+      "language": "javascript",
+      "rule": "empty-catch",
+      "fix": "review",
+      "ms": 10.29240000000027,
+      "rules": [
+        "empty-catch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 231,
+      "language": "javascript",
+      "rule": "empty-catch",
+      "fix": "none",
+      "ms": 10.911300000001575,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 232,
+      "language": "javascript",
+      "rule": "empty-catch",
+      "fix": "review",
+      "ms": 21.025899999998728,
+      "rules": [
+        "empty-catch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 233,
+      "language": "javascript",
+      "rule": "empty-catch",
+      "fix": "none",
+      "ms": 10.612500000001091,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 234,
+      "language": "javascript",
+      "rule": "empty-catch",
+      "fix": "review",
+      "ms": 9.182600000000093,
+      "rules": [
+        "empty-catch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 235,
+      "language": "javascript",
+      "rule": "empty-catch",
+      "fix": "none",
+      "ms": 8.3637000000017,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 236,
+      "language": "javascript",
+      "rule": "empty-catch",
+      "fix": "review",
+      "ms": 9.086499999999432,
+      "rules": [
+        "empty-catch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 237,
+      "language": "javascript",
+      "rule": "empty-catch",
+      "fix": "none",
+      "ms": 21.89429999999993,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 238,
+      "language": "javascript",
+      "rule": "empty-catch",
+      "fix": "review",
+      "ms": 14.254800000000614,
+      "rules": [
+        "empty-catch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 239,
+      "language": "javascript",
+      "rule": "empty-catch",
+      "fix": "none",
+      "ms": 13.118500000000495,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 240,
+      "language": "javascript",
+      "rule": "http-url",
+      "fix": "review",
+      "ms": 26.454499999999825,
+      "rules": [
+        "http-url"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 241,
+      "language": "javascript",
+      "rule": "http-url",
+      "fix": "none",
+      "ms": 15.037400000001071,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 242,
+      "language": "javascript",
+      "rule": "http-url",
+      "fix": "review",
+      "ms": 48.86460000000079,
+      "rules": [
+        "http-url"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 243,
+      "language": "javascript",
+      "rule": "http-url",
+      "fix": "none",
+      "ms": 17.538900000001377,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 244,
+      "language": "javascript",
+      "rule": "http-url",
+      "fix": "review",
+      "ms": 75.46949999999924,
+      "rules": [
+        "http-url"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 245,
+      "language": "javascript",
+      "rule": "http-url",
+      "fix": "none",
+      "ms": 9.132400000000416,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 246,
+      "language": "javascript",
+      "rule": "http-url",
+      "fix": "review",
+      "ms": 34.08189999999922,
+      "rules": [
+        "http-url"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 247,
+      "language": "javascript",
+      "rule": "http-url",
+      "fix": "none",
+      "ms": 17.60069999999905,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 248,
+      "language": "javascript",
+      "rule": "http-url",
+      "fix": "review",
+      "ms": 24.504299999998693,
+      "rules": [
+        "http-url"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 249,
+      "language": "javascript",
+      "rule": "http-url",
+      "fix": "none",
+      "ms": 13.554799999999886,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 250,
+      "language": "javascript",
+      "rule": "http-url",
+      "fix": "review",
+      "ms": 25.543899999998757,
+      "rules": [
+        "http-url"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 251,
+      "language": "javascript",
+      "rule": "http-url",
+      "fix": "none",
+      "ms": 35.16530000000057,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 252,
+      "language": "javascript",
+      "rule": "http-url",
+      "fix": "review",
+      "ms": 24.76219999999921,
+      "rules": [
+        "http-url"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 253,
+      "language": "javascript",
+      "rule": "http-url",
+      "fix": "none",
+      "ms": 19.222100000000864,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 254,
+      "language": "javascript",
+      "rule": "http-url",
+      "fix": "review",
+      "ms": 29.63220000000001,
+      "rules": [
+        "http-url"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 255,
+      "language": "javascript",
+      "rule": "http-url",
+      "fix": "none",
+      "ms": 10.476900000001478,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 256,
+      "language": "react",
+      "rule": "legacy-var",
+      "fix": "safe",
+      "ms": 469.6909000000014,
+      "rules": [
+        "legacy-var"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 257,
+      "language": "react",
+      "rule": "legacy-var",
+      "fix": "none",
+      "ms": 17.776099999999133,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 258,
+      "language": "react",
+      "rule": "legacy-var",
+      "fix": "safe",
+      "ms": 155.95440000000053,
+      "rules": [
+        "legacy-var"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 259,
+      "language": "react",
+      "rule": "legacy-var",
+      "fix": "none",
+      "ms": 19.855199999999968,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 260,
+      "language": "react",
+      "rule": "legacy-var",
+      "fix": "safe",
+      "ms": 56.80420000000049,
+      "rules": [
+        "legacy-var"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 261,
+      "language": "react",
+      "rule": "legacy-var",
+      "fix": "none",
+      "ms": 79.47550000000047,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 262,
+      "language": "react",
+      "rule": "legacy-var",
+      "fix": "safe",
+      "ms": 71.72340000000077,
+      "rules": [
+        "legacy-var"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 263,
+      "language": "react",
+      "rule": "legacy-var",
+      "fix": "none",
+      "ms": 24.36959999999999,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 264,
+      "language": "react",
+      "rule": "legacy-var",
+      "fix": "safe",
+      "ms": 63.04480000000149,
+      "rules": [
+        "legacy-var"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 265,
+      "language": "react",
+      "rule": "legacy-var",
+      "fix": "none",
+      "ms": 24.84399999999914,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 266,
+      "language": "react",
+      "rule": "legacy-var",
+      "fix": "safe",
+      "ms": 84.92120000000068,
+      "rules": [
+        "legacy-var"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 267,
+      "language": "react",
+      "rule": "legacy-var",
+      "fix": "none",
+      "ms": 88.56800000000112,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 268,
+      "language": "react",
+      "rule": "legacy-var",
+      "fix": "safe",
+      "ms": 196.11110000000008,
+      "rules": [
+        "legacy-var"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 269,
+      "language": "react",
+      "rule": "legacy-var",
+      "fix": "none",
+      "ms": 30.1867000000002,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 270,
+      "language": "react",
+      "rule": "legacy-var",
+      "fix": "safe",
+      "ms": 830.5180999999993,
+      "rules": [
+        "legacy-var"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 271,
+      "language": "react",
+      "rule": "legacy-var",
+      "fix": "none",
+      "ms": 116.74150000000009,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 272,
+      "language": "react",
+      "rule": "unsafe-json",
+      "fix": "review",
+      "ms": 72.55220000000008,
+      "rules": [
+        "unsafe-json"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 273,
+      "language": "react",
+      "rule": "unsafe-json",
+      "fix": "none",
+      "ms": 18.47109999999884,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 274,
+      "language": "react",
+      "rule": "unsafe-json",
+      "fix": "review",
+      "ms": 52.344199999999546,
+      "rules": [
+        "unsafe-json"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 275,
+      "language": "react",
+      "rule": "unsafe-json",
+      "fix": "none",
+      "ms": 22.584999999999127,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 276,
+      "language": "react",
+      "rule": "unsafe-json",
+      "fix": "review",
+      "ms": 50.31580000000031,
+      "rules": [
+        "unsafe-json"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 277,
+      "language": "react",
+      "rule": "unsafe-json",
+      "fix": "none",
+      "ms": 25.499900000000707,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 278,
+      "language": "react",
+      "rule": "unsafe-json",
+      "fix": "review",
+      "ms": 70.28359999999884,
+      "rules": [
+        "unsafe-json"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 279,
+      "language": "react",
+      "rule": "unsafe-json",
+      "fix": "none",
+      "ms": 18.178600000001097,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 280,
+      "language": "react",
+      "rule": "unsafe-json",
+      "fix": "review",
+      "ms": 43.26719999999841,
+      "rules": [
+        "unsafe-json"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 281,
+      "language": "react",
+      "rule": "unsafe-json",
+      "fix": "none",
+      "ms": 19.73239999999896,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 282,
+      "language": "react",
+      "rule": "unsafe-json",
+      "fix": "review",
+      "ms": 57.11459999999897,
+      "rules": [
+        "unsafe-json"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 283,
+      "language": "react",
+      "rule": "unsafe-json",
+      "fix": "none",
+      "ms": 14.274499999999534,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 284,
+      "language": "react",
+      "rule": "unsafe-json",
+      "fix": "review",
+      "ms": 42.79539999999906,
+      "rules": [
+        "unsafe-json"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 285,
+      "language": "react",
+      "rule": "unsafe-json",
+      "fix": "none",
+      "ms": 14.20720000000074,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 286,
+      "language": "react",
+      "rule": "unsafe-json",
+      "fix": "review",
+      "ms": 154.67519999999968,
+      "rules": [
+        "unsafe-json"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 287,
+      "language": "react",
+      "rule": "unsafe-json",
+      "fix": "none",
+      "ms": 59.23019999999997,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 288,
+      "language": "react",
+      "rule": "dynamic-eval",
+      "fix": "review",
+      "ms": 12.265799999999217,
+      "rules": [
+        "dynamic-eval"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 289,
+      "language": "react",
+      "rule": "dynamic-eval",
+      "fix": "none",
+      "ms": 16.11290000000008,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 290,
+      "language": "react",
+      "rule": "dynamic-eval",
+      "fix": "review",
+      "ms": 12.504699999999502,
+      "rules": [
+        "dynamic-eval"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 291,
+      "language": "react",
+      "rule": "dynamic-eval",
+      "fix": "none",
+      "ms": 30.1304999999993,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 292,
+      "language": "react",
+      "rule": "dynamic-eval",
+      "fix": "review",
+      "ms": 29.503199999999197,
+      "rules": [
+        "dynamic-eval"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 293,
+      "language": "react",
+      "rule": "dynamic-eval",
+      "fix": "none",
+      "ms": 14.581099999999424,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 294,
+      "language": "react",
+      "rule": "dynamic-eval",
+      "fix": "review",
+      "ms": 14.758200000000215,
+      "rules": [
+        "dynamic-eval"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 295,
+      "language": "react",
+      "rule": "dynamic-eval",
+      "fix": "none",
+      "ms": 27.203700000000026,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 296,
+      "language": "react",
+      "rule": "dynamic-eval",
+      "fix": "review",
+      "ms": 22.105900000000474,
+      "rules": [
+        "dynamic-eval"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 297,
+      "language": "react",
+      "rule": "dynamic-eval",
+      "fix": "none",
+      "ms": 53.85349999999926,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 298,
+      "language": "react",
+      "rule": "dynamic-eval",
+      "fix": "review",
+      "ms": 44.650400000000445,
+      "rules": [
+        "dynamic-eval"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 299,
+      "language": "react",
+      "rule": "dynamic-eval",
+      "fix": "none",
+      "ms": 158.1916000000001,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 300,
+      "language": "react",
+      "rule": "dynamic-eval",
+      "fix": "review",
+      "ms": 22.592000000000553,
+      "rules": [
+        "dynamic-eval"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 301,
+      "language": "react",
+      "rule": "dynamic-eval",
+      "fix": "none",
+      "ms": 130.32409999999982,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 302,
+      "language": "react",
+      "rule": "dynamic-eval",
+      "fix": "review",
+      "ms": 155.29429999999775,
+      "rules": [
+        "dynamic-eval"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 303,
+      "language": "react",
+      "rule": "dynamic-eval",
+      "fix": "none",
+      "ms": 163.09349999999904,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 304,
+      "language": "react",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 62.28509999999733,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 305,
+      "language": "react",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 88.18130000000019,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 306,
+      "language": "react",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 34.124299999999494,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 307,
+      "language": "react",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 59.36909999999989,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 308,
+      "language": "react",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 15.891900000002352,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 309,
+      "language": "react",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 51.72429999999804,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 310,
+      "language": "react",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 15.744399999999587,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 311,
+      "language": "react",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 59.795500000000175,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 312,
+      "language": "react",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 16.298099999999977,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 313,
+      "language": "react",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 52.34690000000046,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 314,
+      "language": "react",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 12.528699999998935,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 315,
+      "language": "react",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 61.27639999999883,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 316,
+      "language": "react",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 16.107299999999668,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 317,
+      "language": "react",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 45.27270000000135,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 318,
+      "language": "react",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 64.37320000000182,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 319,
+      "language": "react",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 112.96860000000015,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 320,
+      "language": "react",
+      "rule": "unhandled-fetch",
+      "fix": "review",
+      "ms": 29.891599999999016,
+      "rules": [
+        "fetch-policy",
+        "unhandled-fetch"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 321,
+      "language": "react",
+      "rule": "unhandled-fetch",
+      "fix": "none",
+      "ms": 10.867799999999988,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 322,
+      "language": "react",
+      "rule": "unhandled-fetch",
+      "fix": "review",
+      "ms": 12.00050000000192,
+      "rules": [
+        "fetch-policy",
+        "unhandled-fetch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 323,
+      "language": "react",
+      "rule": "unhandled-fetch",
+      "fix": "none",
+      "ms": 17.58990000000267,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 324,
+      "language": "react",
+      "rule": "unhandled-fetch",
+      "fix": "review",
+      "ms": 42.13199999999779,
+      "rules": [
+        "fetch-policy",
+        "unhandled-fetch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 325,
+      "language": "react",
+      "rule": "unhandled-fetch",
+      "fix": "none",
+      "ms": 24.829000000001543,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 326,
+      "language": "react",
+      "rule": "unhandled-fetch",
+      "fix": "review",
+      "ms": 45.51290000000154,
+      "rules": [
+        "fetch-policy",
+        "unhandled-fetch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 327,
+      "language": "react",
+      "rule": "unhandled-fetch",
+      "fix": "none",
+      "ms": 34.148699999997916,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 328,
+      "language": "react",
+      "rule": "unhandled-fetch",
+      "fix": "review",
+      "ms": 30.439399999999296,
+      "rules": [
+        "fetch-policy",
+        "unhandled-fetch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 329,
+      "language": "react",
+      "rule": "unhandled-fetch",
+      "fix": "none",
+      "ms": 17.626100000001315,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 330,
+      "language": "react",
+      "rule": "unhandled-fetch",
+      "fix": "review",
+      "ms": 43.42450000000099,
+      "rules": [
+        "fetch-policy",
+        "unhandled-fetch"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 331,
+      "language": "react",
+      "rule": "unhandled-fetch",
+      "fix": "none",
+      "ms": 41.97320000000036,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 332,
+      "language": "react",
+      "rule": "unhandled-fetch",
+      "fix": "review",
+      "ms": 20.01249999999709,
+      "rules": [
+        "fetch-policy",
+        "unhandled-fetch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 333,
+      "language": "react",
+      "rule": "unhandled-fetch",
+      "fix": "none",
+      "ms": 39.365899999997055,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 334,
+      "language": "react",
+      "rule": "unhandled-fetch",
+      "fix": "review",
+      "ms": 89.96980000000258,
+      "rules": [
+        "fetch-policy",
+        "unhandled-fetch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 335,
+      "language": "react",
+      "rule": "unhandled-fetch",
+      "fix": "none",
+      "ms": 78.08899999999994,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 336,
+      "language": "react",
+      "rule": "dom-html",
+      "fix": "review",
+      "ms": 12.926799999997456,
+      "rules": [
+        "dom-html"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 337,
+      "language": "react",
+      "rule": "dom-html",
+      "fix": "none",
+      "ms": 17.660100000000966,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 338,
+      "language": "react",
+      "rule": "dom-html",
+      "fix": "review",
+      "ms": 16.92069999999876,
+      "rules": [
+        "dom-html"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 339,
+      "language": "react",
+      "rule": "dom-html",
+      "fix": "none",
+      "ms": 13.637699999999313,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 340,
+      "language": "react",
+      "rule": "dom-html",
+      "fix": "review",
+      "ms": 15.759099999999307,
+      "rules": [
+        "dom-html"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 341,
+      "language": "react",
+      "rule": "dom-html",
+      "fix": "none",
+      "ms": 33.633700000002136,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 342,
+      "language": "react",
+      "rule": "dom-html",
+      "fix": "review",
+      "ms": 14.458400000003166,
+      "rules": [
+        "dom-html"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 343,
+      "language": "react",
+      "rule": "dom-html",
+      "fix": "none",
+      "ms": 33.41109999999753,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 344,
+      "language": "react",
+      "rule": "dom-html",
+      "fix": "review",
+      "ms": 19.7983000000022,
+      "rules": [
+        "dom-html"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 345,
+      "language": "react",
+      "rule": "dom-html",
+      "fix": "none",
+      "ms": 14.509699999998702,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 346,
+      "language": "react",
+      "rule": "dom-html",
+      "fix": "review",
+      "ms": 15.073899999999412,
+      "rules": [
+        "dom-html"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 347,
+      "language": "react",
+      "rule": "dom-html",
+      "fix": "none",
+      "ms": 21.966700000000856,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 348,
+      "language": "react",
+      "rule": "dom-html",
+      "fix": "review",
+      "ms": 13.726800000000367,
+      "rules": [
+        "dom-html"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 349,
+      "language": "react",
+      "rule": "dom-html",
+      "fix": "none",
+      "ms": 12.901099999999133,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 350,
+      "language": "react",
+      "rule": "dom-html",
+      "fix": "review",
+      "ms": 71.9890000000014,
+      "rules": [
+        "dom-html"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 351,
+      "language": "react",
+      "rule": "dom-html",
+      "fix": "none",
+      "ms": 59.38969999999972,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 352,
+      "language": "react",
+      "rule": "empty-catch",
+      "fix": "review",
+      "ms": 11.82930000000124,
+      "rules": [
+        "empty-catch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 353,
+      "language": "react",
+      "rule": "empty-catch",
+      "fix": "none",
+      "ms": 19.464599999999336,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 354,
+      "language": "react",
+      "rule": "empty-catch",
+      "fix": "review",
+      "ms": 27.041999999997643,
+      "rules": [
+        "empty-catch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 355,
+      "language": "react",
+      "rule": "empty-catch",
+      "fix": "none",
+      "ms": 25.868500000000495,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 356,
+      "language": "react",
+      "rule": "empty-catch",
+      "fix": "review",
+      "ms": 14.92609999999695,
+      "rules": [
+        "empty-catch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 357,
+      "language": "react",
+      "rule": "empty-catch",
+      "fix": "none",
+      "ms": 24.394400000001042,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 358,
+      "language": "react",
+      "rule": "empty-catch",
+      "fix": "review",
+      "ms": 13.53229999999894,
+      "rules": [
+        "empty-catch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 359,
+      "language": "react",
+      "rule": "empty-catch",
+      "fix": "none",
+      "ms": 13.580000000001746,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 360,
+      "language": "react",
+      "rule": "empty-catch",
+      "fix": "review",
+      "ms": 13.677700000000186,
+      "rules": [
+        "empty-catch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 361,
+      "language": "react",
+      "rule": "empty-catch",
+      "fix": "none",
+      "ms": 20.470099999998638,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 362,
+      "language": "react",
+      "rule": "empty-catch",
+      "fix": "review",
+      "ms": 17.441600000001927,
+      "rules": [
+        "empty-catch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 363,
+      "language": "react",
+      "rule": "empty-catch",
+      "fix": "none",
+      "ms": 10.354100000000471,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 364,
+      "language": "react",
+      "rule": "empty-catch",
+      "fix": "review",
+      "ms": 28.557299999996758,
+      "rules": [
+        "empty-catch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 365,
+      "language": "react",
+      "rule": "empty-catch",
+      "fix": "none",
+      "ms": 13.452799999999115,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 366,
+      "language": "react",
+      "rule": "empty-catch",
+      "fix": "review",
+      "ms": 70.66529999999693,
+      "rules": [
+        "empty-catch"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 367,
+      "language": "react",
+      "rule": "empty-catch",
+      "fix": "none",
+      "ms": 140.24530000000232,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 368,
+      "language": "react",
+      "rule": "http-url",
+      "fix": "review",
+      "ms": 109.54290000000037,
+      "rules": [
+        "http-url"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 369,
+      "language": "react",
+      "rule": "http-url",
+      "fix": "none",
+      "ms": 23.907200000001467,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 370,
+      "language": "react",
+      "rule": "http-url",
+      "fix": "review",
+      "ms": 77.59749999999985,
+      "rules": [
+        "http-url"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 371,
+      "language": "react",
+      "rule": "http-url",
+      "fix": "none",
+      "ms": 40.52189999999973,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 372,
+      "language": "react",
+      "rule": "http-url",
+      "fix": "review",
+      "ms": 93.76810000000114,
+      "rules": [
+        "http-url"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 373,
+      "language": "react",
+      "rule": "http-url",
+      "fix": "none",
+      "ms": 80.9364999999998,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 374,
+      "language": "react",
+      "rule": "http-url",
+      "fix": "review",
+      "ms": 93.65960000000268,
+      "rules": [
+        "http-url"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 375,
+      "language": "react",
+      "rule": "http-url",
+      "fix": "none",
+      "ms": 41.51759999999922,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 376,
+      "language": "react",
+      "rule": "http-url",
+      "fix": "review",
+      "ms": 83.57930000000124,
+      "rules": [
+        "http-url"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 377,
+      "language": "react",
+      "rule": "http-url",
+      "fix": "none",
+      "ms": 34.049299999998766,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 378,
+      "language": "react",
+      "rule": "http-url",
+      "fix": "review",
+      "ms": 75.22269999999844,
+      "rules": [
+        "http-url"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 379,
+      "language": "react",
+      "rule": "http-url",
+      "fix": "none",
+      "ms": 18.014900000001944,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 380,
+      "language": "react",
+      "rule": "http-url",
+      "fix": "review",
+      "ms": 72.77720000000045,
+      "rules": [
+        "http-url"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 381,
+      "language": "react",
+      "rule": "http-url",
+      "fix": "none",
+      "ms": 27.89089999999851,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 382,
+      "language": "react",
+      "rule": "http-url",
+      "fix": "review",
+      "ms": 214.85080000000016,
+      "rules": [
+        "http-url"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": true,
+      "introduced": 0
+    },
+    {
+      "index": 383,
+      "language": "react",
+      "rule": "http-url",
+      "fix": "none",
+      "ms": 111.4958000000006,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 384,
+      "language": "python",
+      "rule": "mutable-default",
+      "fix": "review",
+      "ms": 31.206899999997404,
+      "rules": [
+        "mutable-default"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 385,
+      "language": "python",
+      "rule": "mutable-default",
+      "fix": "none",
+      "ms": 0.9546000000009371,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 386,
+      "language": "python",
+      "rule": "mutable-default",
+      "fix": "review",
+      "ms": 1.2283000000024913,
+      "rules": [
+        "mutable-default"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 387,
+      "language": "python",
+      "rule": "mutable-default",
+      "fix": "none",
+      "ms": 2.959100000000035,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 388,
+      "language": "python",
+      "rule": "mutable-default",
+      "fix": "review",
+      "ms": 2.721799999999348,
+      "rules": [
+        "mutable-default"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 389,
+      "language": "python",
+      "rule": "mutable-default",
+      "fix": "none",
+      "ms": 9.213700000000244,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 390,
+      "language": "python",
+      "rule": "mutable-default",
+      "fix": "review",
+      "ms": 1.9294000000008964,
+      "rules": [
+        "mutable-default"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 391,
+      "language": "python",
+      "rule": "mutable-default",
+      "fix": "none",
+      "ms": 2.647899999999936,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 392,
+      "language": "python",
+      "rule": "mutable-default",
+      "fix": "review",
+      "ms": 2.6133000000008906,
+      "rules": [
+        "mutable-default"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 393,
+      "language": "python",
+      "rule": "mutable-default",
+      "fix": "none",
+      "ms": 2.7440000000024156,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 394,
+      "language": "python",
+      "rule": "mutable-default",
+      "fix": "review",
+      "ms": 1.232800000001589,
+      "rules": [
+        "mutable-default"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 395,
+      "language": "python",
+      "rule": "mutable-default",
+      "fix": "none",
+      "ms": 4.961200000001554,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 396,
+      "language": "python",
+      "rule": "mutable-default",
+      "fix": "review",
+      "ms": 1.5654999999969732,
+      "rules": [
+        "mutable-default"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 397,
+      "language": "python",
+      "rule": "mutable-default",
+      "fix": "none",
+      "ms": 1.3808000000026368,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 398,
+      "language": "python",
+      "rule": "mutable-default",
+      "fix": "review",
+      "ms": 1.0625,
+      "rules": [
+        "mutable-default"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 399,
+      "language": "python",
+      "rule": "mutable-default",
+      "fix": "none",
+      "ms": 0.6826999999975669,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 400,
+      "language": "python",
+      "rule": "bare-except",
+      "fix": "review",
+      "ms": 1.3464999999996508,
+      "rules": [
+        "suppressed-error",
+        "bare-except"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 401,
+      "language": "python",
+      "rule": "bare-except",
+      "fix": "none",
+      "ms": 0.9632000000019616,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 402,
+      "language": "python",
+      "rule": "bare-except",
+      "fix": "review",
+      "ms": 1.569999999999709,
+      "rules": [
+        "suppressed-error",
+        "bare-except"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 403,
+      "language": "python",
+      "rule": "bare-except",
+      "fix": "none",
+      "ms": 0.8911000000007334,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 404,
+      "language": "python",
+      "rule": "bare-except",
+      "fix": "review",
+      "ms": 1.3029999999998836,
+      "rules": [
+        "suppressed-error",
+        "bare-except"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 405,
+      "language": "python",
+      "rule": "bare-except",
+      "fix": "none",
+      "ms": 1.4658999999992375,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 406,
+      "language": "python",
+      "rule": "bare-except",
+      "fix": "review",
+      "ms": 2.07300000000032,
+      "rules": [
+        "suppressed-error",
+        "bare-except"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 407,
+      "language": "python",
+      "rule": "bare-except",
+      "fix": "none",
+      "ms": 1.5031999999991967,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 408,
+      "language": "python",
+      "rule": "bare-except",
+      "fix": "review",
+      "ms": 1.1656999999977415,
+      "rules": [
+        "suppressed-error",
+        "bare-except"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 409,
+      "language": "python",
+      "rule": "bare-except",
+      "fix": "none",
+      "ms": 1.2400999999990745,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 410,
+      "language": "python",
+      "rule": "bare-except",
+      "fix": "review",
+      "ms": 1.4673000000002503,
+      "rules": [
+        "suppressed-error",
+        "bare-except"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 411,
+      "language": "python",
+      "rule": "bare-except",
+      "fix": "none",
+      "ms": 1.3256000000001222,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 412,
+      "language": "python",
+      "rule": "bare-except",
+      "fix": "review",
+      "ms": 2.9606999999996333,
+      "rules": [
+        "suppressed-error",
+        "bare-except"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 413,
+      "language": "python",
+      "rule": "bare-except",
+      "fix": "none",
+      "ms": 3.7889000000031956,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 414,
+      "language": "python",
+      "rule": "bare-except",
+      "fix": "review",
+      "ms": 0.7902000000030966,
+      "rules": [
+        "suppressed-error",
+        "bare-except"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 415,
+      "language": "python",
+      "rule": "bare-except",
+      "fix": "none",
+      "ms": 0.838000000003376,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 416,
+      "language": "python",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 4.2533000000003085,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 417,
+      "language": "python",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 0.7759999999980209,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 418,
+      "language": "python",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 3.227200000001176,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 419,
+      "language": "python",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 1.9742000000005646,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 420,
+      "language": "python",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 4.168499999999767,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 421,
+      "language": "python",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 0.8180000000029395,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 422,
+      "language": "python",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 3.7595000000001164,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 423,
+      "language": "python",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 0.7374999999992724,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 424,
+      "language": "python",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 3.333199999997305,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 425,
+      "language": "python",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 1.8990999999987253,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 426,
+      "language": "python",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 5.419799999999668,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 427,
+      "language": "python",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 0.9825999999993655,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 428,
+      "language": "python",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 9.520300000000134,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 429,
+      "language": "python",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 1.3182999999989988,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 430,
+      "language": "python",
+      "rule": "literal-secret",
+      "fix": "review",
+      "ms": 2.5420999999987544,
+      "rules": [
+        "literal-secret"
+      ],
+      "outcome": "TP",
+      "changed": true,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 431,
+      "language": "python",
+      "rule": "literal-secret",
+      "fix": "none",
+      "ms": 1.1409999999996217,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 432,
+      "language": "python",
+      "rule": "debug-print",
+      "fix": "review",
+      "ms": 0.9510000000009313,
+      "rules": [
+        "debug-print"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 433,
+      "language": "python",
+      "rule": "debug-print",
+      "fix": "none",
+      "ms": 0.44610000000102445,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 434,
+      "language": "python",
+      "rule": "debug-print",
+      "fix": "review",
+      "ms": 0.9681000000018685,
+      "rules": [
+        "debug-print"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 435,
+      "language": "python",
+      "rule": "debug-print",
+      "fix": "none",
+      "ms": 0.8132999999979802,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 436,
+      "language": "python",
+      "rule": "debug-print",
+      "fix": "review",
+      "ms": 1.7953999999990629,
+      "rules": [
+        "debug-print"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 437,
+      "language": "python",
+      "rule": "debug-print",
+      "fix": "none",
+      "ms": 1.1660000000010768,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 438,
+      "language": "python",
+      "rule": "debug-print",
+      "fix": "review",
+      "ms": 2.7242000000005646,
+      "rules": [
+        "debug-print"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 439,
+      "language": "python",
+      "rule": "debug-print",
+      "fix": "none",
+      "ms": 0.6289000000033411,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 440,
+      "language": "python",
+      "rule": "debug-print",
+      "fix": "review",
+      "ms": 0.6245999999991909,
+      "rules": [
+        "debug-print"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 441,
+      "language": "python",
+      "rule": "debug-print",
+      "fix": "none",
+      "ms": 0.5439000000005763,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 442,
+      "language": "python",
+      "rule": "debug-print",
+      "fix": "review",
+      "ms": 0.7844000000004598,
+      "rules": [
+        "debug-print"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 443,
+      "language": "python",
+      "rule": "debug-print",
+      "fix": "none",
+      "ms": 0.6484999999993306,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 444,
+      "language": "python",
+      "rule": "debug-print",
+      "fix": "review",
+      "ms": 0.8497999999999593,
+      "rules": [
+        "debug-print"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 445,
+      "language": "python",
+      "rule": "debug-print",
+      "fix": "none",
+      "ms": 0.9511000000020431,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 446,
+      "language": "python",
+      "rule": "debug-print",
+      "fix": "review",
+      "ms": 0.8911999999982072,
+      "rules": [
+        "debug-print"
+      ],
+      "outcome": "TP",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 447,
+      "language": "python",
+      "rule": "debug-print",
+      "fix": "none",
+      "ms": 0.7010000000009313,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 448,
+      "language": "python",
+      "rule": "unsafe-deserialization",
+      "fix": "review",
+      "ms": 0.5727000000006228,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 449,
+      "language": "python",
+      "rule": "unsafe-deserialization",
+      "fix": "none",
+      "ms": 0.7803999999996449,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 450,
+      "language": "python",
+      "rule": "unsafe-deserialization",
+      "fix": "review",
+      "ms": 0.5917999999983294,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 451,
+      "language": "python",
+      "rule": "unsafe-deserialization",
+      "fix": "none",
+      "ms": 0.6369999999988067,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 452,
+      "language": "python",
+      "rule": "unsafe-deserialization",
+      "fix": "review",
+      "ms": 0.5041999999994005,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 453,
+      "language": "python",
+      "rule": "unsafe-deserialization",
+      "fix": "none",
+      "ms": 0.42259999999805586,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 454,
+      "language": "python",
+      "rule": "unsafe-deserialization",
+      "fix": "review",
+      "ms": 0.4142000000028929,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 455,
+      "language": "python",
+      "rule": "unsafe-deserialization",
+      "fix": "none",
+      "ms": 0.49799999999959255,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 456,
+      "language": "python",
+      "rule": "unsafe-deserialization",
+      "fix": "review",
+      "ms": 0.5416000000004715,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 457,
+      "language": "python",
+      "rule": "unsafe-deserialization",
+      "fix": "none",
+      "ms": 0.4713000000010652,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 458,
+      "language": "python",
+      "rule": "unsafe-deserialization",
+      "fix": "review",
+      "ms": 3.3423000000002503,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 459,
+      "language": "python",
+      "rule": "unsafe-deserialization",
+      "fix": "none",
+      "ms": 1.3126999999985856,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 460,
+      "language": "python",
+      "rule": "unsafe-deserialization",
+      "fix": "review",
+      "ms": 0.5931999999993423,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 461,
+      "language": "python",
+      "rule": "unsafe-deserialization",
+      "fix": "none",
+      "ms": 0.6615000000019791,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 462,
+      "language": "python",
+      "rule": "unsafe-deserialization",
+      "fix": "review",
+      "ms": 0.7929000000003725,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 463,
+      "language": "python",
+      "rule": "unsafe-deserialization",
+      "fix": "none",
+      "ms": 0.7885999999998603,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 464,
+      "language": "python",
+      "rule": "shell-command",
+      "fix": "review",
+      "ms": 0.6754000000000815,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 465,
+      "language": "python",
+      "rule": "shell-command",
+      "fix": "none",
+      "ms": 0.7968000000000757,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 466,
+      "language": "python",
+      "rule": "shell-command",
+      "fix": "review",
+      "ms": 1.5423000000009779,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 467,
+      "language": "python",
+      "rule": "shell-command",
+      "fix": "none",
+      "ms": 0.6539000000011583,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 468,
+      "language": "python",
+      "rule": "shell-command",
+      "fix": "review",
+      "ms": 0.48839999999836436,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 469,
+      "language": "python",
+      "rule": "shell-command",
+      "fix": "none",
+      "ms": 0.5245000000031723,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 470,
+      "language": "python",
+      "rule": "shell-command",
+      "fix": "review",
+      "ms": 0.4709000000002561,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 471,
+      "language": "python",
+      "rule": "shell-command",
+      "fix": "none",
+      "ms": 0.6379000000015367,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 472,
+      "language": "python",
+      "rule": "shell-command",
+      "fix": "review",
+      "ms": 0.5367999999980384,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 473,
+      "language": "python",
+      "rule": "shell-command",
+      "fix": "none",
+      "ms": 0.5630999999993946,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 474,
+      "language": "python",
+      "rule": "shell-command",
+      "fix": "review",
+      "ms": 0.5650999999998021,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 475,
+      "language": "python",
+      "rule": "shell-command",
+      "fix": "none",
+      "ms": 0.988099999998667,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 476,
+      "language": "python",
+      "rule": "shell-command",
+      "fix": "review",
+      "ms": 0.6556999999993423,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 477,
+      "language": "python",
+      "rule": "shell-command",
+      "fix": "none",
+      "ms": 1.1757999999972526,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 478,
+      "language": "python",
+      "rule": "shell-command",
+      "fix": "review",
+      "ms": 1.3449000000000524,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 479,
+      "language": "python",
+      "rule": "shell-command",
+      "fix": "none",
+      "ms": 0.6856000000007043,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 480,
+      "language": "python",
+      "rule": "tls-disabled",
+      "fix": "review",
+      "ms": 0.47360000000117,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 481,
+      "language": "python",
+      "rule": "tls-disabled",
+      "fix": "none",
+      "ms": 0.5363999999972293,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 482,
+      "language": "python",
+      "rule": "tls-disabled",
+      "fix": "review",
+      "ms": 0.5086999999984982,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 483,
+      "language": "python",
+      "rule": "tls-disabled",
+      "fix": "none",
+      "ms": 0.45389999999679276,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 484,
+      "language": "python",
+      "rule": "tls-disabled",
+      "fix": "review",
+      "ms": 0.4131000000015774,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 485,
+      "language": "python",
+      "rule": "tls-disabled",
+      "fix": "none",
+      "ms": 0.39429999999993015,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 486,
+      "language": "python",
+      "rule": "tls-disabled",
+      "fix": "review",
+      "ms": 0.47290000000066357,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 487,
+      "language": "python",
+      "rule": "tls-disabled",
+      "fix": "none",
+      "ms": 1.2027999999991152,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 488,
+      "language": "python",
+      "rule": "tls-disabled",
+      "fix": "review",
+      "ms": 3.472200000000157,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 489,
+      "language": "python",
+      "rule": "tls-disabled",
+      "fix": "none",
+      "ms": 2.43920000000071,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 490,
+      "language": "python",
+      "rule": "tls-disabled",
+      "fix": "review",
+      "ms": 6.25,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 491,
+      "language": "python",
+      "rule": "tls-disabled",
+      "fix": "none",
+      "ms": 4.530900000001566,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 492,
+      "language": "python",
+      "rule": "tls-disabled",
+      "fix": "review",
+      "ms": 0.8123999999988882,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 493,
+      "language": "python",
+      "rule": "tls-disabled",
+      "fix": "none",
+      "ms": 4.401499999999942,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 494,
+      "language": "python",
+      "rule": "tls-disabled",
+      "fix": "review",
+      "ms": 13.494800000000396,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 495,
+      "language": "python",
+      "rule": "tls-disabled",
+      "fix": "none",
+      "ms": 0.7024999999994179,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 496,
+      "language": "python",
+      "rule": "python-api",
+      "fix": "review",
+      "ms": 4.117799999999988,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 497,
+      "language": "python",
+      "rule": "python-api",
+      "fix": "none",
+      "ms": 1.699400000001333,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 498,
+      "language": "python",
+      "rule": "python-api",
+      "fix": "review",
+      "ms": 2.7629999999990105,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 499,
+      "language": "python",
+      "rule": "python-api",
+      "fix": "none",
+      "ms": 1.6309000000001106,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 500,
+      "language": "python",
+      "rule": "python-api",
+      "fix": "review",
+      "ms": 1.3535999999985506,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 501,
+      "language": "python",
+      "rule": "python-api",
+      "fix": "none",
+      "ms": 13.530000000002474,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 502,
+      "language": "python",
+      "rule": "python-api",
+      "fix": "review",
+      "ms": 1.085399999999936,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 503,
+      "language": "python",
+      "rule": "python-api",
+      "fix": "none",
+      "ms": 1.2356999999974505,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 504,
+      "language": "python",
+      "rule": "python-api",
+      "fix": "review",
+      "ms": 0.9904000000024098,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 505,
+      "language": "python",
+      "rule": "python-api",
+      "fix": "none",
+      "ms": 0.9087999999974272,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 506,
+      "language": "python",
+      "rule": "python-api",
+      "fix": "review",
+      "ms": 0.8461999999999534,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 507,
+      "language": "python",
+      "rule": "python-api",
+      "fix": "none",
+      "ms": 1.8031000000009954,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 508,
+      "language": "python",
+      "rule": "python-api",
+      "fix": "review",
+      "ms": 4.245699999999488,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 509,
+      "language": "python",
+      "rule": "python-api",
+      "fix": "none",
+      "ms": 2.1435999999994237,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 510,
+      "language": "python",
+      "rule": "python-api",
+      "fix": "review",
+      "ms": 0.8745999999991909,
+      "rules": [],
+      "outcome": "FN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    },
+    {
+      "index": 511,
+      "language": "python",
+      "rule": "python-api",
+      "fix": "none",
+      "ms": 2.085399999999936,
+      "rules": [],
+      "outcome": "TN",
+      "changed": false,
+      "accepted": false,
+      "introduced": 0
+    }
+  ]
+}

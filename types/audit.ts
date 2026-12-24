@@ -1,5 +1,5 @@
 export type Severity = "high" | "medium" | "low";
-export type CraftGrade = "S" | "A" | "B" | "C" | "D";
+export type CraftGrade = "Unrated" | "S" | "A" | "B" | "C" | "D";
 export type SupportedLanguage = "typescript" | "javascript" | "python" | "react";
 
 export interface AuditIssue {
@@ -53,6 +53,7 @@ export interface AuditResult {
   imports?: string[];
   modules?:string[];
   incomplete?:boolean;
+  coverage?:"STATIC"|"PARTIAL"|"UNSUPPORTED";
   observations?:string[];
   suggestions?:string;
   verification?: Verification;
@@ -68,6 +69,11 @@ export interface SamplePreset {
   demoResult: AuditResult;
 }
 export interface Verification {
+  typeChecker?:string;
+  changed?:boolean;
+  compilerDiagnostics?:number;
+  downstreamRegressions?:number;
+  decision?:"manual-review-required"|"eligible-for-review"|"no-change";
   attempts?:{strategy:string;outcome:string;remaining:number;introduced:number;reason:string}[];
   unknown?:string[];
   evidence?:string[];

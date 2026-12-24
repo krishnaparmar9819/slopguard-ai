@@ -41,3 +41,8 @@ Separate internal synthetic evaluation frozen at b3c7c90 and first run after 7cb
 ## Competition review · 23 December 2026
 
 Use [the current comparison](FINAL_BENCHMARK_COMPARISON.md). Earlier results below or above are historical. Development controls and reviewed examples must stay separate from the first internal holdout.
+
+
+## December 2026 engineering review
+
+See [the issue register and replay instructions](../docs/MASTER_REVIEW.md). Preserve the frozen matrix. The 512 correlated internal checks measured 93.33% target-rule F1. Independent validation remains pending. Static review sends source to the server. Avoid sensitive inputs.

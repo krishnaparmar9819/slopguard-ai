@@ -56,3 +56,14 @@ async function mocks(){
  }finally{globalThis.fetch=old}
 }
 void mocks();
+
+assert(validFile("lib.ts"));
+assert(!validFile("lib.d.ts"));
+assert(!redact('password="test\\"suffix"').includes("suffix"));
+assert(check('export const query="SELECT a FROM products WHERE code='+'$'+'{sample}"').issues.every(i=>i.rule!=="sql-interpolation"));
+const flow=verify({"demo.js":"// @flow\nexport function inc(n: number): number {return n+1}"},"demo.js","javascript");
+assert.equal(flow.verification?.status,"UNSUPPORTED");
+assert.equal(flow.refactoredCode.startsWith("// @flow"),true);
+assert.deepEqual(verify({"src/a.ts":"import {b} from './b';export const a=b","src/b.ts":"export const b=3"},"src/a.ts","typescript").issues,[]);
+assert(check("try { localStorage.clear() } catch { // Optional cache\n}").issues.every(i=>i.rule!=="empty-catch"));
+assert(verify({"app.py":'config["SECRET_KEY"] = "demo-value"'},"app.py","python").issues.some(i=>i.rule==="literal-secret"));

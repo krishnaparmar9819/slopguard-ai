@@ -1,0 +1,2 @@
+M01-M12: Snapshot verified, baseline reproduced, source and tests changed. Read PHASE_2_MASTER_REPORT.md. First build failed resolving fork path. Retesting using spawn. M13-M17: verify browser, deck, reports and ZIPs.
+M13-M17: Chrome ten viewports passed, tests, tsc, lint and build passed after launcher correction. Presentation and scripts in competition/PHASE_2*. Archive results and reproduction status in release FINAL_QA.md. Independent corpus still missing. No paid or public actions.

@@ -34,3 +34,8 @@ Baseline and regression used npm run holdout. Node 24 verified tests/ultimate.ts
 Chrome on production output passed scripts/browser-smoke.mjs after one timeout with concurrent dependency extraction. All 11 choices were loaded. Screenshots and overflow assertions cover 390×844, 768×1024, 1366×768, 1440×900 and 1920×1080. The script includes a corrupt ZIP, empty input, valid ZIP, multi-file selection, diagnostic navigation, manual rejection, retry limits with mocked 429 responses, cancellation, history export, report downloads, PDF creation, keyboard, apply and re-audit. These checks cover selected paths in Chrome. They do not certify all browsers or accessibility compliance.
 
 The packaged application at eb8656e installed 361 packages offline with npm ci. npm printed ESLint peer and esbuild install-script warnings. npm test passed. NEXT_PUBLIC_STATIC_ONLY=1 npm run build and node scripts/demo-check.mjs passed. The static-only test checks a six-file request, no-store, AI and key refusal, origin, media, size and throttling controls. No real API calls.
+
+
+## December 2026 engineering review
+
+See [the issue register and replay instructions](../docs/MASTER_REVIEW.md). Preserve the frozen matrix. The 512 correlated internal checks measured 93.33% target-rule F1. Independent validation remains pending. Static review sends source to the server. Avoid sensitive inputs.

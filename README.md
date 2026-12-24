@@ -73,3 +73,12 @@ npm run browser
 ```
 
 Use local Chrome for the last step. Build separately with NEXT_PUBLIC_STATIC_ONLY=1 at build and runtime for node scripts/demo-check.mjs. See [deployment](docs/DEPLOYMENT.md), [release report](docs/ULTIMATE_FINAL_REPORT.md) and [evidence index](docs/EVIDENCE_INDEX.md).
+
+
+## December 2026 engineering review
+
+See [the issue register and replay instructions](docs/MASTER_REVIEW.md). Preserve the frozen matrix. The 512 correlated internal checks measured 93.33% target-rule F1. Independent validation remains pending. Static review sends source to the server. Avoid sensitive inputs.
+
+## Phase 2 review
+
+See [measured results and replay instructions](docs/PHASE_2_MASTER_REPORT.md) and [isolation requirements](docs/DEPLOYMENT_GUIDE.md). A zero penalty now displays Unrated.

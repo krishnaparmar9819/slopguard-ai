@@ -1,0 +1,3666 @@
+{
+  "manifest": "06e51e6e4128454465d9c5c84b87e76a078a884dd111f01d15bb5fbf3358aefb",
+  "baseline": "6c1087fad22d8d9252555d3a9e77980638e86181215883ee5e11857704728580",
+  "hashes": {
+    "package-lock.json": "b4a6cfe4d5d640a760e6b68b1267bfe592340585f56234ff947c77a0135c01d6",
+    "lib/privacy.ts": "2be12fe22a7c144d67bfa67f001581221a52438fd4db5d806d25068a71250e02",
+    "lib/source-format.ts": "eb8d5fc1dfb0df82a41c1599e6daa018cb926e6982b9be3f7d714140eb87abf3",
+    "lib/analysis/category.ts": "50ec80c93fee0201650b4bdbb0874bb5ba63a4ab7c5ab78c4fee9b9f1b3e34ec",
+    "lib/analysis/compiler.ts": "ca382c340e1e33d43b509e3fe946739e5993c5e6ae50f889b61fb382c86935ad",
+    "lib/analysis/diagnostics.ts": "f3e5b97da24041b130525814e62bd9c17fe4ff16f1a6ad8ff611d4a97fc58a6f",
+    "lib/analysis/engine.ts": "ac8ce98869313d4f6d18e414258bf4502c8ccffd7c707860940a99d321aba965",
+    "lib/analysis/performance.ts": "b279d4c7db0e045781f96775dd1964b9e86db3f397407d8c468a03d2950b3c8c",
+    "lib/analysis/python-fix.ts": "139d58a32acf465845a9bb91da081158c392d5f138b237e999f7b276832f09b5",
+    "lib/analysis/review.ts": "d3721bcfdc9b0dfb01340307e389938d8e67ea362f873dfa30a03f913a0a5163",
+    "lib/analysis/scanner.ts": "099629c4f5fbdc3625bf3aeca116605b703584a0fca4a843f4c55f1c945015fa",
+    "lib/analysis/score.ts": "be3f41cf337aeb93334d908e274275225b17dce78fcf51e1547f29ec7530de7c",
+    "lib/analysis/structure.ts": "a8bd8769981c43d1276a411f5ee006c17621f6b1c52837452d520d746bf6b156",
+    "lib/analysis/trusted.ts": "aef65a25e5300a7a9e20a9347cb8693f98c80cad95d866c2b5cf8e2deec52c82",
+    "lib/analysis/typescript-grammar.ts": "1025f5ba28056441ef9f7b0695dd52fab60b23ffecb4e3b4a59ae952204a1fc6"
+  },
+  "metrics": {
+    "tp": 30,
+    "tn": 435,
+    "fp": 0,
+    "fn": 0,
+    "unsupported": 35,
+    "coverage": 0.93,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "accuracy": 1,
+    "correctShare": 0.93
+  },
+  "rows": [
+    {
+      "id": "0e6a02b900e71ece0cec2fc01dda850c76609b9e42c8a7a8d53cc2fccdf49aa5",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "2570e74faef01fff8dde73c8e4cdd6a33404374214315894cd38dc07b6ee8f19",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "1535f1371fcac678b6b8bf284fe44bb9cb889086637b7b2ab49233de7d0c5e26",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "120e411fa3ebb19651c07ce1e38ba1ad29e24628ba9015ddfe3a90cf43e63d38",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "1698f5a6e106544c7ea8b025ee14cfd753838c368bb9d143c62af55836692eee",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "96e75d2afca225d2c0211cbce4499e674a33fce23d8dfd77c9de32cb6ba88c42",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "940ac5de6a73e5bc0150e9355178a8b4a6dfceff9df9fc32a359991e71f86095",
+      "before": "fn",
+      "reason": "Generic arrow binding",
+      "outcome": "tp",
+      "format": "tsx",
+      "syntax": [
+        "TS1100"
+      ]
+    },
+    {
+      "id": "37d62b1d1eca172aed55b41b6e03e2897ad0d4ace643523c792cde184e32b74d",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "08a8d75f6824bdd88cb8a38b7f779954dcb9c1d817e851256b52e264e8a0525a",
+      "before": "fp",
+      "reason": "Astro dialect",
+      "outcome": "unsupported",
+      "format": "astro",
+      "syntax": []
+    },
+    {
+      "id": "0b33aa07ed712bf6934ae13f231c506e0bd581e65137d6669972cb3bd6ce9f46",
+      "before": "fn",
+      "reason": "MDX dialect",
+      "outcome": "unsupported",
+      "format": "mdx",
+      "syntax": []
+    },
+    {
+      "id": "64d3c636978546c97ac398d4c5653e1105fb2ba434315ceb59353f1b174e2b13",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "eeb88aa6783b034da5e2d2d1d87a136834ca800b5a2914ba18cff9b18bda8792",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "346fa19330278923aeee65776bc7a929009855c1297551307da24fab85de7a48",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "5534b34b911fbd28a08b3fd0078d61a12513be8cdd5ebf1fc5b3e880ac65ff60",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "eac6196499798ef674896089d8c43ae38a75a590652a92e8393be44f3b21fde6",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "7330bb85c61f01accc93ea22394b6dcc33e6efe58915c7fa66f165d714d054b7",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "cdad793c4c30b09bd65b51ef2859abb47ca447bc818bdb9358fa9c8fa410a898",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "09e94bc7badc229576ccd249bf7235331d834a4531cb4fa428f14f958330993b",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "b8a12fb639098a2e9bbf4b02acca15f47d49ca2c9201a7967088c9d400a827e4",
+      "before": "tp",
+      "outcome": "tp",
+      "format": "jsx",
+      "syntax": [
+        "TS1002"
+      ]
+    },
+    {
+      "id": "2c3368c8d8e9b5b89765064d78f123e524bafd718eb2aa35417787051cf54555",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "cbeff5c178a8b24971a4f1ff3d442a08a2264dab0e7c9f5f84977cdc23749d25",
+      "before": "tp",
+      "outcome": "tp",
+      "format": "tsx",
+      "syntax": [
+        "TS1145"
+      ]
+    },
+    {
+      "id": "836b64c023d57e5c0bfdafeecdf100e8359deb01ad9d08289f91879c75a65c3b",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "527b95d225edc600bf2d1657523dc72fb96b0729e1eba7a4a19dbdbcc969b333",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "6d98746104ef2043c07cad864eb556af1a74a8721969cff1c0005f577e21cefb",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "de103d78b979737c774a0a902944706af66ec4711acd9123d1ea447b93518471",
+      "before": "tp",
+      "outcome": "tp",
+      "format": "jsx",
+      "syntax": [
+        "TS1109"
+      ]
+    },
+    {
+      "id": "9afb85a26873f18a3af0f8db28610b38d0805bda45b837267fc23a1404638571",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "35e41022dd839f1db3ef93c46ef8d2c13e50884c689f9c41e44a2e1553d751b5",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "2ccff340f585e752271c8c1a0a4a58c49f6084241c47b77419ae1482f1a342c6",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "18b05d5855f2384803026512f6353ef57178f24559583ddeff59e2979cc33dea",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "b98ec12480c6b5923633efb0f1f5fe4b26d11b00352425a2ffe4c2a7e64569f6",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "6cb3ab09e890e1a8321cebbb3f47a09d43c6df01bd2a6eee7c81d56ef678e95a",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "e60b4d2246680744c1fc37a5e5ec14764a43fcd801e846df54810392735303c5",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "247a50446d6678c165fb5092664b988df896c16d700178e3bcaf03ce06381646",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "87decfd38d1a4fb9b9d232406c00a478a574d5fc8cc3e371fe490cb3cf53e9fb",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "df16ceafba1e3b99800b62144e02693c612f410520f60479cb2057aceb8375c0",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "4ea173321f83964858073e8e91831aed8021cd9be69f9e03331a1164e7c9ea81",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "9d940ad5db6e6495ce0e135783094b98b13b6770469d5f49e424ca7339eec046",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "77c84baff40a778110a25552fe496e256feba2375b512968235a980b2addc543",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "33e17af2e4830310e4fe2162d644f50849a863d6e0adc9a8df0ac35871140bd1",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "a232c91f483c43890a15a795112f5bea4c6b0a30abb600b1b5cc5e898e7298ba",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "a8a9a09d774f214157129b189a2ea8b79cdcaa05208e3faf29dd194b850a2ea4",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "31daa305c233916108816427b0cec6b018bfb4b293d9084d9afe5a274fd906ff",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "ab43100706b579eca3f76b91b7c07084638243e0790237044c2ae73af0a958fb",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "a6a6abf48120647e14fef34095e0b0965d505a95507c1c95059a658fa9b5dcad",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "99843607c21a8c69d77c67eef4b7b5033d0d702110d5b08ec86b511ce5a8a94b",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "2fd5132bde8ef767ccbcd52f41aad30bf03fb8fb876a686bb12e90cd40d71acf",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "44989ecca9a602f5dc8f2667362e97919310105f765ed3705472ead56a343b0e",
+      "before": "tp",
+      "outcome": "tp",
+      "format": "jsx",
+      "syntax": [
+        "TS1005"
+      ]
+    },
+    {
+      "id": "cd6db438f9362600f098c362535fd568d4abc652a67168841ffcd68cff893109",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "b3bfd569fe5db9d7a9e9258d2d9240e1a695b5c1d73c2ab354d03c67b19e7908",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "878e914aff08f5a0f144b844ae8a640a202d836a3f3c05eb99a812445eb9006b",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "92f8959752911febab97ca0fe526138e893c92d056664a61cf427cab335a24cd",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "8d74f877c1d8852cc6f36ef4f6f6492cd9941c6445dd16b6c3aa62635bbc6e61",
+      "before": "tp",
+      "outcome": "tp",
+      "format": "jsx",
+      "syntax": [
+        "TS1005",
+        "TS1003"
+      ]
+    },
+    {
+      "id": "98ce6c8612c87e1f5764bd33203560568cec6145c877302fe90960c7422ea771",
+      "before": "tp",
+      "outcome": "tp",
+      "format": "jsx",
+      "syntax": [
+        "TS1003",
+        "TS1002",
+        "TS1109",
+        "TS1109",
+        "TS1002",
+        "TS1002"
+      ]
+    },
+    {
+      "id": "d65b0d54142f7b9ed402ebde134b50986b2a7f7c024ab388437bd2cc5bcf8fb2",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "61e9ab95d06e6932bda04a89cde32c28a3bf11db06aaae2eb29d0ff3b5b2a6f4",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "8c705ef0f1c8a7c46b2b5f4f8eed05ff493476e6a731094fc93ed306aabf0445",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "b8beed32fd4e99c6df0ee8651e80e4f9a1ce23a025587cc107704aaf1ced587a",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "d92d5e9e3f40f4b0de9f19aba5433fe36e2108a4be026656363604aa502c4115",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "d0af44e17f19075e481a72dd8a15e718909ab14339a68f8fc10ff6e8216d03bd",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "48ca6ea60b515c64f7d7fe774fe94d7a9e69833d6de2c1ddcb94f3f581d0e88f",
+      "before": "tp",
+      "outcome": "unsupported",
+      "format": "mdx",
+      "syntax": []
+    },
+    {
+      "id": "81ceeb1705c97b90adcc84c7521e2301a2d5e9d98b7f4d0f07eaf4b1125dbb3a",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "7af1354b7e21bd3bd8a2a8e728a3a23308d76e5ea8f21337f9188607bb7338fb",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "471eaa195e0d7524cbe5ee6b3ccc33214de73298e5e42766fbd81b57422ab71b",
+      "before": "fp",
+      "reason": "Typed component in JSX",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "d6e300b3d2594c4aec12b83b10bd2ca72f5260d3d527f350184b08712260e39a",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "461cf17bb8bc464c23dcc0c2d339a678b0c2a9e3a6ed978a5db3be014507579b",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "d515767d94c97b4110e9b73d462c7a151fbb600dd721ea4c63e66fcd858b00ac",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "4a8bdce24fe411a954333e8db62affd2f88613fa4bf77d5917ac9f1b6efff585",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "a831e74cbbbd8025c13cd17844f38c65e6c5d9e66f2abb52bd6858e6f693cc30",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "8036b4a50d54cc13d665345d4d0fab1f048390b138fbefb5a0c7ce4ea34bcc58",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "642420928ab4c6ebee6250d06bbfb9f6adfa7dee0717c02ec06f2ad47c2a285c",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "1a77761e32dbd96e227f530bea8efd6ad50b90364f617ce2bc58600eff630b52",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "0c9a5465171ed6aa5ef0cb0fe1914de0154df15b64b2e378a4e6d8ec36841fe9",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "7007d9b7db51fcd7d691d1caf7b286ba04b6874c104e257aaaa2152af6315bb5",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "c56f721f7a0cd2c3b8e8db91ac141fc5a9b3a85a68e4e4322da912e31f1a8feb",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "e8b60b9536590508b12aa860e6c3eac4498a4062c8d3765b81353f6fa934c7b0",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "b8f0fcfdf4fc67b582d0ea05f0d3668611647fe4a985e67246eb45712ea08af4",
+      "before": "tn",
+      "outcome": "unsupported",
+      "format": "astro",
+      "syntax": []
+    },
+    {
+      "id": "c03702b647d4baa5b7107c329fd3ba3e816b5ec6d64fb32c9d4e7a3daaea3bb4",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "fe069b48ececd5ee2905ac8bab1837491e94fd8ec02d8d79af17a1d66964bf8a",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "2a44509cc219bdc66a421f7aec36aabc7614c44cd00a65a26a0e190cf84454f9",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "e53f3f83c027baabe9b6bd3dfe2cd3692bc73cd7bde20732788d7196f786b436",
+      "before": "tp",
+      "outcome": "tp",
+      "format": "tsx",
+      "syntax": [
+        "TS1181",
+        "TS1005",
+        "TS1128",
+        "TS1128",
+        "TS1005"
+      ]
+    },
+    {
+      "id": "6b4540ecb167921b4334f9e1a5e7d876e51b58b2f3e557787c7eca668eb908af",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "67ce3c844f916bbcef0e33a2944d26445a6034f0128fffa9834d773497ad2224",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "daff53a98ac58ae557f073327e4d0cc3282b6a3bd3a2bf881f08c8187670cdc7",
+      "before": "tp",
+      "outcome": "tp",
+      "format": "jsx",
+      "syntax": [
+        "TS1003"
+      ]
+    },
+    {
+      "id": "5f8c7991bbeded562c8e3082b09775e0edf0a5970b40d168a33b61bbc8467c64",
+      "before": "fp",
+      "reason": "MDX dialect",
+      "outcome": "unsupported",
+      "format": "mdx",
+      "syntax": []
+    },
+    {
+      "id": "e0e0159a8941c0b0718b8c8cfb28468ebf0c3cfeb47cf0887af1492d5eb8cd06",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "b0568407e50711a716871331eb6fe53605c911c2410e5a2e7d488034a12f1079",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "d37a3fcbed1400bea1d7f6a17edfbed142cd5e9aea360aa61ca74916d8f0cdbc",
+      "before": "fp",
+      "reason": "Astro dialect",
+      "outcome": "unsupported",
+      "format": "astro",
+      "syntax": []
+    },
+    {
+      "id": "c642ac50bdd33c90bd1a8ba713aca9fcbc58f14bcd3aafca9d1f5510293fe60b",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "b4ed3552e9a23892f28e086764bfd97634d5db7edf15af78347e20800045256b",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "5617bdbe438efbdff8dc46a7c8976f51f0ea370ebf808f2513e5fa4b6266a376",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "34412d7a2a2dc5d15e2fdb2ac2b3221cc9a9cdf907144f7f6abb99ffeda32e09",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "fca1a57478ef20cbe99bdf7bf3c879984347e6b6c3a36960506e0899f684dfc5",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "2def0d4ea7bbc0441fd133c335a4d21c17170f3da6de8514df310d1273e91b2a",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "d4d65ba77a74e02072f8dd5d1d7b42d5b49ad52c019906470c1726fc01b3ab30",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "670e2c0f0cb28325d70df3d6a097a55dbb7ed095c6b4f3157cec5b78d3c67ddb",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "113a5f87694154c6b9e417b7b28449aa26a364c4f980b5eb63523f3788a3663b",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "aa08a081f28eeb05ff9b90d8627a73b5dc0d278569bda701f1e51f3bef610aab",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "9a47e97b5d13a874ac6cb15e48c6d5e200454044af03ed37d10426472c252953",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "b006ebc3626c1e7190f46235d2bcfe22cd87d5b031ecab553cb35e601c668977",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "59b39723b3d5334927bb3150bfa7611a86db069ca58a456844c12ec9e637b415",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "4985d3ff1ea90b7aa4a8aaf6d1266200297965ff78862cd100616fc8952a4c0d",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "c84d41ed5346d57e47309e776aa5b53a4705d6abc4b1f1b6d649ad81de157f66",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "65ab34e63b6094eca65ef0c6ae1fa14acbd2e08d4201004026b1e88eb554f0bd",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "5f370029b8f5734dddd29ff1fb4d4d3c7a625c074c7d16c00feb03b18126754b",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "278907f778955a7ddc4db5e3bfd0a9cc9a89b947631286550ed25370f2969af7",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "7a7df74263bf08234544571633eed300ddad13bf27500ab55396dd03073a4423",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "54a4e3a5918cb95044e618e93fc7027e967f3e1be99209fcc92648d955bc8dea",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "af8df6edfd01a8c3d75c0acd8059d33d6cb73951e5ebed8b0bd8569f1c1a4b50",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "020f153ee60621e0d78f1216ccda6de54368a557bb10b7ea3105aecdee97c6e4",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "06a9bc4efcfe245378dd87ebed57d1439a95d51df9685176f39ff21915602c40",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "4a00747353b1a245aa55f652ca7042327c9adcb9dded04b15ab5eb8ca52fa590",
+      "before": "fp",
+      "reason": "Astro dialect",
+      "outcome": "unsupported",
+      "format": "astro",
+      "syntax": []
+    },
+    {
+      "id": "982defaf7a989fa5c9697bf7bef00031a4064eb45af9e0ba81bf75bb0c299090",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "d5d6cdf68e5a06fd013a1340e8305afa7af1010a1e0e682c1b9f24d60e3bfc63",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "fd4928c9a6037122ad318735df803357ae69b645e2db469db156a9d3d913c4f1",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "0567da7224322b448029b6e35cf3cc4a8cd298c761127e4297b394a39cc29a31",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "cc79d4dc37c112a78bbd7e5141005d2bc8b2d22fa414f41f04f6b75a64650aca",
+      "before": "fp",
+      "reason": "Astro dialect",
+      "outcome": "unsupported",
+      "format": "astro",
+      "syntax": []
+    },
+    {
+      "id": "17b30581acebf84b058d0ea8264974c7f1225fa3133a56acc04d76cbf513b48a",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "2f6cd9bf151321264a765103600ced65ba10c2328f5db4897e49c659a89efbcf",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "e4842e3229393dfe36b4cb9ea309c64d2224faf0012a4a4cbd3415491c4cd6bf",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "02b41c7756035b1b5f4ef35f53cd48670345c1f9c61a3ec76a28d78c44f5c505",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "77fb6146c90405e6bd4709c60a128c3dc0aa5dcf82204a58be59293ad24b8374",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "ec995be9cb428966cde56f060a854f9ee1b7376c83e9876e6ec3604ac7b5f539",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "e78a590122d7350a6c94b082faf630290995a304990ac9adaf323beae9bb0d49",
+      "before": "fp",
+      "reason": "JSX fragment, trivia or member access",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "b4d4c415d934c9c9938c2dddfbdccc640338f7adeaa60df726d6b18f2a6b32a1",
+      "before": "fp",
+      "reason": "Astro dialect",
+      "outcome": "unsupported",
+      "format": "astro",
+      "syntax": []
+    },
+    {
+      "id": "664aced3ec63f6d7deba879a58ca03599f350188dc37ab638243f6b2d5370612",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "b22d6a68e79c188570f0c729463ec307c8d5037c5a633d3fe94daaf6b50863b1",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "410071352d06eb691f307d9b3182a3c71cb602af9ab73d413c6cc72186786136",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "86995e677e999024a82e0afd2e05a13c69eb9d48db958a8943ef866e53cb1af2",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "9fd2e7695ca4be04758bedc7b188af54f42220ec9613f503d0963d0458916837",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "f6ca42c7906154337e7d64309d169cffe4cd7050fa684be540648d2c32e31ce9",
+      "before": "fp",
+      "reason": "Astro dialect",
+      "outcome": "unsupported",
+      "format": "astro",
+      "syntax": []
+    },
+    {
+      "id": "45bef5d528e15d470f0724e4c0a3e64b05b9013bc125582e7f18ed4e4b0fa800",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "048b7e27d455d3869a46ef678d6e12fa8e338f83ab95bbdbba2f02c898287247",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "841b1f0a351e259f9483444b8831f36aa3724b72817bd4f44d8d331daeffcde4",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "d75021fd8ee3c4234d0940614666d50ee7c0669c701b317676fb24431cc12ed1",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "e0b13040fe3c0869ff380f90ad0304e7a569707bfca417727545346f1ff867d7",
+      "before": "fp",
+      "reason": "JSX fragment, trivia or member access",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "918da60b598e58b24769da756a6b5e32fe78a0408d9c2042e52dbc25a3c315e7",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "919b09bf9e01df013c007118191178f86f51aab0440352c21b3fcefd24b85335",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "356094f49f10eea4e1748b3ecc20b4e9e5b9f1b3f0842a499f73ef218d0f5744",
+      "before": "tp",
+      "outcome": "tp",
+      "format": "jsx",
+      "syntax": [
+        "TS17015",
+        "TS1109"
+      ]
+    },
+    {
+      "id": "d8ee69ad56bafe176086856e919cb44f5ad673e9a6160df542c78ed397251e91",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "7587995650cb87c5332db49b63d4c0d874cf16992b64941e5158ff181c3a41f8",
+      "before": "tp",
+      "outcome": "tp",
+      "format": "jsx",
+      "syntax": [
+        "TS1003",
+        "TS1003",
+        "TS1005",
+        "TS1005"
+      ]
+    },
+    {
+      "id": "0481fa33be285ed70be9c41f7df17410180a76640af5214dbecb78aa2655ab13",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "5c37f875a1c7dfd662a1171d02b714f766ca1060de99570213becee5efba1b4f",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "ae5132c6e75475e4f20fe15ef73e3cab3fd49a655afdad909be66ed8a61647b8",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "13a561c9bbc019328202c88c0c86ff909ac74329243195ff1be52e584f35a0a9",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "337f97addae0cae4656c26eb5f66f36b3349fd8ba5218540ced14829c3fbc504",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "4af48c2520ba4e44c0051703c727c4b5ac0e21bc0ae7881e430498686400e834",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "f1ebb57ccb5d45342de3a080f5e6e0fdde60eeb9a061fe9e6667b0b811f8087b",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "6f4ff116841f16e304a27f11c4773ed957bbca1216fbf6ecccf8b6e30a8927e4",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "fd5fcafc51efe08f78f6d4d3799e37f67dfb94a67afff673de465ea7e59e32db",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "e01382ee87011a05773eb907bf3ba273f54d7c2698a46c34606705a46c5ea8df",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "e7113dc21b71c0c8b76b9da3091c2d782bf87f6c3e475a8e87f3087b0259469a",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "2baecba9b81ce6924bca51e15af2365e68cda91d76c53972af7a08c2a8b2e2aa",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "1b27f25add217eee236a7fa2ea4078e9d69666c333d795d7307a7db304231df9",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "dc9bccaaed9cc4995e147a7faa9dcd5496204c1b94c8b3f922e5cc235e796c5f",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "039b81dcd65f13a27a44d687eda16794554a0b4092bd21ea1d4a644e46a3556b",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "7c21dcbc1cb7776aab916e877c1942d78e7c9665e8bd0cc84cb34ea637887d47",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "6f64f2da1ec85ccaed5bee753ff137f1122e24a78e7b77d43a8583f9aa1b42d0",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "74dfd7ae8b12075c4897c3ef00eb0f3d057c44f98ef64b696d0925ac0296ff4c",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "8c05be6741c99ef558df9697187b20437121ab130ea4bcc4d008ebb9e4139ea8",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "361236f11b6f7921833c9e220f3388d9d6094b9d88b4a83a6af2780fe684b776",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "bdd93897d648ff7d5036683c88e4cfa0ca9431df40b116114a2f52475223335e",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "3b1aedc7e9333de8adfc9e1fb84eb9206d2a657f0a7194d7e01d4e2971615f5c",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "061738391171f092b007b600efea3034f589721136efea40ab15606eb8f700c7",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "5359c663ee240feb2503a23cfe77069d3f3139706854769850fb47af6599cd0d",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "0ac08424372c6787430992e798a208e5550c51a36df4dc7899add7888e68d217",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "d5c3c1fc28c237e307bf118777104933fad957cc0fda7f3db62a7ecb74995d57",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "11015fbf3639b9459c10a1e62b853fb4a59f8b69521d00c8a524fc0ed46b303d",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "d09c965df7f6af9fd7326762ccd193e91caf644ee4d536061699d761c2b105b1",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "6faf15acd7a7eb41acecb02e1d898bacdd77216afa34221feae0f7c43c8d5ad0",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "944508994a1fe40a0416b9cb462640db3dcec5993ff1579e98a8d4597c7f83f6",
+      "before": "fp",
+      "reason": "Typed component in JSX",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "0ad42001e8e2482978724a96f83014a3d82016317efa7f18624559a4d3b30602",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "2db0845f30261a1f354059e0559820c2f96f25966223d703680f89364799ea94",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "374dec1cf7d06767936c01afc588f0e13228c6b54488a1715c4f92a29c9ccb8c",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "5001c83beb2af6cd586e20f5fcf9170034211c271f3c4c3dee9cc272ca06ec65",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "d50a9b18ec35bf1400562a07ae6407cebc5258a2c52d9be24065d85c47269102",
+      "before": "fp",
+      "reason": "Astro dialect",
+      "outcome": "unsupported",
+      "format": "astro",
+      "syntax": []
+    },
+    {
+      "id": "63029d4e86a28b043293a00e40dcdd378015db761078e52728af5ca238dfd699",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "7778658b0601bc51c6f7f464b58427280bee69bba4868c217a5cd1ff331e3e0a",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "322c68bd62a03aa472fb52dbc3ea199ac09916a9f7e4d35b2e21063d52d4cd8a",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "e838e290f1d2e6639fe1c5ed9e79671c5c5d7e10510bff85bf0d9b3ec5824443",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "98320cd083443dd7fcdbfec65272aa528424ec0b6d88cd7e06cf2e10228c4c5f",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "0db7fd84878146905b2bec1ef4277739019aff183ad6c370899c8470efecbde7",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "27ea2db19d8dfc5df73e664edf611d21fa5acbf9c63368356e5d13c692570058",
+      "before": "tn",
+      "outcome": "unsupported",
+      "format": "mdx",
+      "syntax": []
+    },
+    {
+      "id": "70a2ae765f0dd25c3bc320714aba7993158a994ba5099aa10b8ab4e34e219322",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "bf1ec31bfbc8ee871044f317c598571760193d482c3d07fc4e2a32b6d13a2e72",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "efaa74655cc728d6c8f5006db470b8add0169036fbe1dff691b17e1944a320c2",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "0e5d2533b0198c8496b17d5c47f61e01cbce629871af8aad84795706b5971571",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "7e9414d41b0218bc0b5cc3ef2e7d41c0cf69778147e74c36c6759677085e10b3",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "4a0a4616a4f65c922e110abf76869fbc372d1ff4aa67d0b938f58b5b8da0b053",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "4389a4c14f320caf3907f724c6f2a149001b82028281a73efe958d6cc265b4e2",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "7d5f2e8b9fc536ae5c261c65cc8b9501942ceacebc5a08d753942ab7ae38c667",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "edb51702d412d4de9d8be54ca168b527fe8ba9c667172914f2debd3c98b3fe67",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "f172a4fcfd8faa243ceec22aa702b43d0e5d2b95266f285df7a38fca3f8c25f6",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "f6f392305e9997def0edecdb3aeaca3da8a91f8e6f1d0c6b8eeccd4fdcb2f37f",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "4658df1a547aa19d2ded04ee1e53680c7d71752212608ace61379a7e65e5f9dc",
+      "before": "fp",
+      "reason": "Astro dialect",
+      "outcome": "unsupported",
+      "format": "astro",
+      "syntax": []
+    },
+    {
+      "id": "bd3ab443ea300cd994173f7ff78a5df78774b15cc6a1508613d3cd739b3b2603",
+      "before": "tp",
+      "outcome": "unsupported",
+      "format": "astro",
+      "syntax": []
+    },
+    {
+      "id": "2eb17b31234906fb25a6aa2c4580a1e859ff9fc70ff26c0221264abce8a477a2",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "fa64669dfda3ecea540b04e8126c673bd28fe4b265204fa4d6b9dcbedd7e8fa3",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "cb62f8b4b2f9fb2e2e209a6f38780e8147182371786bf7d8d6e69aeaad711f21",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "21c33a90f8cafeeb415352bbde9011da194b6f708c557a3316b013ebf64b4ab2",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "71914f7506bbbc13329147018f251a4c2bfca1f77104c8d1b1d32430b015b210",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "7fefcb8033bcda7eb136c415a1247caa0989f131004c060a76c26df516541d1a",
+      "before": "fp",
+      "reason": "Typed component in JSX",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "507c759b625617114fa31fdc9f0a5da5cba5e3534fd9b07e6c0e3e983534ec87",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "02bda527712b7332302fa79c237329c4fcb6544ab236c687d8aa9b535893f1d9",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "073f29a6455bfbecb26f028cf263de257b5c09b16e76246511cac54c35a00070",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "e902fa4a12b27a95d088318816e4305ef665be10da022f97e8462bfc175e3739",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "9a1c86a1d1e1dfa8be913b38d62cfe2944da55457f73c0115b9d20cec67963a3",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "3b409485aa0f47a2ea24037d41eacbb800243a8ad72514ccc7b57e7a45455c83",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "7c72c25ede5da0425811165b08b941765587e8db9b4a5c5af3a80fb0f6add848",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "3e9a738d1dd5d5a38b14ed9176a5a5f792af7bcdafefb00a6864b0126ce3b7f3",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "32fd7acd267ac9a4a5302e2d334bcb3a58fc492e9ded3206faef3b87a90829de",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "154fad0f93a066b875e7e9f636568553f5d810f6a214d9162fd69df77cfdbaf6",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "84b12b9baeb70f743d20757d8198268f0829ba511ce1a0c9e7c8494909ddfd38",
+      "before": "fp",
+      "reason": "JSX fragment, trivia or member access",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "5478270c537b59ad991ffdade3bec6c122883597ec8941e467db67a3ad957f9a",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "14e6a1f465f1da36965cbf5bfd50f6997d6ea937c9e63e784ff10766973ff144",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "a0f9a7fefa2d2ff825037ec8b2dcc25337086acb49a865a443a4c818fac89576",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "64db846e318e89b3b7432dd0381a3f9326fade42f625578f68bff71f1a7c3e71",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "e318b96086201796eae012674a38125bc5746509d0bca07870debf2c5ca38e32",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "cf1c33dc64a8de209e60e4c329141a457c39d5b02e4af1f46a690bd37b65363e",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "a909b2c3a3cd5f1505ff9cbcc97f9d374eada696026f298bd4d55709efed07d9",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "0445d6f5e0ad599c6ac934d2affdf00eccc4f8a5c2874b89ea31d0ebb8c7b2fb",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "a423f7ec7e4193ee7f97262b1dca14ec5553bb7368542c09aa1db9c2da1c79ec",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "fb1d96af911c4ff3172676cb2d4e98f4f1c46382679d3337b5275b75f494d0bc",
+      "before": "tp",
+      "outcome": "tp",
+      "format": "tsx",
+      "syntax": [
+        "TS1145",
+        "TS1109",
+        "TS1109"
+      ]
+    },
+    {
+      "id": "20a2b8bc8fd86c4c4f98edc2be01430797384e376b502516cfb743b05e83ab36",
+      "before": "tp",
+      "outcome": "tp",
+      "format": "jsx",
+      "syntax": [
+        "TS1005",
+        "TS1005"
+      ]
+    },
+    {
+      "id": "5169746debe0b35d5014a06e3cf13e14d230a60e8db587f014e30833bd36abf6",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "7fd40a6318e356688d0c4ab57a504922b7394a867b8cf458bc176ed4dcbca994",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "d42b7afe5511caa56aa2ec7873ffbf11a3517fbf6182317bdf42176d0aa79f36",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "18979888ce5785ef573284174a8bc94553f63399c06f55b353ba7819f55dd91f",
+      "before": "tp",
+      "outcome": "tp",
+      "format": "jsx",
+      "syntax": [
+        "TS1005"
+      ]
+    },
+    {
+      "id": "4e12f70dbe68586e57944605c3ddcd0de101cf7f12879ee112b176e5f4fd0904",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "4d764d317d5e792f8ca61e922a1a33f88007d3c23496abcc5f06a377c4f545ef",
+      "before": "fn",
+      "reason": "JSX expression",
+      "outcome": "tp",
+      "format": "jsx",
+      "syntax": [
+        "TS17000"
+      ]
+    },
+    {
+      "id": "04433385ddc5da8a297e41eb79e6cdbc7bfb7a51a0a1f5ef7b0c11f0173094b0",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "b74f8111cd67df4c251341424fd382ba1c3a833fbf8a87932267ba8b7951ee32",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "30850eef6977242bc80600a216832982ab41483e90cfdfbf22c8a11e101cd1cb",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "92a7952c174c5fceeb1621ed7d4e99ea8b012cc768a130cdf64828d231080448",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "e31652774307faaf454933213d71a9a5d40785fec96185ebbb602b98abba835f",
+      "before": "fp",
+      "reason": "Astro dialect",
+      "outcome": "unsupported",
+      "format": "astro",
+      "syntax": []
+    },
+    {
+      "id": "cf1321d4e0b9fd9be6c29e7aefc2b729ba80b53d1505c438c50b6a49f6a6e41b",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "7156c2b6e632ab491654369814526278ed4503bbe2e50b6372ee27f5979cd3fe",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "ad3e32581dd105479bb492e2ae74113b468e45bc45007d3e447d2b1bb638a697",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "2bcd1537341e3c7beeeb368499a2a9b9d2e0d35f65523c17463189568baaaa6a",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "5a8df090aec3f631b3f1a44277cd0c84e6fc9e490212e99ad8ddaeaa19dbe305",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "5ed6d0fa7c148b51e66a1bab3dbf5ea0447587386318da46f756fbe837380a94",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "ea964ead4db04e46d581cfba06e617c7872e81df84fbd29100623e122fbbe113",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "fa5f998b75792e6c5f9395cbcd3f778d4b9a64b689520f657a35aa2dcdd12844",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "af86377d073726826e71b435affc4d7a4da3f1f363659928d2afc52810ea7013",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "a9a425b6324580693f061fa4280cc96a72b71b66a0bae96f27bb56aecfddc5c7",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "d166335266363f6339137dd3bf88723eab408571c3e4e597fdf3e0ca6deac573",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "9e82b8e2b372e3f3f98f515bf9752ab72186cf28c039a4b64525ed402f1bddc2",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "2da8ae49385fbe997904e874163b0ddbc7e9dc4f697cb77a92b86a21829da80a",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "ab9f12125bdceb20e187aa0771718f12f69cd935b31647aa2a82316a1424e749",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "68351576e36b26838b0c93d83e76d40301d1bfc689337834e184d9414d920e15",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "88ef352eb3912abf706f1c7fa27ba0a31704c25a58fedc48ba182051d6176f09",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "d56bd9a41b9d20610fd1b9ede8f514dadafb9fdf970c2f77178eb59754713020",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "223d83eee53ec3d620d512f0057ad6d70b268b743f6244e928c8730f944b2426",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "b115cdf344715521c7da323521dc7f8275eeb076fdf67f83629d27f07d28db60",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "d01b2b6d6bc5b89a9e96637dfa663cdd7a39a66fba4d735b4a931dff52b379f6",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "8c70bfa998fe9cf0bc9563a7437f875fdc419db0c179ca7291a2953c2ab05f94",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "b03fa3303a5190c270c8eeb9a8b6ee64efe3d3eb88c11ede39b412df534a00c4",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "50d99b1178b5df707d7da9f8aa67464a1980c6e40f954edcb53562ec5f468d18",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "89c438dfab76ffc34871e044ad8752a002a7082b3b11c6c189489d5beb6ab662",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "f5147cf4cee7886181e2e64c388478aa9b0bf52583149b73add220ab54bf0e4a",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "f55f4d0bc2ce5453fc6fddbde5592dc466cf0d4e86bda19b2e6b721eeee7cde0",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "666d08d4e6fc281bad934d3158d912399bc85f9c76ca0738ceaf86e3411fc495",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "6f283a9b08b39de2873cb761a5adc0cd72fd240bf99ce39c530cc3907fb741db",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "67984f3201552ca3c4ee90b635de96b8b6f4b5cd2f55bbd913ceeb17f2fe6d9f",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "67cecad0cd7d1fb145987ea6afc36dfcb1bb40ae3b0d46767b76b7548bcbe8f3",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "cd5f8813985d0ad5853a5ac6c67c216e1c02b7f461ff4e9b34d66ee58b016f54",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "10831524a184ac901cb2f1f63a1675bfeb86b99f1f1f2a3d545297cdb8c72cd9",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "79ea1aa85b2fbd793654980edf4d6ddb8e29f87b7b715ab7cc12191f72ac0f99",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "a1eccf12ce5b66e8250e7a624e58a5ee6d74526e62cf8fa9fa23207d83f154f3",
+      "before": "tp",
+      "outcome": "tp",
+      "format": "tsx",
+      "syntax": [
+        "TS1382"
+      ]
+    },
+    {
+      "id": "7a24dedbeb59af15ab008e5c842777ae92f9b743c0ae983f9928c81cc9e7cf43",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "59f993bacd6e74ac44fa554b4c0e1834e7e70202b411ef0609f9aef996443202",
+      "before": "tp",
+      "outcome": "unsupported",
+      "format": "mdx",
+      "syntax": []
+    },
+    {
+      "id": "b38c68a245abff32c1e0580e5d899db383f5a4107f4bf5ffd3944e76fa7d233b",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "066f155bd0c330d1eba47ce638269d4649de081b30eb4b738391ac94be7709b3",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "b647c859e511e9aa15f0231fb46d0257e420549487e2df8c62d09baf308d5b43",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "a5ba64672a51233fe14587aaebb6fa5c336b8373930bdab49cc451896e22859e",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "bf8b3df4a050c00920f2e057d658323bc57ee7db68ee2cb37eba98f4582815ee",
+      "before": "tn",
+      "outcome": "unsupported",
+      "format": "astro",
+      "syntax": []
+    },
+    {
+      "id": "477ca75740836eb854fe6e0cb4cca51ae7a5e11ce3f686dd977d97cd741cc599",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "46cfdb2c9f7c9b4d4e5a6b25ff44dc7fd45a2488b8b4f7ed15c46658a20cec40",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "5b251be482d7056bb903eba8a35075d41274506c318a7da6f1896fd3bbc25c2a",
+      "before": "fp",
+      "reason": "Astro dialect",
+      "outcome": "unsupported",
+      "format": "astro",
+      "syntax": []
+    },
+    {
+      "id": "d48c6a19083f306db97a4475dcf687d3e3b7ac4d940d1a3515821db26cbf8e76",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "030856a892ed92e47ca9bece2ffec9fc7082c7911fc1518bb7b49797a41c7efc",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "777e6afd4cff789a365cb4c4802573592c9f0117052cc9389188bffa207142a1",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "339a43d44102ced646752ea788ba0cc8de38b4ae14fa217cf0c7a85f261db71b",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "1a3bbfa6adde12d85176d17dd1029da7f42b10fb669a8735fe4b081d81ece9d5",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "dbba0a6782f6917e5c46031b9fdb68d2377d70b117e7255f1c71a0c66755ba7b",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "f4434ed17a4a5fdb438eb8df6a0149be8ec63f3a3c3b2ca346009c5e92bcff98",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "d9480749b371b8f28b6a28e5956a145af9b71d6e8074fe4d080777fecff2f210",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "cef872512f5607501f678feb3b95ca3a29bd4c3ecc1f14187bddc6e46ffb6279",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "f37b3fc1a4c2bf27e80cb333b1f5533b33e7bf5098a3242d35c639ad3a07d9c5",
+      "before": "tp",
+      "outcome": "tp",
+      "format": "tsx",
+      "syntax": [
+        "TS1109",
+        "TS1005",
+        "TS1382",
+        "TS1381"
+      ]
+    },
+    {
+      "id": "fb96625dd7a40ce0dcff0df5ee00a5846b6d3656388ed427049232fdfa17c718",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "d5e9b5e391055c240a304420c96497f10ca259bf0a87495c6662a56c64db608d",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "e126539a03cb50487cbf6105e7dd1a0ecf2251c54ada31cfbc80ae265fb16513",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "899c9880cd3cded0c10b366db9eaac29127e7936d4dc7d64b01ca73186d37c0b",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "58323f98646336ebc3b66a30a142b4362fcdee8e054d384043f70ab6a28dab4d",
+      "before": "tp",
+      "outcome": "tp",
+      "format": "tsx",
+      "syntax": [
+        "TS1003",
+        "TS1146",
+        "TS1161"
+      ]
+    },
+    {
+      "id": "920e56266f4cfc07d928927aaeb7646c26f8afc1eb01539935592235e3b7fab9",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "d07b61597123286ae6f677e4539c8365a544636a8daa3d7c3d8fcbad469e42d1",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "e1a5781e0fd71f9292cfb8fe5671461b303d82f4b590f90dda77cf730de2fabb",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "980a4d040555af7d4a82ec7b0423e34aa9cc002aa13f9afa5ce1d0da971ccb32",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "2c00e71457e51a2df1752f438be3f05cecfd5e3f234553a624940a43d03772fc",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "04fd15c4b53ffe659b9883818f4c0aab47f6830d5050c31c8a8cee9ee8f7d13e",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "83e490b6ca4f55b8da7e383af173755a217d937d98458359d83a9652c3d93b4b",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "3386ef633cbd55677e01f7f7520c6c14b76ff8f31a4ccfbc178a18024e1f8931",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "8044119733a1d8207bceb215b54dd46f7889bba28c29a829269c9a002cac2eef",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "8f33126b7320b1393ec195ab05aa680644bee4433a5c97990cb94b8b9ada3244",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "915fa04d156359c83fd78c594dce3769b3a55f018dc2a9faa27e70497c8abb4b",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "211cc9d909355e22654d5f6cf19ede39bd90640e0e5fbb68a8d12d5b20636502",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "b64ce0be27f3dc04897d432ff8d5844edfda14187ae4bd0d0f85e3d53e825b34",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "343559b9991b6527883d62abaf05eb5da79a87508e5636efd8a93c469fbfb232",
+      "before": "fp",
+      "reason": "Astro dialect",
+      "outcome": "unsupported",
+      "format": "astro",
+      "syntax": []
+    },
+    {
+      "id": "dd053f19d72afb0d1a6045a4f4e13b386b9cf7504b513d2dd31138c5c547145d",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "95e62147c4c49ec5acccbaf818148868618652e4beea33d34e11459de2d818de",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "ddad2f937708cbb9fe1804c08a28b5be37d8eea09b01e86175c17b286e78ff6d",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "dfe37a87a8503c8722c4584d51faa8b7de6578fd174c349c7b72717494cf2b7a",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "c1c00027313ddbde24eb94f4164fb9611b3888b0eadcb3dd79771ffba4b7e264",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "c5fc0e4b2229030363cadbd819b5aeb92c24fe75430ce0debd33e24524bb4cac",
+      "before": "fp",
+      "reason": "Astro dialect",
+      "outcome": "unsupported",
+      "format": "astro",
+      "syntax": []
+    },
+    {
+      "id": "e8a57c5777df73816815cde626b0ebfacc2ac034f88c9a87f5bd02fe16d0407d",
+      "before": "tp",
+      "outcome": "tp",
+      "format": "tsx",
+      "syntax": [
+        "TS1003",
+        "TS1382"
+      ]
+    },
+    {
+      "id": "1e2fa091dbfc3c60056c4d9038130e4ac112f64acf38018d2bba043152ece6be",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "496f197edd0f2aed8a9271e9fd8611c27772e99d2d4e8e8f30abf04b43a74c55",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "bfdb40f973487e54043418146e0ff0d368c4a7aa2b7e99f67b930f8a09c3bea1",
+      "before": "fp",
+      "reason": "MDX dialect",
+      "outcome": "unsupported",
+      "format": "mdx",
+      "syntax": []
+    },
+    {
+      "id": "bb1521f1a941060e42bce7693eda3e8641e6bb0d72a6fefee5b9b72993e376b4",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "8c09639493f52d419f239d80214b70e57347fa6b4ea1ed037550310a3f1b9dcc",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "48d917ee90c9b8f5ca4f6d89e5f61647be0fe9ea824c9c5d991ec52bb65ced54",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "17f55fad736d957a9f2919c23ae7e055b667ad45d736b56f4453102350524fcb",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "5633fc8836e2729d7f937f3de98dac6c4a70996a56c3deff8dabfc65a6b5bae4",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "c31aced776e8c4784c10e942f84237c2d139a8f3d092c15a955e2ac54219888f",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "afb8edf2ed562565876490ee99be8609f56300f99cf3f2a23b468d4074e70bbc",
+      "before": "tp",
+      "outcome": "tp",
+      "format": "jsx",
+      "syntax": [
+        "TS1005",
+        "TS1003",
+        "TS1005"
+      ]
+    },
+    {
+      "id": "f6c7421247a2527668750407a2f702880628b2ff177ddd7271f4ddf4288228e1",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "1c8e660b5b143e82d4d00557257aeeee46f646463c88ab5794501f9b1ea02cc9",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "801740f1b732bfe9168765d48db3710db686eb2340a713647ef3fd715b1a19ce",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "438cf47a7140e34ffcc7091066c68fb2cb6f670fb54141170c512c7358f7e285",
+      "before": "tp",
+      "outcome": "unsupported",
+      "format": "astro",
+      "syntax": []
+    },
+    {
+      "id": "223764ddb2d10190f47b0a9665dbb68e10ea029a819ad201c1ee6008a82ac742",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "f3fb3f637a6f4aed2dc31b31e7bd87c8f383c7a3e9cc7c330ffddef257f6164e",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "189d7f916cbe92f69366585e78777aa6ee8256f72f6f287841e35beb50856378",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "93c359005d90ca96214db2501c930dbef700123afb79321634e396fd70800a80",
+      "before": "fn",
+      "reason": "MDX dialect",
+      "outcome": "unsupported",
+      "format": "mdx",
+      "syntax": []
+    },
+    {
+      "id": "4b20fac15cc5ddd583d01fef9da4ac6c27dfe888ed4087f96775abb8dc7ce6b6",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "2d5a1dfa451f768cc2d9a1e3a7a80c349d266c3499eaf49946058fb733992902",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "6367d599e04fcbe0faf36ede8dd8659c7d9bd2c19270aa01ae1ea123b99a0db8",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "fa9fac853b985c7f6453518b7572229486ce058530715acccda5d05010d994e7",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "362e1951fc4c10863bc273b5d6f3c0a8282155709235c1c407b8f3a59decddc1",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "ea21904dd233edb90f0943e95894dd0f6a9731934b00095a71a0e3c247edc913",
+      "before": "fp",
+      "reason": "Astro dialect",
+      "outcome": "unsupported",
+      "format": "astro",
+      "syntax": []
+    },
+    {
+      "id": "a55cbbbbe4d50056343c2845fd385746eadc9b81d2d60b58e963c9ac4214dfed",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "1de9adc1274c2ba575fb8927433b148d52cb4085316d07396b09d721061a5489",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "c5d2e6e97c7491916e9fc99c89f56f4392128c6ac994900de23fd8e1e2fef290",
+      "before": "fn",
+      "reason": "JSX expression",
+      "outcome": "tp",
+      "format": "jsx",
+      "syntax": [
+        "TS18007"
+      ]
+    },
+    {
+      "id": "9510c1b2c5e2112c4aced39a8c3d86c24cf485136899a2f34f6d8818bcb2512e",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "e0dfc08ed604931a29d5e840051f1c92d0fec8d4031cc643ca581f803e426df2",
+      "before": "tp",
+      "outcome": "tp",
+      "format": "jsx",
+      "syntax": [
+        "TS8004",
+        "TS1005",
+        "TS1109",
+        "TS1109"
+      ]
+    },
+    {
+      "id": "a9d56d0a63b8a8aaf6bbb5e279906e6c8a2e74de1af0a4f38c511bee8b593b46",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "88cf7b19b93e4d665bc4ae69387bf2e9fe8cf2cf4e25ea7e028f65045b5e931e",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "6a9eda0270f5c314395981098fca5bbbf3838dabe810690a053a25c45f801530",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "e75c816fdbcfc9666bae1ad021e027cdbed9e3d3bc2ea7a7a2744f61f6c520da",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "fe6dd15e338803c53a2e194b65aadc99d5afda79cc767980f5cdbd8c8a94c001",
+      "before": "fp",
+      "reason": "Generic component",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "6a4b8b7b84fb693499ff2d1678ad0ec953a10868ee727404a31104cd056d4941",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "8e0d55925111a26b36fb0c4caf4a413c8a954d358f490c76a5647a80514f52a9",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "1ee3c81ab812806a83056d18ad48fa6c0797a1ad6ea0445b58e7e71f9f2a965c",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "a93d7ff4fb6e6b0ccd3c4e6927bd8316828dae60df9f28a874da427441e76ddb",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "10edde00f8878b2bb630ba59116ff7a48d0b96557fedc1b8bbf70e0b946d9c19",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "336e053b3c3e17aa226293a5a055038f24b607df1af4186e470f1923c317ed49",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "0106d516578c86ea17243360bbf670d8009e2e281782c735a51972ad51cc713f",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "3ceb47bd5a842d240dc401f13414e929154ee82d84014e35d0e87297acdc3ac2",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "717524dafa23e3989e49217d53dfcd53c03622173f3d1f7cd3ee6d830315c8d7",
+      "before": "tp",
+      "outcome": "tp",
+      "format": "jsx",
+      "syntax": [
+        "TS1145"
+      ]
+    },
+    {
+      "id": "1af7e5b4220594e58954e1437e06766cc10b6f67091d99bb5055ec0fd16b9a9f",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "e411f7eb225aa40d270e4f319314a85d0d38e87e39ecc4421433827ddd65977a",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "63799542d59c6f9c2486e32b51cab72d3a5211caa996e373562fcfd2cefac0e6",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "fee5754b0016f0ba844dd00cfab99ba7c8c1b33bcfbb4cbb447141bf60ad7f53",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "478777181607f2f572707be8c34fbd9abe3dd40c43b1f19c630d4008f987c916",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "9352385076e01cacda2e86eddd53d9f94444200d8fbf65a2d7fb13bf252b4523",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "61b33d9ec2b35c5316125a0308f80a0f4f5ae5903a4e7f87d77fba126cfdf23e",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "24295a9c545a402da4f2cc833dae7b4f3b80182f7f803516d580ca07c0642b64",
+      "before": "fp",
+      "reason": "MDX dialect",
+      "outcome": "unsupported",
+      "format": "mdx",
+      "syntax": []
+    },
+    {
+      "id": "dba76ad0aa3a102682c6b73bb5fc1955eb63d33d0c9cafa4a75aa5c7afb74c7a",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "a91d783b3ab39c9a97a87790cb66ed3f99c10754358af1a180ae07db4e02c798",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "2574815580196b6a5fbe3fe939fb728b0e6663f622317da7eb116b2eb284524e",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "be07b68954282c84b9cf139d375ec8386abe76f736f57c59194ce3c899d93c69",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "4a3f6c38f87a746e3a07d7bd22c3d11a4b5be40354563e37463f597994e67c21",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "3ece16a7f1575e75a294cd968a0a6e28b2053ccbb335ef0f77a6fc701a3d56b8",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "1829331dea1deda21c69c07b06dd7e726c3025d270968bbbc69f11af6f319fa5",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "4744b8fc57aae944cc8b70963d1a1f642d361146bb67f2957fbbaa125a7cc023",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "9c6014519993f163822501e9d9e3463ec19b1203635ff4a028bad26be9e9c034",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "07335cd5db68a07b6e58e215d70704aabe2c8f2b58b950876f0d9dc5b54afd90",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "9d9ba215c6fbed2558ba765f4c20a2e180f33a8dbea736c41f173a0edbf10da7",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "b3a829206f9f345f15e1a8729efa2ef437fa5714f1f2c83a587052cf42a25d58",
+      "before": "fp",
+      "reason": "Typed component in JSX",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "8576905f0f55a0f36bd006138b90bdf52f245d14f2e3f09bb7ed1021730ecf6c",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "fd2565b64ca317ebf196caed10120ee8de6fc0b469e77ce7defdc20fb66d3273",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "5dc3d22976918f8950456451a86759d35eb0c78225284f7ce270222c0860e002",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "78d0dcd09b93301c444cb14e534d6af7c89e7cacf4939b660067cfd595a6893d",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "48070fc306167709345956f6d51e96087a11a28adeb019941442db0bc7ca68be",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "acea715fdb34f21195af033648b15d2095b486594a493c1f529fd7f4b8095944",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "1c5caad8bbdc05f493e40bbcda949d154b9c0dcda90662291f32c7567c7a2468",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "59a5494114809002bbb17cc88667283038082797b7731971dd92a997e9229eac",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "c59c9d64b8837f2dc898dcf950265c4ee6dab312707df3ce9707c61e1e757f9d",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "6e5cead265e22c696a210e2f8307a5702f730edebef1da43f7e31972779a91d4",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "d4743f234d3659e3407e6928803d1a67475574154113ceaed4d9fe92d176f811",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "d6aa9f7a2920aca0905e48f6ebfa77ec503b0f08edd0a3505cd913f65a75ea0f",
+      "before": "fp",
+      "reason": "Astro dialect",
+      "outcome": "unsupported",
+      "format": "astro",
+      "syntax": []
+    },
+    {
+      "id": "64dece806d9ec1cd51006abddd4e232e5da4c9cb1d2a05e1558862435eba91ed",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "660dff28d85ac24ad930ac1240a088007efa3ac382c774bf5f8c4360580554c3",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "01373cb8f38f2323100eabcfc3cb28e7d1f378267343e23b4a38e1a8ace86b08",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "5c6f4eb74731efe129e2b1c1f031bf1425dd139af93d3586f330ae23aca3e7ab",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "ea3c7f15c7a5292c67c0d667f7560d77bb6c46438b51367090e238780af8e7cf",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "c65134c6bae79ba04d25e6609c472dc7df8b880318e5bc3f5092ce2e6ddec120",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "b067f799143c38ce5b4943b5436f862ff2d94fed61972ebe52c663a9c9ed6341",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "5be375e34960cb903e13156f7c014a752851cf299108c4aef61c68121c65c5e4",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "06aaed7c18e84aa745012b78b22289b360a06b9f31f9df385200814101d79789",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "335f5d0d5102fe8af4565cdd0e08151a854ef8404920cb08a05e1d649b349c5c",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "bc54581506958d8ddd747a3b2dbb00478743dd78c021653f56ea4773b64aa7c0",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "96e987c0e88abf62a31fe3a7b210a7f563277eb85cdf6bd90fd0cc0235323e16",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "fd472c875fe7d3abdf3a6ef4ebb88817927adc52b6f4a57461500edeee9cc77f",
+      "before": "tp",
+      "outcome": "tp",
+      "format": "jsx",
+      "syntax": [
+        "TS1005"
+      ]
+    },
+    {
+      "id": "b6e1867f85f291ea178e90dd53488cbe9d5e64f6d8c38d715ca0f148f4f8b5c2",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "c05a275ed1a00baeb5ada0f485f671df5f3e69633250c0c108dab4374d913e17",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "867147a4a3de08de54f6ecbc0e518f7b34bff3e902ec7f14d1ff6d5819d8c7eb",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "7e96ce2d85e2454fd053bf3ab0200cb8d4032a66c8c4eceffcc51400fe8d9a9e",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "61cfbf64eeb67395db0beffd785cc1a67f9819e5e11ea1f5e128c31c7a83e3d7",
+      "before": "tp",
+      "outcome": "tp",
+      "format": "jsx",
+      "syntax": [
+        "TS1002"
+      ]
+    },
+    {
+      "id": "fc9be26caae92a8bbe32b483d1467659bca4efba3657cb957af2cac9626cb9f7",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "59c4f348793b3069c3d2a9e82f56edaa3a950d253557024fd22cfbc35c8c1166",
+      "before": "tp",
+      "outcome": "tp",
+      "format": "jsx",
+      "syntax": [
+        "TS1003"
+      ]
+    },
+    {
+      "id": "b4abbfe0420379f6e8a0ab7d3d4e0a9f699b5f3397a87cac6eab9230800eb3d5",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "67b2c689f8d4b0a4833e834662492cd6e94ac264b8901cbf03ea2c98381b59f5",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "cc504afda265a20dfa6a3b32fdd04fd3d4e542bccca902b36d1cf6660d0256b2",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "437f8ffc12b7991f8780f93aff487a3d30498ebaaacf3bdf4eb8a9e17be6f9fd",
+      "before": "tn",
+      "outcome": "unsupported",
+      "format": "mdx",
+      "syntax": []
+    },
+    {
+      "id": "88a2834963715677f277a2b772fb764c52253563f7c51f21c0ac3374d942cc9f",
+      "before": "tp",
+      "outcome": "tp",
+      "format": "jsx",
+      "syntax": [
+        "TS17014",
+        "TS1005"
+      ]
+    },
+    {
+      "id": "4292fb8c9653a72dc84f74ea147d0eeb7600873571107ce6fba9dd156f674036",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "94050bce9e2bf1fb45c9fa46667f6333b1839674a3cfa2fc6f37a31b5212e78c",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "bc4233339b2174b968e4c7cabdf3f47e26b90420c514e65c486b504886b02259",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "9ec8ad769f6885f394436846099a48c60c12064d5480d2f314eb7baf6275cbea",
+      "before": "fp",
+      "reason": "Astro dialect",
+      "outcome": "unsupported",
+      "format": "astro",
+      "syntax": []
+    },
+    {
+      "id": "790bb108257dc6ce3773ba94a135c481f651191b6a247da0f5028a6f0d808f9b",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "eb5c2032e53847d87fa8b31ab701b17ffda4f1534bdbb74ccc215df31b40bfea",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "475a589045b561374ceb4d67c61acb2e09262e4ef8dfef35e058130ad3d11526",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "f0617fbd0a1aab8813c1bf946246619705456e804cb1a8fc6f8ac292209fe55b",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "2944161dfa6643f1790f90f5a57f5fda8d8b1139904f3a8b8d91839acab62e10",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "7234caddd3d84786228040ff6061b1f54503dc992d680541cb7539ff11425a3f",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "88ffad6b82752f5fec1fd8bf83c1cac01d1287e795430420eebcca646eef92e6",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "0a8c63d702250c3313c7dbf769f77a9a6850e89b93b6d44acf6221a43c3be89a",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "eacfcaa6ef89dfa1ac565940455d4f1befc47e1329d943777c7a9f84ae8fa6f5",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "c4a3cc8fc53c8bcfa0b656e5220402b2767f166bba290b7b5aec335769a32bd2",
+      "before": "fp",
+      "reason": "MDX dialect",
+      "outcome": "unsupported",
+      "format": "mdx",
+      "syntax": []
+    },
+    {
+      "id": "99dc876946ad576d6fd9bf48fbb0b27b491f16a8eeed6185aaaabb8b2c0cb76c",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "9a1536d7637472897c1b37017ce6e021d40926589a13f43dbfa7a321845ae316",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "7eb348c49e9a54bb9fba4e097c19e99715b1ef13b717fdf2e60e11403c8a346a",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "9e7750b555d7ee3b7f37c51bdf5dac7e203cd7f5cacdc98797b4b2d65593adc8",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "4ddccf1a8fcc0cb5cde522473d1e6d7c844669d53ab8ff86600edced3856b335",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "e66a744cffbe6c76ebb515fddadce46b420c88bb92580b7eac17c8e6cdd3ba20",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "3a50effe900807d7e29cd574684c3cfa2788890ac83ebf760e02c54219d3e882",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "ad3e200fa04d953afeb954f59533db4b49566849d7f46f490df04fadfb5afdf2",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "b23c5fcaa8329e3db3cc6cf03ef8473041b59a28080873af917fa39c9c0bdbeb",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "da0cb579a871c3b986f7bdae3a84ec1714abfa738bda57e3956f5b8151ef12de",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "127e8e2793c9005a50d02166067bc111cde398bb1616f5250586c58bc2262313",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "761fded4e899d67a61775f0547c14343279674e30577bebf35f17e587721ed07",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "87b51bf936a8d2a2049c4e65a409709872f87353d080aab4f8c89cb0716f515e",
+      "before": "fp",
+      "reason": "Astro dialect",
+      "outcome": "unsupported",
+      "format": "astro",
+      "syntax": []
+    },
+    {
+      "id": "c51b6d6b33fc7f1fbb2a3d42897a66c71372740c67885bfabbf1bf1a887335ef",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "69278cf827f8431e2823df1f49866c2adc961788c831c840fa474ead92d01aef",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "c8c3f0e0dc8af04ca5bc2d969662c2425e29c0c484a789041328bd64c5895c0d",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "61c80d5024f998e340a72fc9d50d04af2f0f24c6bb5aadbb31e2f4c654f9a5a8",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "86b81af7a7cb94f12850af49d8a3abe8cdbfe2608ab71332b2d847a651b216fd",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "3df86a8103b0b194de1440915c5b0baf4b2b9e0b06b0bf621bf7a19c98882f8c",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "b7ff1f9a067eee245421a311c3849d5f8f5cb48dd94c6041be9b815552f810b2",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "409d9581353fa18caac7c2cefe15c8c319dd1b416ef4b52a19747414bbbd9451",
+      "before": "tn",
+      "outcome": "unsupported",
+      "format": "astro",
+      "syntax": []
+    },
+    {
+      "id": "62d715d61fac5091fd9ccaae78d3783107175b31006609b7b26791da2765e1be",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "d49da5028dd8c11a5dd10b7cf6abd35afd2f741ff212bc4eb9dbe0ec698b310a",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "a09f1210f15d3a49d20ad471b9266aec3f1c757f70c58d2780fc3dd1990df252",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "a5d8903ca55ec96a40400ea14f83425c6f066db9de1d96ab883f6c03faa77a2d",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "c9b7668461a69d0297830232ed1834a9034724b6a48368f0e6b9e197c5d5abd5",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "558124d6f80db53afd5eda8736aeffbb7a4e1c1e15693a6d7d8ebad75b86e637",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "8c37975535d5c0221e6e469794458dca2eb555be73e9a30f50d8aa9c6981c9b5",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "8d2e4794ba41970cf2206a1d8dd03f354a989bb8107f557942c0bc58baf3863b",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "67fd6eff6afa9444d6efc45eb59c2e89bcbc880470e400d7e860db556afbc498",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "f6f73f5822e47da70705d758aa35ce97f96f9a3a239c23fff503eb9337095b13",
+      "before": "fp",
+      "reason": "MDX dialect",
+      "outcome": "unsupported",
+      "format": "mdx",
+      "syntax": []
+    },
+    {
+      "id": "91e8a733875d242262e4037a0c5331e8d4833f61f1ac38227ebd3aea00dc3379",
+      "before": "fn",
+      "reason": "Astro dialect",
+      "outcome": "unsupported",
+      "format": "astro",
+      "syntax": []
+    },
+    {
+      "id": "d814db5fddb37bf275d0445aa7dd582f3b44d48a8f2d1eb910953a4831ffd327",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "5a6ea048c27220c68bff318bc915fae4f9d4eb59560234ffcb78e2a5fee8389e",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "a9c0afd7715e6211761d7613f502f24e74c1a9ba6c2b3320519759cc2bc1710b",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "189c7d2c3ba9446c09658f12803669d68d1aa77f0f2078af5155679d570d4650",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "8702b3ec56bac9bd4e6804b029d7d1cc50fbcafc098068157631e88dc1eb361a",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "6ce4163349da092ca03cae12af5c5791f31e740b16a64b4602b798c197c88b70",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "ba9763ca617188adb9dc532417ce0b94890e39120900642061cc8ba495af5751",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "ec9cfb33679b90175eb1936600a6f1907740ca5e2fbf5be6d2d1896767ac36e7",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "tsx",
+      "syntax": []
+    },
+    {
+      "id": "c25860c76fc4522fdc8d77473ad5b55b1d8ead99fb343cd34141ef8c040df6f3",
+      "before": "fp",
+      "reason": "Typed component in JSX",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "e986eb900bce28473b5cae8a06ed329e569a1be58b95eaba90fc07b49505ac00",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "16520ff4109aef1eae0268b3220a982824c8dbfa2fe562371da1c114d129e281",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "e8cdb4562723ab1a42650fd35f0d15382c96deffe405c716049a60f7b183612f",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "7d99470e536b67683ff335866615a0b8dfafcdb399c4390f0d4ffb760187ee3e",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "2c16b19feffbf4a32bd3d0f993341dc8e6d3de1456f06b1e512f71e12f00da28",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "78b6f28f223858d912887c841f60a69d38004696e2e64e264408c28e268528bd",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "430f8b5b793fc6b3490ca375a55fba21f7b226c271c7f7ef1c96723496f20062",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "4f3c2bf09b5957e441399e28bf9ea2175ebe24bfd9279480fe91533c9773c9dc",
+      "before": "tp",
+      "outcome": "tp",
+      "format": "tsx",
+      "syntax": [
+        "TS17008",
+        "TS1005"
+      ]
+    },
+    {
+      "id": "57656aed8fcf119153743258e470ccb056dd5a6d738601796574fd94a23a3a3c",
+      "before": "fp",
+      "reason": "Astro dialect",
+      "outcome": "unsupported",
+      "format": "astro",
+      "syntax": []
+    },
+    {
+      "id": "f678aa644eeba5d5f345a820795b622da5fb1df7c6d6c62891f8c2366848ab83",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "837de8402ecdc0903e6248713043058eaccb7b19c3316b8b0bb9aa36c0190527",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "f245b6b27929982fbbc474fc4f05d7b07f12ed9e47ce6752434f2256fce456ed",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "30901901b663e88150892b5c8443805bdb527d94bef64780b37d5197e20fde9d",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "12e91f8d74b0e150086b2808daa03c16f3f1ff06e4e25e7a78bdc5020fcbb946",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "40beccaaa99b113dba14faaf9583c356ea2baa9dde5804cd8771f713c8ff1b91",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "f3ee62334ff8dfbd51bdc26b70774184a6dff8b46102455519168cc6a80c3b3b",
+      "before": "fn",
+      "reason": "JSX expression",
+      "outcome": "tp",
+      "format": "jsx",
+      "syntax": [
+        "TS2337",
+        "TS17013"
+      ]
+    },
+    {
+      "id": "22e4f0c754ce76c31b4dd6e3304df46b61b9eadc1ce2611ab917c4b93ad5bff9",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "2ce48583c81916276a2f26bda622b9da52ca2a2fb44c76cda70be5b825b004d4",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "c82b9aad7030f603b52b84dd85affc2d9ea11ac694e47de7b04d599a71115fe3",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "13aaf1f831e0356dded07cb3a4d2586a15911017ea86217af2e861118bd6e047",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "617467513568e9f84a717d32673fca448847e36eb925420daeabd6c233a2bd7f",
+      "before": "fn",
+      "reason": "Generic arrow binding",
+      "outcome": "tp",
+      "format": "tsx",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "6daf2bc28ba37ab16b4601744432122ffe4fdccf41bdaa207e3671f69a135051",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "06ce8c83e9dcb5a6c6d2dad9bcd3fb6ce4172ab390940e0d99a801ae80f12d32",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "8d2261960a78b1791a176fbfe780360b4a98a7f4d0695a646bf322d5b08c253b",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "fb8f5c30732f6353b0e38c8474c7ed91efbfb51b4ef35f75b44ce907af6f8c2f",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "cc8f7c424a26c7773cdd994c113e6b80f9c3cc570e0fc6eac3d67a8bee42420b",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "c0bb58f39a589dc83289b658b38f098aab5cca57e1c4704e128dd2641a5777a9",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "6929c78606d8e358c43f0ddc6c5f6133271123102db3caec571ad95f097f533c",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "213769574649f5e0e901db2b51e39067461858e55d825a35cee8b935e1591ecb",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "b4aebb83093d03b5899d32cbf5105940cb6f1a77db506c47e7e25f8c7980dc39",
+      "before": "tn",
+      "outcome": "tn",
+      "format": "jsx",
+      "syntax": []
+    },
+    {
+      "id": "7fcf4eb59a65af2ec9cee3a3d086e0f8a3a5f9fbde21ed53adacaed8eabeb1b7",
+      "before": "tp",
+      "outcome": "unsupported",
+      "format": "astro",
+      "syntax": []
+    }
+  ]
+}

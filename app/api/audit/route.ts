@@ -1,6 +1,8 @@
+import {frameworkFormat} from "@/lib/source-format";
+import {AnalysisError,isolated} from "@/lib/isolated";
+import {maxFiles,maxProjectBytes,maxRequestBytes} from "@/lib/projectLimits";
 import { NextResponse } from "next/server";
-import { verify,verifyProject } from "@/lib/analysis/engine";
-import { grade } from "@/lib/analysis/score";
+import { rating } from "@/lib/analysis/score";
 import { redact, validFile } from "@/lib/privacy";
 import OpenAI from "openai";
 import type {
@@ -16,9 +18,6 @@ const categories: AuditIssue["category"][] = [
   "Hallucination", "Over-Engineering", "Security", "Dead Code", "Error Handling", "Performance",
 ];
 
-function clamp(value: number) {
-  return Math.min(100, Math.max(0, Math.round(value)));
-}
 
 const systemPrompt = [
   'Act as a Principal Staff Engineer auditing submitted code for "AI Slop".',
@@ -27,10 +26,7 @@ const systemPrompt = [
   "missing error boundaries, security risks, performance issues and non-idiomatic patterns.",
   "Report only findings supported by the snippet. Never repeat secret values. Preserve intended behavior.",
   "Return exactly one JSON object without Markdown, matching this AuditResult schema:",
-  "slopScore: integer 0-100 (0 = pure craft, 100 = pure slop).",
-  "craftGrade: S for 0-15, A for 16-30, B for 31-50, C for 51-75, D for 76-100.",
   "verdictTitle: concise string. summary: actionable string.",
-  "metrics: object with readability, security, maintainability, idiomaticCraft as integers 0-100 (higher is better).",
   "issues: array of objects, highest severity first, empty if no issues.",
   "Each issue requires a unique string id, severity (" + severities.join(" | ") + "),",
   "category (" + categories.join(" | ") + "), lineHint, title, explanation and fixSuggestion.",
@@ -45,11 +41,6 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 function requiredText(value: unknown): string {
   if (typeof value !== "string" || !value.trim()) throw new Error("Invalid audit text");
   return value.trim();
-}
-
-function readScore(value: unknown): number {
-  if (typeof value !== "number" || !Number.isFinite(value)) throw new Error("Invalid score");
-  return clamp(value);
 }
 
 function readIssue(value: unknown): AuditIssue {
@@ -71,24 +62,14 @@ function readIssue(value: unknown): AuditIssue {
 
 function parseAudit(content: string | null): AuditResult {
   const result: unknown = JSON.parse(requiredText(content));
-  if (!isRecord(result) || !isRecord(result.metrics) || !Array.isArray(result.issues)) {
+  if (!isRecord(result) || !Array.isArray(result.issues)) {
     throw new Error("Invalid audit result");
   }
 
-  const slopScore = readScore(result.slopScore);
-  const { metrics } = result;
   return {
-    slopScore,
-    craftGrade: grade(slopScore),
+    ...rating(result.issues.map(readIssue)),
     verdictTitle: requiredText(result.verdictTitle),
     summary: requiredText(result.summary),
-    metrics: {
-      readability: readScore(metrics.readability),
-      security: readScore(metrics.security),
-      maintainability: readScore(metrics.maintainability),
-      idiomaticCraft: readScore(metrics.idiomaticCraft),
-    },
-    issues: result.issues.map(readIssue),
     refactoredCode: requiredText(result.refactoredCode)
       .replace(/^```[\w+-]*\r?\n([\s\S]*?)\r?\n```$/, "$1"),
   };
@@ -101,7 +82,8 @@ function errorResponse(error: string, status: number) {
 // Shared per-process budget avoids trusting client IP headers or storing visitor identifiers.
 let tokens=24, lastRefill=Date.now(), active=0;
 export async function POST(req: Request) {
-  if(process.env.NEXT_PUBLIC_STATIC_ONLY!=="1")return audit(req);
+  if(req.signal.aborted)return errorResponse("Request cancelled.",499);
+  if(process.env.NEXT_PUBLIC_STATIC_ONLY==="1"){
   const origin=req.headers.get("origin");
   const host=req.headers.get("host")??"";
   const local=/^(?:127\.0\.0\.1|localhost|\[::1\])(?::\d+)?$/.test(host);
@@ -110,6 +92,7 @@ export async function POST(req: Request) {
     return errorResponse("Use the demo from its own site.",403);
   if(req.headers.get("content-type")?.split(";")[0].trim().toLowerCase()!=="application/json")
     return errorResponse("Send application/json.",415);
+  }
   const now=Date.now();
   tokens=Math.min(24,tokens+Math.max(0,now-lastRefill)/2000);
   lastRefill=now;
@@ -124,16 +107,24 @@ async function audit(req: Request) {
   try {
     const reader=req.body?.getReader();
     if(!reader)return errorResponse("Missing request body",400);
-    const decoder=new TextDecoder();
+    const decoder=new TextDecoder("utf-8",{fatal:true});
+    const stop=()=>{void reader.cancel().catch(()=>{});};
+    let expired=false;
+    const deadline=setTimeout(()=>{expired=true;stop()},10000);
+    req.signal.addEventListener("abort",stop,{once:true});
+    try {
     let raw="",bytes=0;
     while(true){
       const {done,value}=await reader.read();
       if(done)break;
       bytes+=value.length;
-      if(bytes>160000){await reader.cancel();return errorResponse("Request too large",413)}
+      if(bytes>maxRequestBytes){await reader.cancel();return errorResponse("Request too large",413)}
       raw+=decoder.decode(value,{stream:true});
     }
+    if(req.signal.aborted)return errorResponse("Cancelled",499);
+    if(expired)return errorResponse("Request timed out.",408);
     body=JSON.parse(raw+decoder.decode());
+    } finally {clearTimeout(deadline);req.signal.removeEventListener("abort",stop)}
   } catch {
     return errorResponse("Please send a valid JSON request.", 400);
   }
@@ -161,12 +152,20 @@ async function audit(req: Request) {
   const retry=body.retry;
   if(retry!==undefined&&(!Number.isInteger(retry)||typeof retry!=="number"||retry<1||retry>3||mode!=="ai"||body.candidate!==undefined))
     return errorResponse("AI retry must be attempt 1, 2 or 3.",400);
+  if(typeof file==="string"&&isRecord(project)){
+    for(const name of [file,...Object.keys(project)]){
+      const framework=frameworkFormat(name);
+      if(framework)return errorResponse(framework+" syntax is unsupported.",415);
+    }
+  }
   const candidate=body.candidate;
   if(typeof file!=="string"||!validFile(file)||!isRecord(project)||
     (candidate!==undefined&&(typeof candidate!=="string"||!candidate.trim())))return errorResponse("Invalid file or proposal",400);
   const files={...project,[file]:code};
-  if(Object.keys(files).length>6||Object.entries(files).some(([n,v])=>!validFile(n)||typeof v!=="string"||v.includes("\0")||v.length>20000)||
+  if(Object.keys(files).length>maxFiles||Object.entries(files).some(([n,v])=>!validFile(n)||typeof v!=="string"||v.includes("\0")||v.length>20000)||
     (typeof candidate==="string"&&(candidate.length>24000||candidate.includes("\0"))))return errorResponse("Unsupported source or file limit exceeded",413);
+  if(Object.values(files as Record<string,string>).reduce((n,v)=>n+Buffer.byteLength(v),0)>maxProjectBytes)
+    return errorResponse("Project exceeds the source byte budget.",413);
   const batch=body.batch??false;
   if(typeof batch!=="boolean"||batch&&(mode!=="static"||candidate!==undefined))return errorResponse("Batch review requires static analysis.",400);
   for(const value of [...Object.values(files),candidate]){
@@ -179,9 +178,19 @@ async function audit(req: Request) {
   }
   const expected=file.endsWith(".py")?"python":file.endsWith("x")?"react":file.endsWith(".js")?"javascript":"typescript";
   if(expected!==lang)return errorResponse("Language and file disagree",400);
-  const run=(ai?:AuditResult)=>{
-    try{return NextResponse.json(batch?{reports:verifyProject(files as Record<string,string>,req.signal)}:verify(files as Record<string,string>,file,lang,candidate,ai,mode),{headers:{"Cache-Control":"no-store"}})}
-    catch{return errorResponse("Static checks could not complete. Try a smaller input.",422)}
+  const deadline=AbortSignal.timeout(25000);
+  const signal=AbortSignal.any([req.signal,deadline]);
+  function stopped(err:unknown){
+    if(req.signal.aborted)return errorResponse("Cancelled",499);
+    if(deadline.aborted||err instanceof AnalysisError&&err.reason==="timeout")return errorResponse("Analysis timed out. Try a smaller project.",504);
+    if(err instanceof AnalysisError&&err.reason==="limit")return errorResponse("Analysis output too large. Split the project.",413);
+    return errorResponse("Analysis unavailable. Retry with a smaller input.",503);
+  }
+  const run=async(ai?:AuditResult)=>{
+    try{
+      const result=await isolated({files,file,lang,candidate,batch,mode,ai},signal);
+      return NextResponse.json(result,{headers:{"Cache-Control":"no-store"}});
+    }catch(err){return stopped(err)}
   };
   if(req.signal.aborted)return errorResponse("Cancelled",499);
   if(mode==="static")return run();
@@ -192,7 +201,8 @@ async function audit(req: Request) {
   if(redact(code)!==code||/\[redacted\]/i.test(code))return errorResponse("Possible private data detected. Nothing was sent to AI. Use static analysis or replace sensitive inputs.",422);
   try {
     const openai = new OpenAI({ apiKey: resolvedKey, timeout: 20000, maxRetries: 0 });
-    const diagnostics=retry?verify(files as Record<string,string>,file,lang,code).issues.slice(0,8).map(i=>({rule:i.rule,line:i.line,category:i.category})):undefined;
+    const diagnostics=retry?await isolated({files,file,lang,diagnosticsOnly:true},signal):undefined;
+    if(signal.aborted)return stopped(undefined);
     const completion = await openai.chat.completions.create({
       model: "gpt-4o-mini",
       temperature: 0.2,
@@ -201,7 +211,7 @@ async function audit(req: Request) {
         { role: "system", content: systemPrompt },
         { role: "user", content: JSON.stringify({ language:lang, code,retry,diagnostics }) },
       ],
-    }, {signal:req.signal});
+    }, {signal});
     if(completion.choices[0]?.message.refusal)return errorResponse("Model declined this request. Try Static Analysis.",422);
     const parsedResult = parseAudit(completion.choices[0]?.message.content ?? null);
     if(redact(parsedResult.refactoredCode)!==parsedResult.refactoredCode||/\[(redacted|credential removed)\]/i.test(parsedResult.refactoredCode))return errorResponse("AI returned sensitive or masked content. Draft blocked.",422);
@@ -210,6 +220,7 @@ async function audit(req: Request) {
     return run(parsedResult);
   } catch (error) {
     if(req.signal.aborted)return errorResponse("Cancelled",499);
+    if(deadline.aborted||error instanceof AnalysisError)return stopped(error);
     if(error instanceof OpenAI.APIConnectionTimeoutError)return errorResponse("AI timed out. Try Static Analysis.",504);
     if (error instanceof OpenAI.APIError) {
       if (error.status === 401) {

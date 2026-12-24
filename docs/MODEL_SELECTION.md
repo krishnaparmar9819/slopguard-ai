@@ -33,3 +33,8 @@ Historical sessions | Not Recorded | Not Recorded | Not Recorded | Historical re
 Current analysis and implementation | Codex based on GPT-6, exact variant Not Recorded | Not Recorded | Available coding session, no explicit model switch recorded | Structural rules and compiler reuse | a8a36fc
 Evaluation and release | Same Codex session | Not Recorded | Same implementation context, no external validation claim | Paired data and automation | ae0fee4, eb8656e
 Optional API | Live model NOT RUN | Not Recorded | gpt-4o-mini configured for structured drafts | Mock responses only | app/api/audit/route.ts and tests/master.ts
+
+
+## December 2026 engineering review
+
+See [the issue register and replay instructions](../docs/MASTER_REVIEW.md). Preserve the frozen matrix. The 512 correlated internal checks measured 93.33% target-rule F1. Independent validation remains pending. Static review sends source to the server. Avoid sensitive inputs.

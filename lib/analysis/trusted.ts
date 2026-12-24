@@ -5,7 +5,10 @@ import {builtinModules} from "node:module";
 
 // Only package names in this list can cause disk reads. Uploaded paths are
 // resolved against virtual keys, never passed to the server filesystem.
-const packages=["@types/node","@types/react","@types/react-dom","csstype","undici-types","diff","lucide-react"];
+const packages=["@types/node","@types/react","@types/react-dom","csstype","undici-types","diff","lucide-react",
+ "@lezer/common","@lezer/python","@lezer/javascript","@lezer/lr","@lezer/highlight"];
+const versions=new Map<string,string>();
+let locked:Record<string,{version?:string}>|undefined;
 const declarations=new Map<string,string>();
 const parsed=new Map<string,ts.SourceFile>();
 const loaded=new Set<string>();
@@ -24,7 +27,14 @@ function load(name:string){
    }
   }
  }
- try{walk("",0)}catch{ /* Missing declarations remain unresolved. */ }
+ try{
+  locked ??= JSON.parse(readFileSync(join(process.cwd(),"package-lock.json"),"utf8")).packages;
+  const manifest=JSON.parse(readFileSync(join(base,"package.json"),"utf8"));
+  if(manifest.name!==name||typeof manifest.version!=="string"||
+     manifest.version!==locked?.["node_modules/"+name]?.version)return;
+  walk("",0);
+  versions.set(name,manifest.version);
+ }catch{ /* Missing declarations remain unresolved. */ }
 }
 export function trusted(sources:Map<string,ts.SourceFile>){
  const wanted=new Set<string>();
@@ -40,10 +50,15 @@ export function trusted(sources:Map<string,ts.SourceFile>){
  }
  if(wanted.has("@types/react"))wanted.add("csstype");
  if(wanted.has("@types/node"))wanted.add("undici-types");
+ if(wanted.has("@lezer/python")||wanted.has("@lezer/javascript")){
+  wanted.add("@lezer/lr");
+  wanted.add("@lezer/highlight");
+ }
+ if(wanted.has("@lezer/lr")||wanted.has("@lezer/highlight"))wanted.add("@lezer/common");
  for(const name of wanted)load(name);
  function read(n:string){
   if(!n.startsWith("/node_modules/"))return;
-  for(const pkg of wanted)if(n.startsWith("/node_modules/"+pkg+"/"))return declarations.get(n);
+  for(const pkg of wanted)if(versions.has(pkg)&&n.startsWith("/node_modules/"+pkg+"/"))return declarations.get(n);
  }
  return {
   roots:[...wanted].filter(n=>n.startsWith("@types/")).map(n=>"/node_modules/"+n+"/index.d.ts").filter(n=>read(n)!==undefined),

@@ -2,140 +2,143 @@ import {credentialPattern} from "../privacy";
 import type { SyntaxNode } from "@lezer/common";
 import { parser as javascript } from "@lezer/javascript";
 import { parser as python } from "@lezer/python";
-import type { AuditIssue, AuditMetrics, AuditResult, SupportedLanguage } from "@/types/audit";
-import { grade } from "./score";
-function clamp(value: number) {
-  return Math.min(100, Math.max(0, Math.round(value)));
-}
+import type { AuditIssue, AuditResult, SupportedLanguage } from "@/types/audit";
+import {rating,weights} from "./score";
 
-type Rule = Omit<AuditIssue, "id" | "lineHint"> & { metric: keyof AuditMetrics };
+type Rule = Omit<AuditIssue, "id" | "lineHint">;
 
 const rules = {
   "dynamic-eval": {
-    severity: "high", category: "Security", metric: "security",
+    severity: "high", category: "Security",
     title: "eval executes text as code",
     explanation: "If outside input reaches eval, it can run with the application's privileges.",
     fixSuggestion: "Parse data with a format-specific parser or dispatch only explicitly allowed operations.",
   },
   "dynamic-function": {
-    severity: "high", category: "Security", metric: "security",
+    severity: "high", category: "Security",
     title: "The Function constructor compiles strings",
     explanation: "Building a function from text makes its behavior depend on the contents of that text.",
     fixSuggestion: "Replace new Function with a named function that accepts data as arguments.",
   },
   "react-html": {
-    severity: "high", category: "Security", metric: "security",
+    severity: "high", category: "Security",
     title: "dangerouslySetInnerHTML bypasses React escaping",
     explanation: "Markup passed through this prop can introduce executable content when its source is untrusted.",
     fixSuggestion: "Render text as JSX children or sanitize required rich HTML with an allowlist.",
   },
   "dom-html": {
-    severity: "high", category: "Security", metric: "security",
+    severity: "high", category: "Security",
     title: "innerHTML interprets input as markup",
     explanation: "Assigning an untrusted string to this DOM property can introduce active HTML.",
     fixSuggestion: "Use textContent for plain text or construct the required elements with DOM methods.",
   },
   "literal-secret": {
-    severity: "high", category: "Security", metric: "security",
+    severity: "high", category: "Security",
     title: "Possible hardcoded credential",
     explanation: "A credential-like literal can end up in source history, logs or a distributed client bundle.",
     fixSuggestion: "Move credentials to a server-side secret store and rotate any exposed key.",
   },
   "http-url": {
-    severity: "medium", category: "Security", metric: "security",
+    severity: "medium", category: "Security",
     title: "Plain HTTP URL",
     explanation: "Traffic to this endpoint could be read or modified in transit.",
     fixSuggestion: "Use the service's HTTPS endpoint and verify it supports TLS.",
   },
   "sql-interpolation": {
-    severity: "high", category: "Security", metric: "security",
+    severity: "high", category: "Security",
     title: "SQL text includes dynamic values",
     explanation: "Interpolation or concatenation can let a value change the structure of a query.",
-    fixSuggestion: "Use a parameterized query and pass values separately to the database driver.",
+    fixSuggestion: "Identify the driver first. For PostgreSQL use WHERE id = $1 with [id]. For SQLite use WHERE id = ? with (id,). Never substitute table names as values.",
   },
   "effect-dependencies": {
-    severity: "medium", category: "Performance", metric: "idiomaticCraft",
+    severity: "medium", category: "Performance",
     title: "useEffect has no dependency array",
     explanation: "The effect runs after every render. An unconditional state update can trigger a render loop.",
     fixSuggestion: "List all reactive dependencies and guard state updates that would retrigger the effect.",
   },
   "effect-cleanup": {
-    severity: "medium", category: "Performance", metric: "idiomaticCraft",
+    severity: "medium", category: "Performance",
     title: "Effect starts work without visible cleanup",
     explanation: "A subscription, timer or request can outlive the render that started it.",
     fixSuggestion: "Return a cleanup function to unsubscribe, clear the timer or cancel the pending request.",
   },
+  "fetch-policy": {
+    severity: "medium", category: "Security",
+    title: "Logging alone leaves request failures unresolved",
+    explanation: "Logging can expose error details and does not handle HTTP failure responses.",
+    fixSuggestion: "Check response.ok, propagate unexpected failures and keep error details out of public logs.",
+  },
   "unhandled-fetch": {
-    severity: "medium", category: "Error Handling", metric: "maintainability",
+    severity: "medium", category: "Error Handling",
     title: "fetch has no visible rejection handler",
     explanation: "A network failure can reject this promise after execution has moved on.",
     fixSuggestion: "Await fetch inside a try/catch or attach a rejection handler. Check response.ok before reading the body.",
   },
   "unsafe-json": {
-    severity: "medium", category: "Error Handling", metric: "maintainability",
+    severity: "medium", category: "Error Handling",
     title: "JSON.parse is outside a try/catch",
     explanation: "Malformed JSON throws a SyntaxError that interrupts the current operation.",
     fixSuggestion: "Catch parse failures at the input boundary and validate the decoded value before using it.",
   },
   "mutable-default": {
-    severity: "high", category: "Error Handling", metric: "idiomaticCraft",
+    severity: "high", category: "Error Handling",
     title: "Mutable Python default argument",
     explanation: "Python creates a default list or dictionary once, so changes can leak into later calls.",
     fixSuggestion: "Default to None and create a new collection inside the function when the argument is None.",
   },
   "bare-except": {
-    severity: "high", category: "Error Handling", metric: "idiomaticCraft",
+    severity: "high", category: "Error Handling",
     title: "A bare except catches interrupts",
     explanation: "This handler also intercepts KeyboardInterrupt and SystemExit.",
-    fixSuggestion: "Catch the specific exceptions you can handle and propagate unexpected failures.",
+    fixSuggestion: "Identify recoverable exceptions first. For a zero-argument operation, a typed boundary could take Callable[[], object] and return None. Do not infer its exception policy from a bare handler.",
   },
   "explicit-any": {
-    severity: "medium", category: "Over-Engineering", metric: "idiomaticCraft",
+    severity: "medium", category: "Over-Engineering",
     title: "any disables static checks",
     explanation: "Unchecked property access or calls on this value may fail at runtime.",
     fixSuggestion: "Use a concrete type or narrow unknown with a type guard before accessing the value.",
   },
   "legacy-var": {
-    severity: "low", category: "Over-Engineering", metric: "idiomaticCraft",
+    severity: "low", category: "Over-Engineering",
     title: "var has function-wide scope",
     explanation: "A var declaration can escape its block and be read before initialization.",
     fixSuggestion: "Use const for stable bindings and let for values that change.",
   },
   "debug-log": {
-    severity: "low", category: "Dead Code", metric: "maintainability",
+    severity: "low", category: "Dead Code",
     title: "Review console.log output",
     explanation: "Unconditional debug logging adds noise and may disclose application data.",
     fixSuggestion: "Remove temporary logs or use a logger with redaction and configurable levels.",
   },
   "debug-print": {
-    severity: "low", category: "Dead Code", metric: "maintainability",
+    severity: "low", category: "Dead Code",
     title: "Review print output",
     explanation: "A debugging print can interfere with machine-readable output or expose internal state.",
     fixSuggestion: "Keep intentional CLI output and move diagnostics to a configured Python logger.",
   },
   "unfinished-comment": {
-    severity: "low", category: "Dead Code", metric: "maintainability",
+    severity: "low", category: "Dead Code",
     title: "Unfinished TODO comment",
     explanation: "A deferred task may describe missing behavior in this code path.",
     fixSuggestion: "Implement and test the missing behavior or move the task to a tracked issue.",
   },
   "empty-catch": {
-    severity: "high", category: "Error Handling", metric: "maintainability",
+    severity: "high", category: "Error Handling",
     title: "Empty catch hides failures",
     explanation: "Execution continues as if the operation succeeded, leaving callers unaware of the error.",
     fixSuggestion: "Handle expected failures explicitly and propagate unexpected errors with their original cause.",
   },
   "deep-nesting": {
-    severity: "medium", category: "Over-Engineering", metric: "readability",
+    severity: "medium", category: "Over-Engineering",
     title: "Deeply nested control flow",
     explanation: "Several nested branches or callbacks make success and failure paths difficult to follow.",
     fixSuggestion: "Use early returns or extract the innermost operation into a named helper.",
   },
   "long-line": {
-    severity: "low", category: "Over-Engineering", metric: "readability",
+    severity: "low", category: "Over-Engineering",
     title: "Line exceeds 110 characters",
     explanation: "Wide lines make changes harder to compare in a split editor.",
-    fixSuggestion: "Break long calls across lines or name intermediate expressions.",
+    fixSuggestion: "Wrap prose manually. Preserve URLs, directives and other indivisible tokens.",
   },
 } satisfies Record<string, Rule>;
 
@@ -267,7 +270,7 @@ export function demoAudit(source: string, language?: SupportedLanguage, propose=
   const parser = parserFor(code, language);
   const labels = new Set<string>();
   const initial = scanCode(code, parser, labels, language);
-  if (!propose || !initial.issues.length) return { ...initial, refactoredCode: code };
+  if (!propose || !initial.issues.length) return { ...initial, refactoredCode: source };
 
   // Outer edits may subsume inner ones. Reparse the new source before editing it again.
   let output = initial.refactoredCode;
@@ -277,7 +280,7 @@ export function demoAudit(source: string, language?: SupportedLanguage, propose=
     output = next;
   }
   if(initial.issues.every(i=>i.rule==='long-line'))output = wrapWideLines(output, parser, labels);
-  if (output !== code) {
+  if (output !== code && ![...labels].every(label => label.startsWith("changed var to "))) {
     const py = parser === python;
     const prefix = output.match(py
       ? /^(?:#![^\n]*\n)?(?:#[^\n]*coding[:=][^\n]*\n)?/
@@ -287,7 +290,7 @@ export function demoAudit(source: string, language?: SupportedLanguage, propose=
     const header = (py ? "# " : "// ") + "SlopGuard: " + summary + (labels.size > 2 ? " and other fixes." : ".");
     output = prefix + header + "\n" + output.slice(prefix.length);
   }
-  return { ...initial, refactoredCode: output };
+  return { ...initial, refactoredCode: output === code ? source : source.includes("\r\n") ? output.replace(/\n/g, "\r\n") : output };
 }
 
 function scanCode(code: string, parser: typeof python, labels: Set<string>, language?: SupportedLanguage): AuditResult {
@@ -297,6 +300,8 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
   const text = (node: SyntaxNode) => code.slice(node.from, node.to);
   const edits: Edit[] = [];
   const findings = new Map<string, { rule: RuleId; line: number; column:number }>();
+  const sqlAdvice=new Map<number,string>();
+  const outputHints=new Map<number,string>();
   const starts: number[] = [];
   let offset = 0;
   for (const line of lines) {
@@ -332,6 +337,7 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
   const definitions = new Map<string, number>();
   const references = new Map<string, SyntaxNode[]>();
   const requests: SyntaxNode[] = [];
+  const effectRequests = new Set<number>();
   const declarations: SyntaxNode[] = [];
   const logs = new Set<number>();
   const catches: SyntaxNode[] = [];
@@ -339,22 +345,23 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
   function inspectLiteral(node: SyntaxNode) {
     const literal = text(node);
     const prefix = code.slice(Math.max(0, node.from - 200), node.from);
-    const key = /([\w-]*(?:secret|token|api[_-]?key|password|passwd|private[_-]?key))["']?\s*(?::\s*str(?:ing)?\s*)?[:=]\s*(?:process\.env\.\w+\s*(?:\|\||\?\?)\s*)?$/i.exec(prefix);
+    const key = /([\w-]*(?:secret(?:[_-]?key)?|token|api[_-]?key|password|passwd|private[_-]?key))["']?\s*\]?\s*(?::\s*str(?:ing)?\s*)?[:=]\s*(?:process\.env\.\w+\s*(?:\|\||\?\?)\s*)?$/i.exec(prefix);
     if (credentialPattern.test(literal) ||
         (key && node.parent?.name!=="JSXAttribute" && /^["'`][^"'`]+["'`]$/.test(literal) && !node.getChild("Interpolation"))) {
       report("literal-secret", node.from);
-      const env = (key?.[1] ?? "API_KEY").replace(/([a-z])([A-Z])/g, "$1_$2").replace(/-/g, "_").toUpperCase();
-      const value = isPython ? 'os.environ["' + env + '"]'
-        : parser === reactParser ? "undefined /* Supply credentials on the server */"
-        : ['(() => {',
-           '  const value = Reflect.get(globalThis, "process")?.env?.["' + env + '"];',
-           '  if (typeof value !== "string" || !value) throw new Error("Missing server credential");',
-           '  return value;',
-           '})()'].join("\n");
-      if (isPython) needsEnvironment = true;
-      const fallback = node.parent?.name === "BinaryExpression" && /process\.env\.\w+\s*(?:\|\||\?\?)\s*$/.test(prefix);
-      if (fallback && node.parent?.firstChild) replace(node.parent, text(node.parent.firstChild), "removed fallback secrets");
-      else replace(node, node.parent?.name === "JSXAttribute" ? "{" + value + "}" : value, "removed credentials");
+      if(parser!==reactParser){
+        const env = (key?.[1] ?? "API_KEY").replace(/([a-z])([A-Z])/g, "$1_$2").replace(/-/g, "_").toUpperCase();
+        const value = isPython ? 'os.environ["' + env + '"]'
+          : ['(() => {',
+             '  const value = Reflect.get(globalThis, "process")?.env?.["' + env + '"];',
+             '  if (typeof value !== "string" || !value) throw new Error("Missing server credential");',
+             '  return value;',
+             '})()'].join("\n");
+        if (isPython) needsEnvironment = true;
+        const fallback = node.parent?.name === "BinaryExpression" && /process\.env\.\w+\s*(?:\|\||\?\?)\s*$/.test(prefix);
+        if (fallback && node.parent?.firstChild) replace(node.parent, text(node.parent.firstChild), "removed fallback secrets");
+        else replace(node, node.parent?.name === "JSXAttribute" ? "{" + value + "}" : value, "removed credentials");
+      }
     }
     for (const match of literal.matchAll(/\bhttp:\/\/[^\s"'`]+/gi)) {
       if(/^http:\/\/(?:localhost|127(?:\.\d+){3}|\[::1\])(?=[:/?#]|$)/i.test(match[0])||
@@ -365,29 +372,21 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
     }
     const sql = /^(?:[fFrR]{0,2}["'\x60]+)\s*(?:SELECT\s+[\s\S]+?\s+FROM\s+[\w"\x60[]+|INSERT\s+INTO\s+\w+|UPDATE\s+\w+\s+SET\b|DELETE\s+FROM\s+\w+)/i.exec(literal);
     if (!sql || !(node.getChild("Interpolation") || node.getChild("FormatReplacement") ||
-        /\$\{/.test(literal) || /^\s*(?:\+|%|\.format\s*\()/.test(code.slice(node.to, node.to + 32)))) return;
+        (literal.startsWith("\x60") && /\$\{/.test(literal)) || /^\s*(?:\+|%|\.format\s*\()/.test(code.slice(node.to, node.to + 32)))) return;
     report("sql-interpolation", node.from + sql.index);
 
-    // Bind simple query arguments directly. Without a known call site, fail closed.
-    const values: string[] = [];
-    const template = literal.replace(/^f?["'`]|["'`]$/gi, "");
-    const query = template.replace(isPython ? /('?)\{([\w.]+)\}\1/g : /('?)\$\{([\w.$]+)\}\1/g,
-      (_, _quote, value: string) => { values.push(value); return "?"; });
-    let expr = node;
-    while (expr.parent?.name === "BinaryExpression" && expr.parent.firstChild?.from === expr.from &&
-        ["+", "%"].includes(text(expr.nextSibling!))) expr = expr.parent;
-    if (expr.nextSibling && text(expr.nextSibling) === "." && expr.parent?.parent?.name === "CallExpression" &&
-        text(expr.parent).endsWith(".format")) expr = expr.parent.parent;
-    const args = expr.parent;
-    const callee = args?.parent?.firstChild;
-    const supported = args?.name === "ArgList" && children(args).length === 3 && callee &&
-      /\b(?:execute|query)$/.test(text(callee));
-    if (supported && expr === node && values.length && !/[{}]/.test(query)) {
-      const params = values.join(", ");
-      replace(node, JSON.stringify(query) + (isPython ? ", (" + params + ",)" : ", [" + params + "]"),
-        "bound SQL parameters");
-    } else {
-      replace(expr, isPython ? "None" : "null /* Bind SQL parameters before use */", "disabled unbound SQL");
+    // A standalone query has no driver contract. Only offer SQLite binding advice
+    // for single, unambiguous value positions. Never replace a query with null.
+    const args=node.parent;
+    const callee=args?.parent?.firstChild;
+    if(!isPython||args?.name!=="ArgList"||children(args).length!==3||!callee||
+       !/^\w+\.execute$/.test(text(callee))||!/^f["']/.test(literal))return;
+    const receiver=text(callee).split(".")[0];
+    const prior=code.slice(0,callee.from);
+    if(!/^import sqlite3\s*$/m.test(prior)||!new RegExp("^"+receiver+"\\s*=\\s*sqlite3\\.connect\\(","m").test(prior))return;
+    const match=/^f(["'])(SELECT [\w*, ]+ FROM \w+ WHERE \w+\s*=\s*)\{([a-z_]\w*)\}\1$/i.exec(literal);
+    if(match){
+      sqlAdvice.set(node.from,text(callee)+"("+JSON.stringify(match[2]+"?")+", ("+match[3]+",))");
     }
   }
 
@@ -395,37 +394,20 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
     const statement = node.parent;
     const sideEffects = children(args).some((arg) =>
       !["(", ")", ",", "VariableName", "String", "Number", "BooleanLiteral", "null", "MemberExpression"].includes(arg.name));
-    if (isPython && children(args).some((item) => item.name === "CallExpression")) {
-      const calls = children(args).filter((item) => item.name === "CallExpression").map(text);
-      replace(node, statement?.name === "ExpressionStatement" ? calls.join("; ") :
-        "(" + [...calls, "None"].join(", ") + ")[-1]", "preserved calls in debug output");
-      return;
-    }
-    if (sideEffects && !isPython) {
+    if (sideEffects) {
       // Evaluate arguments once, in order, without sending them to the console.
       replace(node, "void [" + text(args).slice(1, -1) + "]", "removed debug logging");
       return;
     }
     if (statement?.name !== "ExpressionStatement") {
-      replace(node, isPython ? "None" : "undefined", "removed debug logging");
+      replace(node, "undefined", "removed debug logging");
       return;
     }
     const start = starts[lineAt(statement.from) - 1];
     const end = starts[lineAt(statement.to)] ?? code.length;
     const standalone = !code.slice(start, statement.from).trim() && !code.slice(statement.to, end).trim();
     const parent = statement.parent;
-    if (isPython && parent?.name === "Body") {
-      const body = children(parent).filter((item) => item.name !== ":");
-      if (body.every((item) => /^print\s*\(/.test(text(item))) && statement.from === body[0].from) {
-        replace(statement, parent.prevSibling?.name === "except" ? "raise" : "pass", "removed debug output");
-        return;
-      }
-    }
-    if (!standalone && isPython) {
-      replace(statement, "pass", "removed debug output");
-      return;
-    }
-    if (!isPython && !["Script", "Block"].includes(parent?.name ?? "")) {
+    if (!["Script", "Block"].includes(parent?.name ?? "")) {
       replace(statement, "{}", "removed debug logging");
       return;
     }
@@ -479,6 +461,7 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
       if (params[1]) replace(params[1], list, "added effect dependencies");
       else insert(callback.to, ", " + list, "added effect dependencies");
     }
+    for(const call of work)if(call.firstChild&&/\bfetch$/.test(text(call.firstChild)))effectRequests.add(call.from);
     if (cleanup || !work.length) return;
     report("effect-cleanup", node.from);
     const block = callback.getChild("Block");
@@ -495,17 +478,33 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
       if (!callee || !args) continue;
       const name = text(callee);
       const argList = children(args).filter((a) => !["(", ")", ","].includes(a.name));
-      if (/\bfetch$/.test(name) && argList.length) {
-        const options = argList[1];
-        // Never override a caller-owned abort signal or dynamic options.
-        if(options&&(!text(options).startsWith("{")||/signal|\.\.\.|\[/.test(text(options))))continue;
-        const signal = "signal: " + controller + ".signal";
-        editsInBody.push({
-          from: options?.from ?? argList[0].to, to: options?.to ?? argList[0].to,
-          replacement: options ? "{ ...(" + text(options) + "), " + signal + " }" : ", { " + signal + " }",
-          label: "cancelled effect requests",
-        });
-        abort = true;
+      if (/^(?:(?:window|globalThis)\.)?fetch$/.test(name) && argList.length) {
+        // Do not override a signal, discard a response consumer, or attach a
+        // second handler to an existing promise chain.
+        if(call.parent?.name!=="ExpressionStatement"&&(call.from!==body.from||call.to!==body.to))continue;
+        const options=argList[1];
+        if(argList.length>2||!["String","TemplateString"].includes(argList[0].name)||
+          (options&&(options.name!=="ObjectExpression"||/signal|\.\.\.|\[/.test(text(options)))))continue;
+        const request=text(call).slice(0,-1);
+        const signal=controller+".signal";
+        const withSignal=options
+          ? code.slice(call.from,options.from)+"{ ...("+text(options)+"), signal: "+signal+" })"
+          : request.replace(/,\s*$/,"")+", { signal: "+signal+" })";
+        const response=uniqueName("effectResponse");
+        const failure=uniqueName("requestFailure");
+        editsInBody.push({from:call.from,to:call.to,replacement:[
+          "void (async () => {",
+          indent+"  try {",
+          indent+"    const "+response+" = await "+withSignal+";",
+          indent+"    if (!"+response+".ok) throw new Error('HTTP ' + "+response+".status);",
+          indent+"  } catch ("+failure+") {",
+          indent+"    if (!"+signal+".aborted) globalThis.reportError("+failure+");",
+          indent+"  }",
+          indent+"})();"
+        ].join("\n"),label:"cancelled effect requests"});
+        abort=true;
+      } else if (/\bfetch$/.test(name)) {
+        continue;
       } else if (name.endsWith("addEventListener")) {
         const listener = argList[1];
         if (!listener) continue;
@@ -556,23 +555,24 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
     return lines[lineAt(at) - 1].match(/^\s*/)?.[0] ?? "";
   }
 
-  function statementValue(node: SyntaxNode, value: string) {
-    return node.parent?.name === "ExpressionStatement" && node.parent.lastChild?.name !== ";" ? value + ";" : value;
-  }
-
   function inspectCall(node: SyntaxNode) {
     const callee = node.firstChild;
     const args = node.getChild("ArgList");
     if (!callee || !args || callee.to - callee.from > 80) return;
     const name = text(callee).replace(/\s/g, "");
-    if (name === "eval" || name === "window.eval") {
-      report("dynamic-eval", node.from);
-      const fallback = isPython ? "None" : statementValue(node, "undefined /* Dynamic evaluation disabled */");
-      replace(node, fallback, "disabled dynamic evaluation");
-    }
-    if (name === "print" || (!isPython && name === "console.log")) {
+    if (name === "eval" || name === "window.eval") report("dynamic-eval", node.from);
+    if ((isPython && name === "print") || (!isPython && name === "console.log")) {
       report(name === "print" ? "debug-print" : "debug-log", node.from);
-      removeDebugCall(node, args);
+      if(!isPython)removeDebugCall(node, args);
+      else {
+        const values=children(args).filter(a=>!["(",")",","].includes(a.name));
+        if(values.length===1){
+          const value=values[0];
+          const type=value.name==="Number"&&/^\d+$/.test(text(value))?"int":
+            value.name==="String"&&/^["']/.test(text(value))?"str":undefined;
+          if(type)outputHints.set(node.from,"Preserve intentional CLI output. If a typed output boundary is needed, consider def emit(value: "+type+") -> None: print(value). Confirm the output contract before editing.");
+        }
+      }
     }
     if (isPython) return;
     if (name === "JSON.parse" && !insideTry(node)) {
@@ -580,7 +580,13 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
       needsParser = true;
       replace(callee, parseName, "guarded JSON parsing");
     }
-    if (/^(?:(?:window|globalThis)\.)?fetch$/.test(name) && !handlesPromise(node, text)) requests.push(node);
+    if (/^(?:(?:window|globalThis)\.)?fetch$/.test(name)) {
+      const chain=node.parent?.parent;
+      if(chain?.name==="CallExpression"&&/^\.catch\(\s*console\.error\s*\)$/.test(code.slice(node.to,chain.to))){
+        report("fetch-policy",node.from);
+        proposeRequest(node,chain);
+      }else if(!handlesPromise(node,text))requests.push(node);
+    }
     if (name === "useEffect" || name === "React.useEffect") fixEffect(node, args);
   }
 
@@ -594,14 +600,27 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
     if (!first) return;
     const name = text(key);
     const label = "isolated mutable defaults";
-    replace(node, "None", label);
+    // Infer only direct identity returns. Empty containers do not reveal element types.
+    const params=node.parent;
+    const dict=/^\{\s*\}$/.test(text(node));
+    if(!params||(!dict&&!/^\[\s*\]$/.test(text(node)))||
+       params.nextSibling?.name!=="Body"||statements.length!==1||
+       text(first).trim()!=="return "+name||/\b(?:Optional|List|Dict|object)\b/.test(code))return;
+    const func=params.parent;
+    if(!func||func.parent?.name!=="Script"||children(tree.topNode).length!==1)return;
+    const annotation=param?.name==="TypeDef"?/^:\s*list\[(str|int)\]$/.exec(text(param)):null;
+    if(param?.name==="TypeDef"&&(dict||!annotation))return;
+    const element=annotation?.[1]??"object";
+    const collection=dict?"Dict[object, object]":"List["+element+"]";
+    insert(func.from,"from typing import "+(dict?"Dict":"List")+", Optional\n\n",label);
+    edits.push({from:key.to,to:node.to,replacement:": Optional["+collection+"] = None",label});
+    insert(params.to," -> "+collection,label);
     const inline = lineAt(body.from) === lineAt(first.from);
     const indent = inline ? indentAt(body.from) + "    " : indentAt(first.from);
     const unit = indent.endsWith("\t") ? "\t" : "    ";
     const init = "if " + name + " is None:\n" + indent + unit + name + " = " + text(node);
-    const afterDoc = first.firstChild?.name === "String" && statements[1];
-    const at = afterDoc ? afterDoc.from : first.from;
-    if (inline) insert(at, "\n" + indent + init + "\n" + indent, label);
+    const at=first.from;
+    if (inline) edits.push({from:body.from+1,to:at,replacement:"\n"+indent+init+"\n"+indent,label});
     else insert(starts[lineAt(at) - 1], indent + init + "\n", label);
   }
 
@@ -689,7 +708,7 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
       } else if (isPython) {
         if (name === "except" && /^except\s*:/.test(code.slice(from, from + 40))) {
           report("bare-except", from);
-          replace(node, "except Exception as exc", "narrowed exception handling");
+
         }
         if (["ArrayExpression", "DictionaryExpression"].includes(name) &&
             node.parent?.name === "ParamList" && node.prevSibling?.name === "AssignOp") {
@@ -706,7 +725,7 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
         references.set(key, uses);
       } else if (name === "NewExpression" && /^new\s+Function\s*\(/.test(text(node))) {
         report("dynamic-function", from);
-        replace(node, '(function disabled() { throw new Error("Dynamic code disabled"); })', "disabled generated code");
+
       } else if (["JSXIdentifier", "PropertyDefinition"].includes(name) && text(node) === "dangerouslySetInnerHTML") {
         report("react-html", from);
         safeReactText(node);
@@ -784,12 +803,35 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
       if (uses.some((use) => use.from >= request.to && handlesPromise(use, text))) continue;
     }
     report("unhandled-fetch", request.from);
-    // A handler on a consumed promise changes the type and rejection contract.
-    let chain = request;
-    while (chain.parent?.name === "MemberExpression" && chain.parent.parent?.name === "CallExpression" &&
-        /^(then|finally)$/.test(text(chain.parent.lastChild!))) chain = chain.parent.parent;
-    if(chain.parent?.name==="ExpressionStatement")
-      insert(chain.to, '.catch(console.error)', "handled fetch failures");
+    const member=request.parent;
+    const next=member?.parent;
+    const transform=member?.name==="MemberExpression"&&member.lastChild&&text(member.lastChild)==="then"&&next?.name==="CallExpression";
+    proposeRequest(request,transform?next:request,!!transform);
+  }
+
+  function proposeRequest(request:SyntaxNode,chain:SyntaxNode,transform=false){
+    if(effectRequests.has(request.from)||chain.parent?.name!=="ExpressionStatement")return;
+    const statement=chain.parent;
+    const scope=statement.parent;
+    // Never serialize unrelated operations or change a sync function's return type.
+    const standalone=scope?.name==="Script"&&children(tree.topNode).length===1;
+    const asyncTail=scope?.name==="Block"&&scope.parent?.name==="FunctionDeclaration"&&
+      scope.parent.getChild("async")&&scope.lastChild?.prevSibling?.from===statement.from;
+    if(!standalone&&!asyncTail)return;
+    // A local binding can implement a different request or exception contract.
+    if(definitions.has("fetch")||definitions.has("Error"))return;
+    const response=uniqueName("response");
+    const guard="if (!"+response+".ok) throw new Error('HTTP ' + "+response+".status);";
+    const lines=standalone?["export {};"]:[];
+    if(transform){
+      // Keep the original chain and let the caller observe handler failures.
+      lines.push("await "+text(request)+".then("+response+" => {",
+        "  "+guard,"  return "+response+";","})"+code.slice(request.to,chain.to)+";");
+    }else{
+      lines.push("const "+response+" = await "+text(request)+";",guard);
+    }
+    replace(statement,lines.join("\n"+indentAt(statement.from)),
+      standalone?"checked HTTP status and propagated failures in an ES module":"propagated request failures to the async caller");
   }
 
   const repeated = new Map<string, SyntaxNode[]>();
@@ -811,10 +853,27 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
         !["Script", "Block", "ForSpec", "ExportDeclaration"].includes(declaration.parent?.name ?? ""))) continue;
     // Keep var when block scoping would hide a binding or make redeclaration illegal.
     const scope = declaration.parent;
-    // Per-iteration bindings change closures. Block-local declarations can also
-    // shadow a function-scoped var. Keep both for manual review.
-    if(loop||scope?.name==="ForSpec"||scope?.name==="Block"&&
-      (!scope.parent||!functionNodes.has(scope.parent.name)))continue;
+    // A loop header can change the identity of captured bindings. For a
+    // block-local declaration require a fresh initializer on every entry
+    // and account for every occurrence, including shorthand and JSX uses.
+    if (loop || scope?.name === "ForSpec") continue;
+    if (scope?.name === "Block" && (!scope.parent || !functionNodes.has(scope.parent.name))) {
+      const binding = bindings[0];
+      if (bindings.length !== 1 || !declaration.getChild("Equals") ||
+          declaration.getChild(",") || definitions.get(text(binding)) !== 1 ||
+          /\beval\b|\\u|\bwith\s*\(/.test(code)) continue;
+      const id = text(binding);
+      const uses = references.get(id) ?? [];
+      if (!/^[A-Za-z_]\w*$/.test(id) || !uses.length ||
+          code.split(id).length !== uses.length + 2) continue;
+      if (uses.some(use => {
+        if (use.from < declaration.to || use.to > scope.to) return true;
+        for (let p = use.parent; p && p.from > scope.from; p = p.parent) {
+          if (functionNodes.has(p.name) || /^Class/.test(p.name)) return true;
+        }
+        return false;
+      })) continue;
+    }
     if(bindings.some(binding=>references.get(text(binding))?.some(use=>
       use.from>=binding.from&&use.to<=declaration.to)))continue;
     const group = bindings.length === 1 && repeated.get(text(bindings[0]));
@@ -840,6 +899,7 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
     const block = clause.getChild("Block");
     if (!block || block.lastChild?.name !== "}") continue;
     const body = children(block).filter((item) => !["{", "}", ";"].includes(item.name));
+    if (!body.length && /(?:\/\/|\/\*)\s*(?:intentional|ignore|optional|private mode|best effort|fallback)\b/i.test(text(block))) continue;
     if (!body.length) report("empty-catch", clause.from);
     if (body.some((item) => !logs.has(item.from))) continue;
 
@@ -859,38 +919,27 @@ function scanCode(code: string, parser: typeof python, labels: Set<string>, lang
     replace(block, recovery, "propagated caught errors");
   }
 
-  const metrics: AuditMetrics = {
-    readability: 96, security: 95, maintainability: 95, idiomaticCraft: 96,
-  };
-  const weights = { high: 23, medium: 12, low: 5 };
-  const counts = new Map<RuleId, number>();
-  let score = 0;
   const issues: AuditIssue[] = [];
   for (const [id, { rule, line, column }] of findings) {
-    const { metric, ...issue } = rules[rule];
-    // Repeated occurrences remain visible without dominating the score.
-    const count = (counts.get(rule) ?? 0) + 1;
-    counts.set(rule, count);
-    const penalty = weights[issue.severity] / count;
-    score += penalty;
-    metrics[metric] = clamp(metrics[metric] - 2 * penalty);
+    const issue = {...rules[rule]};
+    const position=starts[line-1]+column-1;
+    const bound=sqlAdvice.get(position);
+    const output=outputHints.get(position);
+    if(rule==="debug-print"&&output)issue.fixSuggestion=output;
+    if(rule==="sql-interpolation"&&bound)issue.fixSuggestion="Confirm the SQLite connection and value type, then bind the parameter: "+bound;
     issues.push({ ...issue, rule, line, column, id, lineHint: "Line " + line });
   }
   issues.sort((a, b) => weights[b.severity] - weights[a.severity] ||
     Number(a.lineHint.slice(5)) - Number(b.lineHint.slice(5)));
 
-  const slopScore = clamp(score);
   return {
     isDemoResult: true,
-    slopScore,
-    craftGrade: grade(slopScore),
+    ...rating(issues,parser===python),
     verdictTitle: issues[0]?.title ?? "No common warning signs detected",
     summary: issues.length
       ? "Demo scan found " + issues.length + (issues.length === 1 ? " issue" : " issues") +
         " across " + lines.length + " lines. Review the suggested changes before applying them."
       : "No demo rules matched. This scan cannot verify correctness, dependencies or runtime behavior.",
-    metrics,
-    issues,
     refactoredCode: applyEdits(code, edits, labels),
   };
 }

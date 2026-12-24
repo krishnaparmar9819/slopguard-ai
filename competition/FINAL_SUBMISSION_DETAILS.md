@@ -47,3 +47,8 @@ The 52 development expectations and six compiler controls passed. Five of 22 ori
 Configured repository https://github.com/krishnaparmar9819/slopguard-ai. Reviewed changes await authorization to push. Hosted URL Not Recorded. Extract 01_SlopGuard_Final_Source.zip, use Node 24, run npm ci, npm run build and npm start. Open http://localhost:3000.
 
 Evidence starts at docs/EVIDENCE_INDEX.md and docs/ULTIMATE_FINAL_REPORT.md. The local demonstration is in 04_SlopGuard_Demo_Materials.zip as controlled-review.webm. Review the recording before sharing. No submission has been made.
+
+
+## December 2026 engineering review
+
+See [the issue register and replay instructions](../docs/MASTER_REVIEW.md). Preserve the frozen matrix. The 512 correlated internal checks measured 93.33% target-rule F1. Independent validation remains pending. Static review sends source to the server. Avoid sensitive inputs.

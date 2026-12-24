@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx tests/benchmark.ts && tsx tests/project.ts && tsx tests/verification.ts && tsx tests/excellence.ts && tsx tests/master.ts && tsx tests/ultimate.ts",
+    "test": "tsx tests/benchmark.ts && tsx tests/project.ts && tsx tests/verification.ts && tsx tests/excellence.ts && tsx tests/master.ts && tsx tests/ultimate.ts && tsx tests/phase-python.ts && tsx tests/phase-fix.ts && tsx tests/isolation.ts",
     "evaluate": "tsx tests/evaluation.ts",
     "fresh": "tsx tests/fresh.ts",
     "latest": "tsx tests/latest.ts",
@@ -15,6 +15,8 @@
     "browser": "node scripts/browser-smoke.mjs"
   },
   "dependencies": {
+    "@babel/parser": "7.29.19",
+    "acorn": "8.19.2",
     "@lezer/common": "^1.5.7",
     "@lezer/javascript": "^1.5.8",
     "@lezer/python": "^1.1.22",
@@ -25,7 +27,9 @@
     "openai": "^7.74.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "typescript": "^5.9.3"
+    "semver": "^7.8.6",
+    "typescript": "^5.9.3",
+    "tsx": "^4.23.16"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
@@ -35,7 +39,6 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "playwright-core": "^1.66.1",
-    "tailwindcss": "4.3.3",
-    "tsx": "^4.23.16"
+    "tailwindcss": "4.3.3"
   }
 }

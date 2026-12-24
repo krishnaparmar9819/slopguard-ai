@@ -7,3 +7,8 @@ The user set the limits on execution, publishing and paid requests. Earlier GitH
 The user supplied the rubric covering lifecycle, Codex fit, model discipline, working result and originality. Official wording and weighting could not be independently confirmed. No marks estimated.
 
 The official challenge page became available during the ultimate review. Its five categories and weights match the previously supplied rubric. Historical model and effort settings remain Not Recorded.
+
+
+## December 2026 engineering review
+
+See [the issue register and replay instructions](../docs/MASTER_REVIEW.md). Preserve the frozen matrix. The 512 correlated internal checks measured 93.33% target-rule F1. Independent validation remains pending. Static review sends source to the server. Avoid sensitive inputs.

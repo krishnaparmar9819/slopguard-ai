@@ -1,5 +1,6 @@
 "use client";
 import {useState} from "react";
+import {maxFiles} from "@/lib/projectLimits";
 import type {AuditResult,Verification} from "@/types/audit";
 const button="rounded-lg border border-slate-600 px-3 py-2 text-xs text-cyan-100 hover:border-cyan-300 disabled:opacity-50";
 const popup="absolute right-0 z-40 mt-2 w-96 max-w-[90vw] space-y-3 rounded-xl border border-slate-700 bg-slate-900 p-4 text-sm shadow-xl";
@@ -58,7 +59,7 @@ export function Health({reports,names,versions,jump}:{reports:Record<string,Audi
  const unsupported=rows.filter(n=>reports[n].verification?.types==="UNSUPPORTED").length;
  return <details className="relative"><summary className="cursor-pointer text-cyan-200">Project health</summary>
  <div className={popup}>
- <h3 className="font-bold">{rows.length}/{names.length} supported files analyzed · limit 6</h3>
+ <h3 className="font-bold">{rows.length}/{names.length} supported files analyzed · limit {maxFiles}</h3>
  <p className="text-xs text-slate-300">Only accepted sources count. Excluded ZIP entries are outside coverage. Highest file score indicates priority.</p>
  {rows.length>0&&<>
  <p className="text-cyan-200">Highest score {Math.max(...rows.map(n=>reports[n].slopScore))} / 100</p>

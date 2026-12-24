@@ -62,7 +62,7 @@ async function main(){
  let tp=0,fp=0,fn=0,changed=0,passed=0;
  const cohort=[9,14,15,16,17,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35];
  const times:number[]=[];
- let strict=0;
+ let strict=0, introduced=0;
  for(const [index,[code,target,ext="ts"]] of cases.entries()){
  const file="case."+ext;
  const lang=ext==="py"?"python":ext==="js"?"javascript":ext==="tsx"?"react":"typescript";
@@ -72,6 +72,7 @@ async function main(){
  if(cohort.includes(index+1)){
    const v=result.verification!;
    if(result.refactoredCode!==code&&v.syntax==="PASSED"&&v.types==="PASSED"&&v.status!=="FAILED")strict++;
+   introduced+=v.introduced.length;
    console.log(index+1,v.status,v.types,JSON.stringify(v.introduced));
  }
  const positive=!!target&&!target.startsWith("!");
@@ -85,6 +86,8 @@ async function main(){
  console.log({count:cases.length,tp,fp,fn,precision:tp/(tp+fp),recall:tp/(tp+fn),f1:2*tp/(2*tp+fp+fn),changed,passed,ms:Math.round(performance.now()-start)});
  times.sort((a,b)=>a-b);
  console.log({p95Ms:times[Math.ceil(times.length*.95)-1],strict,original:cohort.length,medianMs:(times[25]+times[26])/2});
+ console.log({introduced});
+ assert.equal(introduced,0,"Original proposals must not introduce findings");
  assert.equal(grade(79),"D");
  const files={"a.ts":"export const a=1"};
  assert.equal(verify(files,"a.ts","typescript").slopScore,0);
@@ -113,3 +116,5 @@ async function main(){
  console.log("6 separate compiler controls and integration assertions passed");
 }
 void main();
+
+assert.deepEqual([0,1,15,16,30,31,50,51,75,76,100].map(grade),["Unrated","S","S","A","A","B","B","C","C","D","D"]);

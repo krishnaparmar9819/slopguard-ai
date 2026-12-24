@@ -1,0 +1,3875 @@
+{
+  "manifest": "06e51e6e4128454465d9c5c84b87e76a078a884dd111f01d15bb5fbf3358aefb",
+  "baseline": "6c1087fad22d8d9252555d3a9e77980638e86181215883ee5e11857704728580",
+  "hashes": {
+    "package-lock.json": "b4a6cfe4d5d640a760e6b68b1267bfe592340585f56234ff947c77a0135c01d6",
+    "lib/privacy.ts": "2be12fe22a7c144d67bfa67f001581221a52438fd4db5d806d25068a71250e02",
+    "lib/analysis/category.ts": "50ec80c93fee0201650b4bdbb0874bb5ba63a4ab7c5ab78c4fee9b9f1b3e34ec",
+    "lib/analysis/compiler.ts": "b845426bda90b9c0800b5ec4d0fbfcde54f7cbdb8106f729608be322ec64d8d4",
+    "lib/analysis/diagnostics.ts": "f3e5b97da24041b130525814e62bd9c17fe4ff16f1a6ad8ff611d4a97fc58a6f",
+    "lib/analysis/engine.ts": "704d642be26da3bf580fbd9b98a6515ba68440a522588b10d56ab9a2d78185b3",
+    "lib/analysis/performance.ts": "b279d4c7db0e045781f96775dd1964b9e86db3f397407d8c468a03d2950b3c8c",
+    "lib/analysis/python-fix.ts": "139d58a32acf465845a9bb91da081158c392d5f138b237e999f7b276832f09b5",
+    "lib/analysis/review.ts": "d3721bcfdc9b0dfb01340307e389938d8e67ea362f873dfa30a03f913a0a5163",
+    "lib/analysis/scanner.ts": "099629c4f5fbdc3625bf3aeca116605b703584a0fca4a843f4c55f1c945015fa",
+    "lib/analysis/score.ts": "be3f41cf337aeb93334d908e274275225b17dce78fcf51e1547f29ec7530de7c",
+    "lib/analysis/structure.ts": "a8bd8769981c43d1276a411f5ee006c17621f6b1c52837452d520d746bf6b156",
+    "lib/analysis/trusted.ts": "aef65a25e5300a7a9e20a9347cb8693f98c80cad95d866c2b5cf8e2deec52c82",
+    "lib/analysis/typescript-grammar.ts": "d1b94d13037286b4b4c4339a619d02b845661455cb54103504807bbca6d27c44"
+  },
+  "metrics": {
+    "tp": 205,
+    "tn": 276,
+    "fp": 10,
+    "fn": 9,
+    "precision": 0.9534883720930233,
+    "recall": 0.9579439252336449,
+    "f1": 0.9557109557109557,
+    "accuracy": 0.962
+  },
+  "rows": [
+    {
+      "id": "2e258533835ef26acc24848c831833dd574ea23ed503b2924130199b44c3cb67",
+      "before": "fn",
+      "reason": "ImportAliasHasImportType",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "cdd11d566b741c691c36cbceba3decab5176c40fcc0cf80eeeb2e7ba2c4412f3",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005"
+      ]
+    },
+    {
+      "id": "2b61ab98bebd21896875a3d118e42532f73cab812e5c359cfb82b7f426f3bdea",
+      "before": "tn",
+      "outcome": "fp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "868a147a567f0e85070688ec565bbde27dd7f6ecf7e06e095bb44cd0cc62c77c",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "307a100c59e94f4b58a8afbf3c54ea8a40b46d8e725ccc569fa93433200d4440",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "ece0832d1fea296282c35dac7700e3a80f384a249153dbad3808df0c0a6238ae",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "b2361f45998988a9787f390910730f42217bcff1ef3046256d545bdbec2a5355",
+      "before": "tn",
+      "outcome": "fp",
+      "syntax": [
+        "TS1016"
+      ]
+    },
+    {
+      "id": "94ef46a35e968d78410a12f3fd51216ebd9fabb5436bbbfd13705b6f5648e329",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "a961f5b22c12fed6b01d20db84561ad753b83dd9ecae8d4deb762c911bcde88a",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "b5d7a3b8c7a482e498d9f2cf06d75d715522328e35ef33f1b97782f00d827e71",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "404325bd37b0b716991cd42a4ffbdf44ac1b30e3ca061daa2eb753dc2ec5765e",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "30605b64579a97a220bb43bb01e7e5ab16cf92adf962f62b23334f744ac25153",
+      "before": "fn",
+      "reason": "BadGetterArity",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "a7be1dfd1f26d3aa96651812fbb0a8238621ba41010d9a864c0486285be065ef",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "71981ad646036d47b822d4f48a60e29cb5d9a38b19d9e3bb503f4403e818677b",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "d183853780d94bdf9cfcf064552edc1f477a003ecf3b755444d4f8a972d88a81",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "8ae3d8530053bf1be41f810c1f91f9c1954b79b2cfbb6d434da80a2b0bff9429",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "1d6e39443277ee14faa1c5d9f67bbc600eb9b5d1f1b9fe06d506bef9fad160ca",
+      "before": "fn",
+      "reason": "UnexpectedToken",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "0d352cb94ef0963154156b894626b45edc2073f62cf780e4dcdb17127c4d1ef1",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "76df414e56faaba9402f78872f8a622cac5779af11b15bc0cc3f8ed85648c574",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "294a1577738fef809310372d84b175a3b3400650282b3bf27e5c092867d78de0",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "c4fd6ee09e841e8ec98a8ce7921e0f9df69c10f3f1fa0ff41e33d678a41b4f66",
+      "before": "fn",
+      "reason": "PatternIsOptional",
+      "outcome": "tp",
+      "syntax": [
+        "TS1016"
+      ]
+    },
+    {
+      "id": "054f62fd79ba1ac72959ba9e5ff1a5c8e2a1108a49c2f1ed6ff4ee75308bf76a",
+      "before": "fn",
+      "reason": "DeclareFunctionHasImplementation",
+      "outcome": "tp",
+      "syntax": [
+        "TS1183"
+      ]
+    },
+    {
+      "id": "0c8d300da93873eba51095e95a4d288a0ee88859d5d309e9d16061fa521288c3",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "e93e32b6e926c993acb12ded6ac0b209943e2c5213cc157b9a61e404d6e186b4",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "tp",
+      "syntax": [
+        "TS1221",
+        "TS1221"
+      ]
+    },
+    {
+      "id": "99c0962105499f9f27ef1590f40cdf9c1261c631e975cc162dbfc6e1318b1cfd",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "b7f857d3263ff0b6a812fcc6019fb18bfbfde7dc5899c4cb2987049b3bb4968d",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "40a4bc5d60599123dd8896e3f499d727da883dfb46d31e42a4c1efe893538b5b",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "bd8c114a31f4e7d40c8fa3f9b4d8b72dcc63d7c353206568d03e81c5637f59a8",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "6b1336383130fdc979b1d5f911b55c1a2751e35b39ba96d88fe2199ba7b3914e",
+      "before": "fp",
+      "reason": "Framework fragment",
+      "outcome": "fp",
+      "syntax": [
+        "TS1109",
+        "TS1005",
+        "TS1005"
+      ]
+    },
+    {
+      "id": "9259a9360105fd98e403f6455f7f703da67451f1de46a5034d07d52adfaef052",
+      "before": "fn",
+      "reason": "AwaitUsingNotInAsyncContext",
+      "outcome": "tp",
+      "syntax": [
+        "TS1039"
+      ]
+    },
+    {
+      "id": "9d18f28c8f892698a1139069a9682e7acf2a56d5363e18df714a7f5ab1ca59f7",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "8ad424f20f7d11512c3e22116b1e09be42db9004ec61c275e471961664a458e5",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "1f88d5d011dcc73af8c1b8ad925ccfa0781777f4eb8f88d28908d26495f3f510",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "fn",
+      "syntax": []
+    },
+    {
+      "id": "5c4e6ca3677d41710b21f33897461e2e7a613e3744893f787588f0a490aa9a73",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1109",
+        "TS1003"
+      ]
+    },
+    {
+      "id": "2dec40dfd8178b813e255e75436560a480e04d61719b33c349a843700eb9d577",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "f16c9b6d0590921d4e053155635449652958b4ea52c9726f601547442c09ad7d",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "48a434693db60f22d492cc990687d0e94360e660ce3d8895c8b6a1f56e0098eb",
+      "before": "fn",
+      "reason": "EmptyTypeArguments",
+      "outcome": "tp",
+      "syntax": [
+        "TS1099"
+      ]
+    },
+    {
+      "id": "db2ed9f7d227efd336ffd6aa5edf2e89dfff6b6bf978b0f2b1589bc3005aa44c",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "dc17f68e493ee9798267bffd01698429a2037c60096a83816676b0fd8b8cfabf",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "d85e4e4185994bb9c8529c11328ad20a72772820f616e623764988c821e1c311",
+      "before": "fn",
+      "reason": "UnsupportedDecoratorExport",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "fcb5a7894fd689e3e4b533b78e3380ab68a45ae290fc733fb410416ec00d6d44",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "c7c13833b3e7732093952e2d709e86f7c1d177cf95f251baadb65627ec3a5a41",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "0fe4cd723f8d8453b20cb40a8e3dd7aae08b96e0e24d64d60a9a5a65c6f61068",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "9a3b2f207d96fb5adea8b34479338ded244142f7b5fa7c59ca94b0c710f1aad7",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "89ac80601c0a36be5f8828ae5ef555f52cba8cf58c9ccf1b91aeeecb9084a830",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "8e887db4ae41c5d1827565b0c5006279440e626ae8faae0f0f4ddefbd5a48eb0",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "b524f0b89f169365aff0060a3063169349f5629e61864d6ca72caa7fd36e9474",
+      "before": "fn",
+      "reason": "IllegalBreakContinue",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "b5954abc5e43fd05d5fb913eea6ff8d00b13c87392efc7718f46802702278cb9",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "tp",
+      "syntax": [
+        "TS1221",
+        "TS1222",
+        "TS1222"
+      ]
+    },
+    {
+      "id": "f9984ad07ccc7cb1d10005657097893559f9c878af49d6ea298146e09a0af291",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "f7ad0f0b9b96f09d2c9b1304b7b92a9c4a44953ecac2b6fa8ee259b9b00dafd3",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "63090ee943b1723d41d183cdb20fa8226d5ff4303f2a77cb2315e764296ed185",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "7992310b42c796c56dd0e34f5bf048ba176c28b9a64d0dede336a454ad3a5c3e",
+      "before": "fn",
+      "reason": "DeclarationMissingInitializer",
+      "outcome": "tp",
+      "syntax": [
+        "TS1264",
+        "TS1264"
+      ]
+    },
+    {
+      "id": "61a52691add1e248d77faca3e1c42da6c0fd749f4812faac71fde0c5e91b8850",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005",
+        "TS1005",
+        "TS1005",
+        "TS1005",
+        "TS1005"
+      ]
+    },
+    {
+      "id": "ef22906f2480c0739044e08dd8107a794718d3ec6b13f1bcf147c2dbeec0cdf6",
+      "before": "fn",
+      "reason": "PatternIsOptional",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "7031a6bf93d620469dd37a189a43ea3a3869fb34cf1d942d2ec8242d7d212253",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "tp",
+      "syntax": [
+        "TS1263",
+        "TS1263",
+        "TS1263",
+        "TS1263",
+        "TS1263"
+      ]
+    },
+    {
+      "id": "cab1695a58ec9d1005389bafb0fd733f172cdfa0c32842e8c40813c782738166",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "2a0d553ccc9375b693799034080016cc8634014b6183069b09cd21d282b2bd87",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "ace09b041cdc64bef27d5d202666537c244d50b609ebd0115d5216f629028fa8",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "ee1ced219f889d733d92d85788b7886f82fd27a5e376b1daa3f3218f851d7cde",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1144",
+        "TS1144",
+        "TS1005",
+        "TS1005"
+      ]
+    },
+    {
+      "id": "be17b1abe6f1f0d1e716f7aa48e8fe61daac81229064c0541713d0ec052dce07",
+      "before": "fn",
+      "reason": "ExpectedAmbientAfterExportDeclare",
+      "outcome": "tp",
+      "syntax": [
+        "TS1030"
+      ]
+    },
+    {
+      "id": "d00cdf8ccb1add2d4b50df877b614e61e6b2406395800d2eca894904e18a728a",
+      "before": "fn",
+      "reason": "VarRedeclaration",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "fdb54c606ff62fc3276b4ea73f34bb8d62cda8a1bc849e5381eac85df62563cc",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "17d57fdde06febd57d7f73e709231bddf1ea4e61b8c0c6c5e239d8962e948b6b",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "c5f25b158c4b6eb6eea1e01ee41baf209f82333f4f1e34cbcee1d6076d0d6cdb",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "afad50ad44199253f5762965528fd126b31211163a02039c9d76c76b2e750cd5",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "3a57be01e55bb3d79d164112afd3bc888790e8336177c183659cd9243f794122",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "699602c07e055e34af5aec440b51e33f619c7b31ec901bc762162297009ee2b3",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "a86a9dc913e37c173c4907c20952ca3a5f3bde63e7aca389598f56c00c291c21",
+      "before": "fn",
+      "reason": "UnexpectedToken",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "077c7437b9e3cee1f6aeb7703aecbfc68c89e8cbff3ab45eae81f2dc39d605fc",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "0e16d147d831e497103e406ada4af9d7f638cba41c46b85b8a3069a2d6348914",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS17006"
+      ]
+    },
+    {
+      "id": "dab8b59e1167806de1a3d36e1adc2c0ae66cffecc6aa2d89d6a779d6f71681fe",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1128",
+        "TS1434",
+        "TS1128",
+        "TS1128"
+      ]
+    },
+    {
+      "id": "1c91eefd1e74b0d23ea429f897f6879da6dc7282230970b621d7e4b50d3f4059",
+      "before": "fn",
+      "reason": "UnexpectedReadonly",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "c097b89c4fdb8ea8fa86df20fc6a0f8383766fee02518ad3341163f56d7819f7",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "fbda0abaded9dd94484c754bb0586c8d82c9f2b667739a7658eaebb20e4d7dc7",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "edd6811e64ec814d9571f424ec24637b4df2e53777b4649ca503a1b70ed3e1a6",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "7fde110d7e6b9c0d9be55d8709a3cf104a402a0d812ab3ddfb929f1e240fad31",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "7abadbdb737808028ef86ae1fa88154b8a111f6f5d8459178496daf4de64702a",
+      "before": "fp",
+      "reason": "Parser disagreement",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "c07d58ce49ac702036cfcc1fe1feb1393b244dc23ed040550daecc96f01f6f45",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "eb8fe5a0dcffd75c3e69620c164de1f120162d286ef0ce690a8f2aba53da27f3",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1109"
+      ]
+    },
+    {
+      "id": "95c84fef73242b6d3e020c95006d1363c7f781491976a21a53b9d3ebaacea674",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "f5d89b74155395fd0c360ea97eb185b708c075f5170c0a3c285af44cb03f784c",
+      "before": "fn",
+      "reason": "EmptyTypeParameters",
+      "outcome": "tp",
+      "syntax": [
+        "TS1098",
+        "TS1098"
+      ]
+    },
+    {
+      "id": "bc67f63ed5357952722ace675fa9b01f2256e8e82593d953e3f8befe36306137",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005"
+      ]
+    },
+    {
+      "id": "70fb97a88023037c35e4b7628455b99ba9dce56739c435197da34a09fa43789c",
+      "before": "fn",
+      "reason": "DecoratorStaticBlock",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "14a557c0d90d31bde7201839a1b53f9c5cfcdb9492876de2813c8d05cd9e834e",
+      "before": "fn",
+      "reason": "StrictEvalArgumentsBinding",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "acf1efeed1b5ea6ca2da473a339eabd03b13dd836ee365aa77a8754be72b198a",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005"
+      ]
+    },
+    {
+      "id": "4a7219464fe9cd88d591d7b6541ac3908c2969905aa3891f7fae9c311fb6362f",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "e93a3b2889d0a8e6eb3027779114d02e1c7d588d286ea453241fa70d346878d3",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005"
+      ]
+    },
+    {
+      "id": "68aa35ac682fe0dbf25e84ed9aea6d649c7f1e7b15483deff7e2e678ee874f73",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1146",
+        "TS1005",
+        "TS1128"
+      ]
+    },
+    {
+      "id": "83694bc179c16cdd984139ee72549342e4939b1acf8fef8c354f6e5d8c8e8870",
+      "before": "fn",
+      "reason": "DeclareClassFieldHasInitializer",
+      "outcome": "tp",
+      "syntax": [
+        "TS1039"
+      ]
+    },
+    {
+      "id": "46b9a7dff5033a9175f95bb80d34d2259c9c40d3302edb47b58978bdbcc9a998",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1003",
+        "TS1005"
+      ]
+    },
+    {
+      "id": "49fea8c941da1f424f55397727e534c18aab0d105f1b09229f13d914bd224f40",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "790a53eba140942fc15b0558f0cb16817adcabee3cf7be355dc284cecf7dc62a",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "e251e89bafb5423afb444709d3749220747c33f8bcaee993205d8f42d6ac16f8",
+      "before": "fn",
+      "reason": "StrictEvalArgumentsBinding",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "407a62eb6d1a93d2026a1cad462baf000850851167645921f703d039fddcb6c6",
+      "before": "fn",
+      "reason": "InvalidModifierOnAwaitUsingDeclaration",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "ae9af0af1c916dfb78bab7d84523fce352876601d30b18f095b74b7e0e4b5057",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "56e11460cfe15ccfa7e7e3453762a7dc6d506712fd2961f6ccbf4119eeb5c071",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "084b135c8c3e92894dc1af245abec747f48ebaf05f362f8b9d362e32df53a0d9",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "e8c16fa0f9864113f284f45ca94466f4ba4ad9a328f5b2bc5d297d35163d4298",
+      "before": "fp",
+      "reason": "Framework fragment",
+      "outcome": "fp",
+      "syntax": [
+        "TS1005",
+        "TS1128"
+      ]
+    },
+    {
+      "id": "44674bca76f982cecf5ed3b1b9776a5153cbdefcc3d9918d9706775726c349ca",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "8cef6efafc4a22513a7c92b802165b2718e32f0895387e47ade45a10c6af230b",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "e85710b40d0b2f03a4dde9ad3ec03258b38ac819d69b2d779a8acd6a8ebcd67a",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005"
+      ]
+    },
+    {
+      "id": "e79f39fb3f01269d93346e527f6a78ecdbec6f6eb25f02241277ae406d29c729",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "4289b78886f2e82368b20d260e8caa9fe27985b246bd4c2b2915dedceacc2efb",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "9740c19d70b0b9d3adefd63ca5f9a9e512d2359de2f98fe03cfa559a42a19068",
+      "before": "fn",
+      "reason": "UnsupportedDecoratorExport",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "578addf1739bd4b2ae9b13d7e6a6fd21bb51e15db2b6ed80f3a2ad334d61e915",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "tp",
+      "syntax": [
+        "TS1222"
+      ]
+    },
+    {
+      "id": "7bfc29afe90f07b6c6f35937868166864ebbfbceaee7cdd3e1ddb591bf3d3bac",
+      "before": "fn",
+      "reason": "ParamDupe",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "bc977662ba56341ae0c6853bd848df35bfbac09a0c7eaa1a8b33c059ecb102a8",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "2a16f2944e15550e5974f27368bf4bbaa37d3294b040ae49bf19e56d4bfaf623",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "c628cd1c68183573acab60dbf4f3bf8bf51e0793f3528f98cfb43d95a8d42ccd",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "ff8228f36cbb153b73049083545c7f3c9477c56a2a9213f0043091a6a4548226",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005"
+      ]
+    },
+    {
+      "id": "d8186c505a6ec77a2ef4f067c2a8aa5ccb3017ed5a8d64e80c27b8fce38dc6f6",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "bf49ae74be33ddc4490ea65a03be9082493c1ec2448761fa9979071d45a6144a",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1478",
+        "TS1005"
+      ]
+    },
+    {
+      "id": "056197f8dc5fdc4af63189726ef3cf75b216cf7d9efb84afefb5a1030693d2dd",
+      "before": "fn",
+      "reason": "InvalidModifierOnAwaitUsingDeclaration",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "91a88e004dc9c98ec26b46254411f35ae7b1109b2f3be7ea9b89af4949ac8f89",
+      "before": "fn",
+      "reason": "SetAccesorCannotHaveRestParameter",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "c37db8404cdf4f4b2f90b240ea99d6538fa16619e441589f5735c8990faa88b2",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "589ae58b40931bd456ada8809bc599833b0c27d416e129df5c1df019bfab70f9",
+      "before": "fp",
+      "reason": "Parser disagreement",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "fb9d331d5a2e3a7595dcbc223e5673904a8f003ba1245d171c7086b9330cb483",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "5292c81d578359c1c225ecbb7628d5349feebf544465b433d7aef7795aaeb500",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1146",
+        "TS1005",
+        "TS1128"
+      ]
+    },
+    {
+      "id": "6ad865c09822782ca18a54d68b13b917e98b88f9890e5f20012c56b2ff5f2826",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "869ab0803529a4363ba3e81eec905e5c0a92732173b3d7654cd189fc062a1a4c",
+      "before": "fn",
+      "reason": "InvalidModifiersOrder",
+      "outcome": "tp",
+      "syntax": [
+        "TS1029",
+        "TS1029",
+        "TS1029",
+        "TS1029",
+        "TS1029",
+        "TS1029",
+        "TS1029",
+        "TS1029",
+        "TS1029"
+      ]
+    },
+    {
+      "id": "9277846af0573d2ba04ae57fdb594409886b57d668728e710a7c02940a30f6f5",
+      "before": "fn",
+      "reason": "EmptyTypeParameters",
+      "outcome": "tp",
+      "syntax": [
+        "TS1098",
+        "TS1098"
+      ]
+    },
+    {
+      "id": "515e862de958c7f07d9834efa68623b58bec161a6cff42eb9cfafefe213a51db",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "10761c710dc7c3929220eebf95d96a087e54f1cecb53c514c46bae0b8ed4ee82",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1109"
+      ]
+    },
+    {
+      "id": "058fa359812fddf18c61669bca908a26357b577c4ce76ae0e2663887ff5313ff",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "1afbf26477052c59d3a39a4a934493cc8dff72e374e2f1559fdd9428dc79aa6a",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "759068d049310646e5665d5ac08f01daf7e7faeb1c91664bc0d73b167a142b25",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "ac2f2eeed5972086d9c7dc40a59c90aa0df103b419c3c4ee42f55a0bdc861044",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "872e90d6dda2c75e9c7eddddf5fe87484b586d419b34fbfa36b4836686f14778",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "1b1b008d7fef89d5842e9aec552ea306accf6e7b9d07f89623441797cfb37ce5",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "7213d7cc5d9091384df36db0dbd69124ed4569d61fb6e05fc0e1d35d173cdcaa",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "ee123e0b926ed66716a2219f91b9b5577e7df87d23d71d974333afe381c007e8",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "tp",
+      "syntax": [
+        "TS1194",
+        "TS1194"
+      ]
+    },
+    {
+      "id": "df5cfa8e66a913ed8057873b23bd8e243e96ebf74eb67d69e23f88f0d13f20dd",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "99ed92b9b2dd619786581278c90dd486aa261a288a3324ccd17a64585a39721d",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "8602d152773f71401a7e8eae20975d9a1aced7df9f5b968896f5ae31e6d3fbea",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "76a319f7f3a786dbc09eabaad8ecdd8e57087454d238b1a340ae5282e4accfed",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "cd083209ec0e501c2985872afaed040354189946369caac59a0aed4d8b09a534",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "a878d516bdaa1fd9d30d50baabe45a4b0b52f381f46f659fbfd2f031d37df9a3",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1110"
+      ]
+    },
+    {
+      "id": "e549c9ea63f6f1e2bc22229facd20b2064f461e08280ff9233983f1d8c854a9e",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "2b3a412ccff4cd0d3ee6e8aaed8d103b0c5dbca51874889e4e46c1ce99a07521",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "13601cc30af317e8abb1e1c73633553a4574d6c61ef4319c33588bfdb27cb244",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "3f682ed23c43a2297aebc1d4376f3b9556f32fcc538072256e12ff7b29be7003",
+      "before": "fp",
+      "reason": "Framework fragment",
+      "outcome": "fp",
+      "syntax": [
+        "TS1128"
+      ]
+    },
+    {
+      "id": "723a58bb1a2997f791cac83c4f04c4a742441a84ac8ba0d5e31a7cbfbd6dd3ae",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "370b32ea5423dc5449b52be532cae0a66aa4edbb2fbacfb8643a88064f284c21",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005"
+      ]
+    },
+    {
+      "id": "add9b9a69ad045d1ab15721842dc46f58e864617465777ef2c6906095ce06a68",
+      "before": "fn",
+      "reason": "InvalidModifierOnTypeParameter",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "7ea922d2437155bce28c345fbe1e1770b18189a6ce3d855e46ef5709748bc6ca",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS2819",
+        "TS1005"
+      ]
+    },
+    {
+      "id": "a638232ab0b58b5ad4911c5fcb706967e5d9b8bd545894e167f1a0702e8680e3",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "96cf8c931662ccfd7abe305fa657a6c4601af256f7b1319e7cf4515aad60e4d1",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "ab2a2d123bf08350fdd817cb7a452c10db4fe44130c12bef35722d50a2866a1d",
+      "before": "fn",
+      "reason": "InitializerNotAllowedInAmbientContext",
+      "outcome": "tp",
+      "syntax": [
+        "TS1263",
+        "TS1039",
+        "TS1263",
+        "TS1039",
+        "TS1263",
+        "TS1039",
+        "TS1184",
+        "TS1263",
+        "TS1039",
+        "TS1184",
+        "TS1263",
+        "TS1039"
+      ]
+    },
+    {
+      "id": "d91b86e57628dfd237aaaafe2af882e9c5b6dc497725b81f3fb8f8f6c735b346",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "9e5606300d2f29f84f73c0df8c940f155553820e5da78ffca475055503cd7242",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "4063b094c928ed4b756433d710184cdfb76f165125620acf543ab13ba91b7584",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "254e4b2327e2d9d40a51f7cc8b2c828e3e56badba117b687a39e421b34cac02c",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "1c8cf02d4e3645665cc5dfe4305bf4a7b6c32caaad123252ed241d49ce2ad4e5",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "tp",
+      "syntax": [
+        "TS1147",
+        "TS1147",
+        "TS1147",
+        "TS1147",
+        "TS1147"
+      ]
+    },
+    {
+      "id": "acdcea6b6824e92ffb5a4826eeaeef83d2bcc4c1cef9c06e69ad9a4e64e05ce5",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "68551eb70f3a4477a3392ddcec2df685b01a276fa7f3937affcb1e66d638fc59",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "5cb387f4ee8e8497a65b06895d8c141da04d18a28668dde71a06fc7d771d7a44",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "df87ba8db031971aad6451fff6da0e501c484c7603b522cb7e775dc5bdd5152e",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "0a8a6f961afee55f61dac8e540f1f7527f7e855285c378de20c33f13e9a988b8",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "c4a0e701ade3268fb03ba52fe586623fd18746fbebad1bf646261695975bcd50",
+      "before": "fn",
+      "reason": "UnsupportedDecoratorExport",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "6c509ffd848f1e764f6cfd06a6fee622d230775a50c0b475be3612712683bcf8",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "tp",
+      "syntax": [
+        "TS1063"
+      ]
+    },
+    {
+      "id": "4415af23cfc4d78520b1ef110cb3ea4a3f33e432e23a2fd31a88ded03434efe4",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1003",
+        "TS1003",
+        "TS1005"
+      ]
+    },
+    {
+      "id": "a1c4aec1af52e97275aa2876f093f67603906f170822b593701e41a1a84f6244",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "1ebcc9d20290c63ad1bd23cf0fb9d0ee0db9bb941394b984ca2b72a91f6d73bc",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "d33cf6f28fc84f076aeb0f2ff0f3b424be4554736116ba263e62bb3099856021",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "6dfcb917f6cec802d05ca7a76ce07129d32eae998bcde992c0508a8de24e9244",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "23d74d584eecf6f22f3e447707e5e09a7c4342bdcac128ea96655ce8738c823c",
+      "before": "fn",
+      "reason": "EmptyHeritageClauseType",
+      "outcome": "tp",
+      "syntax": [
+        "TS1097"
+      ]
+    },
+    {
+      "id": "68995770d140d515d6206d7c500c40d282c27c7f1b7fe3f713a68c0ef24a5403",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "ac2a25589313fc01cd9c289206448c1ee7fddcd377fd2abdd6049b97e469ce7b",
+      "before": "fn",
+      "reason": "VarRedeclaration",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "68306742b69ff1da0cc2c7f41500f332b14f639c83f6151357770be11eeb91da",
+      "before": "fp",
+      "reason": "Parser disagreement",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "fffb43061bd072a1102030e766b2fe74b735e162e8ddaa81310128bb9b1f95c6",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "21023957ad7d57ddc33e5158479f252511fda186b1c62d4ee2f3e288170836cb",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "e564c753cf8df7e028b77fd2381003e6332f17cc195e7e7a9f07c4ad2afbe5b5",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "3647ad5ea290ad90f2140d2aeefa25c80c2b35f330e35e5525e00e7eee796197",
+      "before": "fn",
+      "reason": "StaticBlockCannotHaveModifier",
+      "outcome": "tp",
+      "syntax": [
+        "TS1184"
+      ]
+    },
+    {
+      "id": "e9f57d8abe95ab3f15f8cd184247e0a0485ff4242b57304638c2ff8e399a3ef1",
+      "before": "fn",
+      "reason": "UnexpectedToken",
+      "outcome": "tp",
+      "syntax": [
+        "TS1015",
+        "TS1014"
+      ]
+    },
+    {
+      "id": "bc3541566dc15708c34d442f8028e202acc8f9f3e068e64e103f96d16039854b",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "d761fdeea8ab3049b742792f4edbb91900057ea3ec8c9df8727dae134c332eb5",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "c2b25d694a43b78d47516723667ba16aa38e41acca66dcb2d818406767bd110f",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1003",
+        "TS1003"
+      ]
+    },
+    {
+      "id": "1531a7af6dd397fd7c2be609d3b294c5c4be506c783e63df6a99c4e491570670",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "64a1ba6cd3e30cb384113e60c32c5b1f67c08000b2320162617797007e25caef",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "09b8b066315dfa3d780e73a0a1150a5fc87f2b25f904a6a81f3c032ce3fdbf41",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "adf489ea13ee0a78ec68afae073ddbaf11e516c9df26376af1ebe50161cfcd7b",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "4e600141b85d0ac6ded803844ba5429cb2d9119acc5146eeb1234632229a2d3c",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "1dfcedefb7de60a086013c1a4bc0d7d20e30d74d12d7cd435de8ff81d286fc02",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "e650671d8a30a2f8517308a760a2911a93b7e47eed2122c6952390e94f321593",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "551931b0ea7559c13589d8908f66a151e7e7ba7ff7188ca8c05a4d20650c69c3",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "8299ddb2c9c7e926fb35462cae4aa00500e16bd947fcf2deea579267917ad706",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "ed7e57cfe6c6266bca70885b6e7f999a5666d1ceffafd14420df322a0975f3ac",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005",
+        "TS1128",
+        "TS1160"
+      ]
+    },
+    {
+      "id": "ed54ebb506f01d28c3f1b034187ddfa2b10cdc750df2726cab8809e892a490f0",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "e95e987b64d4d0db44681489c1f97a7a35bd949ad4a7411e324eb5521cc5f073",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "ea61420ce169b0705c4fff548e34aad9bb64a1b45bd25628c7fb728aefca5561",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "ddeebabfad2586b198075428f3f28b71af217247309e4c7d43d1c1d463af3b9f",
+      "before": "fn",
+      "reason": "StaticBlockCannotHaveModifier",
+      "outcome": "tp",
+      "syntax": [
+        "TS1184"
+      ]
+    },
+    {
+      "id": "4bf68713d022d29f107f17409d8795c69e7492872db95969bf65c708931bf8e6",
+      "before": "fn",
+      "reason": "VarRedeclaration",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "3666f81f233b1778fb4efa065ee17b74384e83ea2a30226692dea7a1439a0726",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "66e2e77a3382da6ed99a22f857a0e6ba887de62b1f6a30010b65906fcf37e250",
+      "before": "fn",
+      "reason": "MissingSemicolon",
+      "outcome": "tp",
+      "syntax": [
+        "TS1029"
+      ]
+    },
+    {
+      "id": "34332643ee06762d8772cdaadd9c373d83f2cefaf66e92a43406af5b594eff8c",
+      "before": "fn",
+      "reason": "ClassMethodHasReadonly",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "c88b3f05956a42fb35a3c2e428bb412c5dd616788116ef3651e853107daf58c7",
+      "before": "fn",
+      "reason": "PrivateElementHasAccessibility",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "71bb4998f8be566628484a80b2762a911c37070c9deadfcfcd8a082f8bcb1934",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "tp",
+      "syntax": [
+        "TS1264"
+      ]
+    },
+    {
+      "id": "4e84fdbbff71034d8b61d2154f7368a8e469f3c1d43038182c436d9f8d84349d",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "8a6e5325784d1e42388a4782dc107ca7785e0a2a456a132f7badaf537962b708",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005",
+        "TS1005",
+        "TS1005",
+        "TS1005",
+        "TS1005"
+      ]
+    },
+    {
+      "id": "8e8058d32e83bbeb647f81c3cddf90f02065cf249ec817cafe84e2603facfdce",
+      "before": "fn",
+      "reason": "NonClassMethodPropertyHasAbstractModifier",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "49a7f24b331f09dc8e72ffcb21010e6924f97da0fc24f3ca0dc1c54c57961d51",
+      "before": "fn",
+      "reason": "VarRedeclaration",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "a7804b04ea901d4b552cf61e909ae5de528c52e987a4ed1a5da9113011e98909",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "tp",
+      "syntax": [
+        "TS1319"
+      ]
+    },
+    {
+      "id": "02f1426a5bb65cdec8eddae1c5d4be9abb9365a95778e7faae85eaa2978636b8",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "5a34e7f7c763ee7e4e2d6934ab92efc52adaea1940717cb5a72dccb96c66a5c9",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "7a3857bf79bb06357b7d8b76969e008d9d2fec307971f7008981056122f4c6ec",
+      "before": "fn",
+      "reason": "PatternIsOptional",
+      "outcome": "tp",
+      "syntax": [
+        "TS1016"
+      ]
+    },
+    {
+      "id": "66c3f2695f7e28e6d0c2afe777f55dd141509a50afe1f1b6e2c64854962db5f3",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "fn",
+      "syntax": []
+    },
+    {
+      "id": "2a2942a630ac10d98b9f97939ab3678087ba2cdfb041549935e951359593e217",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005"
+      ]
+    },
+    {
+      "id": "0c225cc26d1da7c8ce8e2366bf0e0e2ed80ae6f51d25e1f01e31f95a7a29e1f5",
+      "before": "fn",
+      "reason": "VarRedeclaration",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "c994bfb9152109e4cdae013a7710a058de51317646eb682eb00c6b4c2d5d065f",
+      "before": "fn",
+      "reason": "UnsupportedParameterDecorator",
+      "outcome": "tp",
+      "syntax": [
+        "TS1183",
+        "TS1183",
+        "TS1183"
+      ]
+    },
+    {
+      "id": "75377c602f83f9d45695314c91889bef3a2e28e8ef5fb9be909a4f32e189366e",
+      "before": "fn",
+      "reason": "VarRedeclaration",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "c3bff9609a1837abfdf0862edd37507b8c54c55ee4559c5a7ad00372aa6d5b36",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1359",
+        "TS1005",
+        "TS1359"
+      ]
+    },
+    {
+      "id": "38d16f8f078478ae2fb33f322bf0775aab4515daa61b67f7ed57624f5b003908",
+      "before": "fn",
+      "reason": "PrivateElementHasAccessibility",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "642208207aee198bcf948ca21a4779da40a11eb2bb212eca3e4c31c8f665dc1a",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005"
+      ]
+    },
+    {
+      "id": "9e0609d0586a0ad8020c431ee32f6b76586a7ba5dbd4999d1e9b5256b0435ab6",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "76bd9e70843323432a5c58efe8d5056537c928ef95ee9871e04d17d8c2cd9e54",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005"
+      ]
+    },
+    {
+      "id": "07b3525a36f69c76b7ce0060325c74d97ad6296fb1eb3e5bbd053c23e512c5dc",
+      "before": "fn",
+      "reason": "InvalidRestAssignmentPattern",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "66a9843263767e23786fd928152e2ef8bfd8d50868640093ed61509db2b6e41c",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1003"
+      ]
+    },
+    {
+      "id": "ae5ceacb2b470c2b6c8247ccb14e64c10800aa069e80e3b9ae30573dd4886131",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1146",
+        "TS1005",
+        "TS1128"
+      ]
+    },
+    {
+      "id": "ccb51718993f920119f4e2263a4f93d1f8820ccf8ed897d00075013e96b2fce9",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "tp",
+      "syntax": [
+        "TS1009"
+      ]
+    },
+    {
+      "id": "dd4308a9c9420e3196c1ad827c6d577773e069908c83fa0b5903fb029cace5ef",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "762d0df620ad7d62a1c15a7a9ad5388419471cf6f0042815c4e59abcec105790",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "c4e726e52b1a7e314e69afbdd1c42cde99107aa78d2cba1907ba2e96f7393c88",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "d54f34fc200f9bf2a470920055255dfb8c4f1854e63e6f80da49821266c9fed4",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "19a1a5ac87785a534bddf0f398ffd91296556c8df1a5273922d551d37d09a13d",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005"
+      ]
+    },
+    {
+      "id": "6c3d2fb717a6593069d9fdf1fab72a012aac3766681d48589628a2618c3e0aee",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "1c9afc3ac7820b988031012b9cb72b0b7ed1ab0577229d54d069833daed3c6fb",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "d9fc0771bbbeb65bef13b55398f819f5b88cfd5b3f48480ec9a6acadaa3050de",
+      "before": "fn",
+      "reason": "UnexpectedToken",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "b1b532f518376098c6cd21e4afbf3a0587d28c40f52a606cd2777db9c60790e9",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "tp",
+      "syntax": [
+        "TS1243"
+      ]
+    },
+    {
+      "id": "5109950eaae07b03a0e70a0ca5b8b555b964986b838bddef1db1a9d50640a0a4",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "ffd709dd1e0a11a432928b08862f3feb0a932d883e71f81ba5c6402776afe29a",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005",
+        "TS1110"
+      ]
+    },
+    {
+      "id": "eb3fbc00b809b1b490d667f4e9f6b14e44c7fad21b7f2e11919c7f77306a184a",
+      "before": "fn",
+      "reason": "ConstructorHasTypeParameters",
+      "outcome": "tp",
+      "syntax": [
+        "TS1092"
+      ]
+    },
+    {
+      "id": "afc127cb2d0b2d5496cdd86cc5fc12e869194cbe374b4f181441b597cb05b514",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005",
+        "TS1005",
+        "TS1005",
+        "TS1005",
+        "TS1005"
+      ]
+    },
+    {
+      "id": "d35ded0a5d637b7262c1f49ce665dc06df4ad3bf209dd8dae72e9d52dcd61291",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1146",
+        "TS1146",
+        "TS1109",
+        "TS1005",
+        "TS1005",
+        "TS1109"
+      ]
+    },
+    {
+      "id": "28191951ac7b745af0cc1177933f5877a7ee9ac5c046ca4f74639c2e07bbaba7",
+      "before": "fn",
+      "reason": "EmptyTypeParameters",
+      "outcome": "tp",
+      "syntax": [
+        "TS1098"
+      ]
+    },
+    {
+      "id": "4d046d95430ce9cd05701198610ae10614df84b6913b9258391d0441047f84c5",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005",
+        "TS1005",
+        "TS1128",
+        "TS1128"
+      ]
+    },
+    {
+      "id": "ec84e25804818f6765bf24de7c277af7393c25e2191b8a5729d9a17621a061af",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "9ccc61680c911512855986f16cecaffb8155cb5160daf8da1ee998fc0e394099",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "de0939b5082053838727d8a7a86940ee3f47251b234ba3659c9646a04c734262",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "d49d19de6fa980756aa5ae5bf49c4575bc113ad066a9e3b9afdaab70ea4730a9",
+      "before": "fn",
+      "reason": "UnexpectedToken",
+      "outcome": "tp",
+      "syntax": [
+        "TS1097",
+        "TS1009"
+      ]
+    },
+    {
+      "id": "4bc4dcd75c839ac5781ea4b1ab0d19f5cbefbc8470a758712e32ace944d56964",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "99d8fb742701e509a07be2dda8f885683b8c1c59d1456fef0682d1087b38ccf4",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1146",
+        "TS1005",
+        "TS1128"
+      ]
+    },
+    {
+      "id": "6a971211198b75ee352590933159288e7001275b192f7e755d61bfe23a3057cb",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1003"
+      ]
+    },
+    {
+      "id": "3db470b0691ba65bf2a34fe529f343ef4d55eac9b3fb8f02a932cd4c7ac091c0",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1109",
+        "TS1005",
+        "TS1109",
+        "TS1109",
+        "TS1005",
+        "TS1109",
+        "TS1109",
+        "TS1109",
+        "TS1161",
+        "TS1011",
+        "TS1434",
+        "TS1434",
+        "TS1005"
+      ]
+    },
+    {
+      "id": "5cd9771ca3d67428ce4c62bd91e99352640ef56ca65e295d7af881dd6760566f",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005"
+      ]
+    },
+    {
+      "id": "9a8025756dd6d2e47efe6493b8169d98a6a366d548301807d2a4b9d46a49cf81",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005"
+      ]
+    },
+    {
+      "id": "4cf14f94e0a0150654e83d25215f7b1bd7be0bacc017526791f04fa210b4b8bb",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "c253d1c14b99bed0730c960e0b5bf9f6e6d98b1378c2583a471c667c54adbe94",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005",
+        "TS1005"
+      ]
+    },
+    {
+      "id": "572b566fd8ea824bf5458025ffb65412b976582def9d16a6b0e2727c500279fa",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "e7b7663b909cfb37a84a6ebc8f995a21c50388655b1d453f71a62460b964375e",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "87d8916a24c42cf903798225687b66fbc136a0ac0167a5f502bd29ad11b3d514",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "5372befad11c921468256251aef55e489f1afa8776f2b4eca5303db1a81bbf2d",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "11f63dc4a3bc6f7d6bdc30901802c6dfd8aa1c31aa45db4e09432ef7cba042bb",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1209",
+        "TS1209",
+        "TS1209",
+        "TS1209",
+        "TS1209"
+      ]
+    },
+    {
+      "id": "beac133ef9048a28ebb982f5e5926091fa0ed771d0b079c3dfb4d5db4febda13",
+      "before": "tn",
+      "outcome": "fp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "90e5b9c018161c5d2e1836af6b2f69f1a776e24b5994b30291a4ff69ef854d5e",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "1ba653b0bdcdf4d333d504859d798e6ae3bd1c85dc0eca10da2d356049462578",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "fcf82cf43df888ae4d159c2aa59ea92dad62cf67b64fd401829d56983b3c2cdb",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "5fc2f36acfa16acf371b91ff33aa046ba91932b658d007373f408629455c8ba4",
+      "before": "fn",
+      "reason": "MissingSemicolon",
+      "outcome": "tp",
+      "syntax": [
+        "TS1029"
+      ]
+    },
+    {
+      "id": "d4fe2af56e3ca9a504f54f2634c8f4c7669ab225eb8a130dcd91eaa1c8a7bd3d",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1109"
+      ]
+    },
+    {
+      "id": "8624d4706007627d102de76f884d5b15fead65bbd149c72d0c73572fc28569f6",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "cec5b68de0021ad5679d98727559b79675faaf7b789a447c405dcf772f59d160",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "4b13f6bd54167890402af49c895ca7b47a7e86df66c113657576aa31178d9104",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "024d0783291cfc638f2ee9a8d0f697769b2f00106aa3ebe3578a58790b148b89",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005",
+        "TS1478",
+        "TS1005",
+        "TS1128",
+        "TS1128",
+        "TS1128",
+        "TS1005",
+        "TS1005",
+        "TS1005",
+        "TS1005",
+        "TS1005"
+      ]
+    },
+    {
+      "id": "7f85fbc52d2ffbdd9a4d7737813f10423d53d73c37fe4dd0d0153fd43e4ac322",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "ea13a5695e764062634703cc9a33a0071b229c6cd6d6fc5112af36f254f73362",
+      "before": "fn",
+      "reason": "StaticBlockCannotHaveModifier",
+      "outcome": "tp",
+      "syntax": [
+        "TS1184"
+      ]
+    },
+    {
+      "id": "c22fa7d81e4db4933462089f3d60b48ebd2e4e14ba2c711b79b832975f308397",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005",
+        "TS1005"
+      ]
+    },
+    {
+      "id": "77d2dd8d7d47ad366b9d408590bb9c52313d9a0554ee4e12121f9fc7eae39367",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1477",
+        "TS1477",
+        "TS1477",
+        "TS1477"
+      ]
+    },
+    {
+      "id": "e0df9f0f0d43f3dd5baec0c0614e255c3ab1d0dd1be58eb466c3d1eb3f0ce1c3",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "9741f5229114340e1261ff318bbbd65c463a2c1a0f6224aa0a21cbc73e9d16dc",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005",
+        "TS1109"
+      ]
+    },
+    {
+      "id": "a51393b32204ad5116f83c180b97b4163384060ab9ca886c6eda1251016de503",
+      "before": "fn",
+      "reason": "VarRedeclaration",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "f35b5a77d10272a391f8cc01a82758a3230117559c062177d168ad38353736b8",
+      "before": "fn",
+      "reason": "StrictFunction",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "5615657cd2c27f3e863d216e1b76bbed5c7fbeb488fa501098116512c2a80230",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "20622c0da49029596bbf2f24b8fb80bc26223738d063b03b94a95633ce44bbff",
+      "before": "fn",
+      "reason": "ExportBindingIsString",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "208b9a7b4491f888039314675ffad3b49a9ce9a76df65afda368c4f22d4c42de",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "734349cd21b6ba4ba1444766af3cb06f0c4e71c41e364e461acc1a480546b084",
+      "before": "fn",
+      "reason": "InvalidModifierOnUsingDeclaration",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "d5da92dbd1792fbe48bff011b7e9630d187da00e21fcd8d8fc155a585949c2a3",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1109"
+      ]
+    },
+    {
+      "id": "affbd42e4ce71680f6ca5c7f9076052039db9e8304f06f955822ad1ad5c44e5f",
+      "before": "fn",
+      "reason": "EmptyTypeArguments",
+      "outcome": "tp",
+      "syntax": [
+        "TS1099"
+      ]
+    },
+    {
+      "id": "cc49d36b6c09bf56a8ae9f8882c029cbfa9d04e2564c5e688f7e74b59f3baea2",
+      "before": "fn",
+      "reason": "StrictEvalArgumentsBinding",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "614ed234ec6532d4db3d7836bfcd6922b207bc06d45e6c02cddc4aa425c998fa",
+      "before": "fn",
+      "reason": "NonAbstractClassHasAbstractMethod",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "00039b8003a16911da75c3646da358af58bf939bd322136e965a61c4d0172bcb",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "20c0595f5600042624d10ac67ec431ff44285839de28dfffe73f7f40ad60fe0d",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "975a85eae9cd5337c14ae389aecb5be0f70a5afbbebd30f4ffe20aa4e9d013ef",
+      "before": "fn",
+      "reason": "ModuleExportNameHasLoneSurrogate",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "125fea19a171146da38517a7238afbc84688fe82ff5301849cd8711467f04811",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "25683b1a037839d2378bfb6fd7995646e482f00c4534688ff9603f34c35a658f",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "cc08d41e5f69a4a1a4169726e64dd1bca77d610aa4d6ba98c00c634a6333c882",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "10f6980631cca8d3e591c2e2c5de6769192442dafdeb5b5711272e04c1d63165",
+      "before": "fn",
+      "reason": "EmptyTypeArguments",
+      "outcome": "tp",
+      "syntax": [
+        "TS1099"
+      ]
+    },
+    {
+      "id": "69274a1301364ece1d6a86054b4d161862deafc97c68d526df572f79e147cde2",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "7e01b8cdef165c212c142b0ca2916453d2b02814c20d66d4720b02859262fba1",
+      "before": "fn",
+      "reason": "InvalidModifierOnUsingDeclaration",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "9af5cd087a9a41b3f2453b787e565a09f2b56a409493238c3c7fb7fdb2db7036",
+      "before": "fn",
+      "reason": "UnsupportedParameterPropertyKind",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "a80a4e86ba1d291c0b28577bfa054c9603a543b1b2162cf16e3dc0372645e252",
+      "before": "fn",
+      "reason": "UnexpectedToken",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "26bd93dd1c2ee78c0176b201aa6800eeeb7cad8e971db593dd765118c9e5f5aa",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "46cc016ec3b37abea6e5489c019441e1619c19aaacd0bacc380b2d7d799243c2",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005"
+      ]
+    },
+    {
+      "id": "681a2a45d6b3cbfb6f5206d9422044b5326686f643f4c6bf6f6535696e9167eb",
+      "before": "fn",
+      "reason": "UnexpectedToken",
+      "outcome": "tp",
+      "syntax": [
+        "TS1099"
+      ]
+    },
+    {
+      "id": "cbaee181baed0a546a842cfed3c4b084642ed44ff1e3854c22ce5d553e8be6c7",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "2d7f8b5e5edaf3ff2ad176c19d804dd31a4d991c28a137eb2f33b05a3c4125d3",
+      "before": "fn",
+      "reason": "EmptyHeritageClauseType",
+      "outcome": "tp",
+      "syntax": [
+        "TS1097"
+      ]
+    },
+    {
+      "id": "e0e15291673c1051dad2f1b2674107159fdc685cca40f9decd2b3853aac098dd",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1144",
+        "TS1144"
+      ]
+    },
+    {
+      "id": "d94e41a285cd07a7a0c32cee98e2128ddfebba759705e9c35ec579d01ed05192",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005",
+        "TS1109"
+      ]
+    },
+    {
+      "id": "edaeae7bde286b14ac6610046345103a9acaa8d4d32ece0790e0e860d16e1baa",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "aa028cadc3b9853e07c23c363c09e2e0ff6bd7bb27cac234f576f0304e056d88",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "6e3a7132f7b30ee59b873f3900649b5546a7a466f98bd3a2f771cea7b8bb7ed1",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005"
+      ]
+    },
+    {
+      "id": "422417971e37792195752360e50ea45521b3ad237ee232ff3ea8c64f244dd410",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "tp",
+      "syntax": [
+        "TS1095"
+      ]
+    },
+    {
+      "id": "8016995b0f9beac9184c11e25843fc82535a600b17947e0b3840b46f97465d35",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "c8a2756186273ba095a4a0e9885db1675b0f5d57bfd4e6dcd2ff75f9dbd1cb42",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1128"
+      ]
+    },
+    {
+      "id": "b4ae69b3209de09fd0a5cc861f7647b22c80579af3241967da53474697844cbe",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "644a4024752d5494129e597a3ec02c32f0f1df86220930265d694fad5c04e1af",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1436",
+        "TS1436",
+        "TS1436",
+        "TS1436",
+        "TS1436",
+        "TS1436",
+        "TS1436",
+        "TS1436",
+        "TS1436",
+        "TS1436"
+      ]
+    },
+    {
+      "id": "63bd218519f23e2b6c240deb41f378cd2d7627b99d882e2ee0adf9afdeeece9a",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "e51d1a9f5f3436e7e7c2453100f97cd9dea929433a66e2d1a222cfd9c7359bf7",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "6682f3583ba7e9f5d2b56d524ad27a91c97115b379f5a9f01ec2b71369017772",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "d496a50f6574ee1a620159b2a6bea7830c1bea31403a0c92ae576a6f1d2b7f2f",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "15ab849102e7e0fcb6caea94d044ad413bbd694de94ee784c4d2d3d47870a661",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "36e5fc3f210109be097a8a5d66b16cca8b35ed309ae77b5c40af2f2c55316336",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "93f72d3cbdeda46ca7b208f479e124f25ecdad1b405a468df4c997d957400bb0",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005"
+      ]
+    },
+    {
+      "id": "8045c9ea4f6ec564d9f8d9e73bd0abe0bb9d7c5b1b9a22dce036744eb90a9339",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "693ce4c79f1782045e0d7566e7215bacf4617ce9cb186164dd372ad99ffa70b0",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "23858f65384040ac24a1a0f137bdc05c843439c9da65291a15bb34c623ef7350",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "2325d6633fe0aeb18077a6648b3a3db8218d7cb2fc5d7430ad4fab2c3107d259",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "cb987e34a90a53cc3f693d3822919d55644dfacf896354e06bf0e62ad8da849c",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "a566a359df6870499e5ad209377dcf7933afd418d6f4d4e7d6e113f3197265a5",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "82361da7c37b9fdda92a4a27e2dde857a1e150292556445bbb01cda5b2f4cdf7",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005"
+      ]
+    },
+    {
+      "id": "29a66fa1df3f04116c62f4c444135a1d79397ceb64544eec39714ceaf61f9c57",
+      "before": "fn",
+      "reason": "DeclareClassFieldHasInitializer",
+      "outcome": "tp",
+      "syntax": [
+        "TS1039",
+        "TS1039"
+      ]
+    },
+    {
+      "id": "b2640630319424456c3b5beacc90785a6c8e1beea6fbad0eb7fad66219b2ce8c",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "59b76ff0a22de446b6df889b01f94bab5cb11d2530b3e731f6feb1012885a517",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005",
+        "TS1109"
+      ]
+    },
+    {
+      "id": "914f8d2bd754e7868100b4eae055cb7fe7314d431130824638cee80af9d67674",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "4f0f68f5d6dc667226e3fbbd8f894c240e63b5829ad7979eaed3ea9a1564d3fd",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1110",
+        "TS1127"
+      ]
+    },
+    {
+      "id": "7929bb346d04f34871a3d7d0dd84514b8ff3da52de6276b19643d47cd5f9f596",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "fn",
+      "syntax": []
+    },
+    {
+      "id": "d3d7c955403887cbd9a7fa6ec0a270dc7b3f98c7ccdd88f6c375d63644a3a41d",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1109",
+        "TS1005",
+        "TS1134",
+        "TS1146",
+        "TS1005",
+        "TS1128",
+        "TS1109",
+        "TS1005",
+        "TS1134",
+        "TS1146",
+        "TS1005",
+        "TS1128",
+        "TS1109",
+        "TS1005",
+        "TS1134",
+        "TS1146",
+        "TS1005",
+        "TS1128"
+      ]
+    },
+    {
+      "id": "c5f3b978a36b8c674538ee23e74aa40f32fcff785e2e0f47269db22fcb3712a2",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "5495f99bc9ffdcba0c707b4e99b9f1bfb5aa93b5c2c384e3942b74611d124a48",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "60ea3b3e0744f4728472e50ba5667c5a87a6b5f734c08a9ae28e013ac359c7fd",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1003",
+        "TS1132",
+        "TS1357",
+        "TS1357",
+        "TS1005"
+      ]
+    },
+    {
+      "id": "ef12e16b330c789aa66f1f32d9ef83c090e0f1258ca203fa38c7f30ce04f64ed",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "504924f0f8b7fdbbc0ceb99322860a41a6bae03749012b03e7d5ccd885161833",
+      "before": "fn",
+      "reason": "InvalidModifierOnTypeMember",
+      "outcome": "tp",
+      "syntax": [
+        "TS1071",
+        "TS1071",
+        "TS1071"
+      ]
+    },
+    {
+      "id": "5a9ab608fa84dcf959dc3baebc46d21982d6c012fc8219fb50b76f2e952733b5",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "96beb2825696480b6e409ebfe70f5a2e94bc49a3ea7ccf6177323328a95cbac3",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "a0afd6e3a524ce5c1c452873b68831dbdc07e27b7a378bef8e0630a5b050c6ee",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "3597a7ce274cc17443f835a883b25c89cd29b777cccb27f4ca17e8adaf0038b2",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "tp",
+      "syntax": [
+        "TS1194",
+        "TS1194"
+      ]
+    },
+    {
+      "id": "9a3d75117249fd09448924b6e7829904563547f34ef0d502c3b6e3fb01af449a",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "83b17dfb626aa2e146a6061f05dffe4b29feab7125f87f82c3e8dc1a69d2516e",
+      "before": "fn",
+      "reason": "EmptyHeritageClauseType",
+      "outcome": "tp",
+      "syntax": [
+        "TS1097"
+      ]
+    },
+    {
+      "id": "cecbb0db6544ea4ea1c205e3f3c5a6c63d4c3ec3ba1c32d78f3da6c3e1ca4eaa",
+      "before": "fn",
+      "reason": "UnexpectedReadonly",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "5d3213779216b26fbf1a91a9a2f658fc1d36bf751eca24e19e52c65825724311",
+      "before": "fn",
+      "reason": "VarRedeclaration",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "31fd05efd2f83ac9c72c2764e035e388f820ca2ad539a2ffc8fa34dc00da9846",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "a9db9f00bc5d32ba23a382481f34480aa3966415c14b86c38bb0f7c741d9458d",
+      "before": "fp",
+      "reason": "Framework fragment",
+      "outcome": "fp",
+      "syntax": [
+        "TS1005",
+        "TS1005",
+        "TS1005"
+      ]
+    },
+    {
+      "id": "d2368eac347ea605c0fa92c2e9203edc9a9ec23bffdb996897358a2d86bbc991",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005",
+        "TS1109"
+      ]
+    },
+    {
+      "id": "71423e0993082ebaceffdeefdf9f59164e07a52f969db77ca6f652881506a862",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "tp",
+      "syntax": [
+        "TS2427",
+        "TS2427"
+      ]
+    },
+    {
+      "id": "c190265003eb77c182386936a14bb3356278f9a2d64ae100f679d94317c798be",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1110"
+      ]
+    },
+    {
+      "id": "0084dc3adde39f00f7fd9349c3a4735420859737400c1e47ed77072f0a99f583",
+      "before": "fn",
+      "reason": "DeclareClassFieldHasInitializer",
+      "outcome": "tp",
+      "syntax": [
+        "TS1039",
+        "TS1039"
+      ]
+    },
+    {
+      "id": "c015a05437d31c31a0ad17f396831e721e233a1efd8960c8c6c939809eec3c10",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "8e7c39b2e9818c68ae9eeb13bdc710fcab4c557c948bec46ce284deb350f06db",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "2df6527ac425a58eed53c85f3ddf7fee18b20c8e68da73237d2fe2736c5b19e4",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "fn",
+      "syntax": []
+    },
+    {
+      "id": "1eb273ede3bde24e1d44e9d2c4e1208e9602149785179f217438824c04647822",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "27b2f0df127f67f83123e33627cc141708fc4cc2d8756a89ef292b874da8b1f9",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "510afb8b3184a8be83ed8e4cdd7550afc71619a4041dc9ad976ca2570d6a58d8",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "23d046d4022d8f0d493e7e258e72a997603f60a6b94b03b7792e51318fa9a8db",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "8e71f3c554a1343b051b34edefc55e2ab53ddfe9c20ecb5aa64280a1d43e8ac1",
+      "before": "fn",
+      "reason": "InvalidModifiersOrder",
+      "outcome": "tp",
+      "syntax": [
+        "TS1029"
+      ]
+    },
+    {
+      "id": "7fab9c777a2ff503139e86732b0151c3ad1c60c600a9c9e9fc9f53bb4dd13d51",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "511173e091827ea0e4d429c3b264b041a55cc4f3d45c1e189ed0fcaabfac1c31",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "e1ee6e5adaaf56cddba878fa0166c59ed7ef005d39f2a96bf1b03cee2834fa53",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "c4a3ec51214c529d29189035fd7606a212367524ec82f49a45e3bc6fd4c61a05",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "4191fad6df84fcf69ac5ce811c44e8022de8b398e66cd2379285679ab39d2d18",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "fb13b6fe6924148e347843ebb96e8ed4702848599a4759495bdac6e9065d3515",
+      "before": "fn",
+      "reason": "InvalidModifiersOrder",
+      "outcome": "tp",
+      "syntax": [
+        "TS1029"
+      ]
+    },
+    {
+      "id": "23eeab2b42f34ea630049c97fe9fb042930fc79d9ec037fb976e15e07a2495ff",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "8ce771b901a11f184460aabe99ed33a90d3a70ea3f387087dcfb9a0c5df189b6",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "4a564b27d34dfc31deaa1883c7efa9884e058fa14141bcee61c55d86519eee67",
+      "before": "fn",
+      "reason": "TypeModifierIsUsedInTypeExports",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "52d66b297f28914433442fde0a18c90ffcdc0c1e6e5ebafaf5f7b2161c8bfa4b",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "1f9eed6c7dab939ac1f9519128d9d6976ed5687fed82f851917027ed337b7648",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "ff27d62cfa7d0a9e968de3558d56633b54eda0e146d24eb55fbc5fe1666bacb3",
+      "before": "fn",
+      "reason": "DuplicateAccessibilityModifier",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "6e9e0c9f4264363233fff17f6a9b9a79baeedc51e803b8720f64dcaec50fa0e6",
+      "before": "fn",
+      "reason": "InvalidLhs",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "63ae86b42d668dd1486de849ac3371a6ca448969013b9fffb1a2c75fe1a9def2",
+      "before": "fn",
+      "reason": "InvalidModifiersOrder",
+      "outcome": "tp",
+      "syntax": [
+        "TS1029",
+        "TS1029",
+        "TS1029",
+        "TS1029"
+      ]
+    },
+    {
+      "id": "17c1c5a2584ecbb850d160b99a4c44e02f0a321f73f2d3d55f039bf4aeff8dc9",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "c5ed052a17174e3e5e624b4396fc7658deab7247cba8017d92605afeb60bd41f",
+      "before": "fn",
+      "reason": "UnexpectedKeyword",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "d62b8c4a4a1ccbf4a485343d8fa0af69dbf6eeeb7ebcf95406dfd1d425c09457",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "f7a0e960decc8f6164cdb0ed0f38ff6e9f5e35f1f5735f821aed4caf42679681",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "6c406e2d96f7f46c4b41c63c8a70fbb1f03d8dc5b1b9befea5792f3ca133c8f2",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "1bfe4121dbe1f6ee8b024b80dc10d272df7dbb7790b327ca205d8c305539fb15",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "340f75a9269d9b3bb2c0308c710072a2343e57fee5fcb3ab78d2f936e37b4607",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "0b4c86818d1863c6e64abc9f496505030829783e9ab83e9da4666e4d10ecf6f2",
+      "before": "fn",
+      "reason": "DeclareClassFieldHasInitializer",
+      "outcome": "tp",
+      "syntax": [
+        "TS1039"
+      ]
+    },
+    {
+      "id": "1c3257e5677b274ae381312444e586c4424b7c89e6f6ceb5924409693e1e32b3",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "5258cdf9c16d72e6ac182e4a4fe9132c66d084a67ee4177226f9e38fae47faca",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "72f3bd38b405e70e8f695358e3caca7fb349babb08a3c22da2f3508c167645b2",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "9d8f937e679c97d2fdbadc33a9c1ee67b9a50b79c855215ef68ad6161c56afd9",
+      "before": "fn",
+      "reason": "IndexSignatureHasAccessibility",
+      "outcome": "tp",
+      "syntax": [
+        "TS1071",
+        "TS1071",
+        "TS1071"
+      ]
+    },
+    {
+      "id": "0e9f86695e12b7b32e264b45dd6abd147ce102c757f2373fe3a4647c35bc3623",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "6e8d59307e0836bbcb0eaeae2be807d5e533075a3baf0a60819bcc69c7a8f23b",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "130d4753e576935075400af45125ac6a1a04e3262ba33d886e31790642fa6d15",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "e2f7991b91005857768adc9dcc7ff7f4e972f8e3c56381c650f7ea39ce8ca482",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "tp",
+      "syntax": [
+        "TS1255"
+      ]
+    },
+    {
+      "id": "420375e887f14b825e41a713b09d2b51ba45b48765afb7fd1e9bbc51a972684e",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "f5a2ff78aa0a0b2aab8e1de8e503f8291097cb95023e71325ce02caf560c9c6b",
+      "before": "fn",
+      "reason": "OptionalTypeBeforeRequired",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "8108d7dcdf5decc75fda433d21b5571ad4e8659b5e5fbc5b3d9ac7144e3926b7",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "278a70d5bfc0587919204804438afbacd15954a6f5f62f0155b74f606d4b6d7f",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "a44825fd4e177c398e71dfcdbaea6af12593b3d8062092a08e9771fc6edd9f15",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "2f6568006bc79ffa535cd12d6da52d37412d7ea2fee722da250e2298da87d60f",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "8daad5e8ef1ac710e1b2c30bb27d53a35d2a179dea13542be6b4b9da8481d925",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "tp",
+      "syntax": [
+        "TS2369",
+        "TS2369",
+        "TS2369",
+        "TS2369"
+      ]
+    },
+    {
+      "id": "8e2892681203bf1fc69772d885428021cdd3411be49bfe6e286b80e48914667f",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "tp",
+      "syntax": [
+        "TS2414",
+        "TS2414",
+        "TS2414"
+      ]
+    },
+    {
+      "id": "929a108acff844420fe9f978d1ca9569f6e22d07f676239e44374205d302099e",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "522a3af338c5a40d2b69f45816474a0d33d603265e93826eea86a83bafad9145",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1003",
+        "TS1005",
+        "TS1128",
+        "TS1005",
+        "TS1005"
+      ]
+    },
+    {
+      "id": "4390d4800c48d02642e86a1487735249ac16aa85aac061964b351d0df448087b",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "da24035c6eaadfc1185b19145dd9afa2e8d3beb6dbbc85ea5afcb07190b5174b",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "45d70b1bc4242b6796c4d64d0ebfde95343e965a9fffd52827fda6ad93dd7e13",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "0c24190ce06ad19067bc95ba15bfe8d479e82838a6eaacc4270bccfd63de2a9e",
+      "before": "fn",
+      "reason": "StaticBlockCannotHaveModifier",
+      "outcome": "tp",
+      "syntax": [
+        "TS1184"
+      ]
+    },
+    {
+      "id": "84f1bd70bbb6ea2f158323194f174a0e00bb3cfd2b10d605cb4459c3ffb49480",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "4bcb431a72a960363f84a3960f7d0569369e556d8dd802b146da6f8968ba9a9f",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "2e7fa23acca63fcdaffdba8b2585100f4ddf1defb9679b92d11b5a43b13c17e8",
+      "before": "fn",
+      "reason": "PrivateElementHasAbstract",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "323eca835fbd42c49250fced5c5939d3034dc96478ca2a1e5843c4c0b467a8f9",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005",
+        "TS1005"
+      ]
+    },
+    {
+      "id": "3518a244220dd8f12d0a7dab34b25eba7616345bceebe65976c20a3bab1d2ce9",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "00a48dd831f061d10f499ab592b36d50d36040e07c0f85bbaa9268fd9d916e32",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "ab7589c9021db857a9ccc9fa421abad236e1b5511ea8f0fb33cc72680f74eb83",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1136",
+        "TS1136",
+        "TS1136",
+        "TS1005"
+      ]
+    },
+    {
+      "id": "dda194de3d3cb1c4a7f7af9201bf660cd10a67cae28decd619d225d29cfc808a",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "50a892e35ea0c7f5a8274c34e14250f76445a445f22f9240342fc3fff6bc10df",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "0fe9a1f0bcc89dfbb5f3f6f87ee20941097fde79017a32355da999fc44f37fb6",
+      "before": "fp",
+      "reason": "Framework fragment",
+      "outcome": "fp",
+      "syntax": [
+        "TS1128",
+        "TS1005",
+        "TS1005"
+      ]
+    },
+    {
+      "id": "fc2a9773034dcba28cf8f91a3110856fc023289a12312aba78fffdd74aac1f2e",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "tp",
+      "syntax": [
+        "TS2670"
+      ]
+    },
+    {
+      "id": "e1176e14b489ae00fb09df04270dda0c620bfa62ad2d46356d204b503d02485e",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "7bdeddde046bd205bbee78971c863cd47fc6334548e2b8fd782bab5f6d4d1946",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "bc62a67dd421daeb19d9d94521f287f62df3e0ac208bbfa20f6f4027f47318a4",
+      "before": "fp",
+      "reason": "Framework fragment",
+      "outcome": "fp",
+      "syntax": [
+        "TS1005",
+        "TS1011"
+      ]
+    },
+    {
+      "id": "366b13250d874b55d48c95a4fe86f1ff66e2bed011eb55e2de2341b1e6ea2b73",
+      "before": "fn",
+      "reason": "NonAbstractClassHasAbstractMethod",
+      "outcome": "tp",
+      "syntax": [
+        "TS1031",
+        "TS1183",
+        "TS1031",
+        "TS1183"
+      ]
+    },
+    {
+      "id": "6b21ae88b5d845570925527964353360d8b2b4eef46955f493b39a0f9b2cb645",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "b8a05705737d43daa8e7d9051d69222abf109498d9e9e1ea680b66f97429c052",
+      "before": "fn",
+      "reason": "StaticBlockCannotHaveModifier",
+      "outcome": "tp",
+      "syntax": [
+        "TS1184"
+      ]
+    },
+    {
+      "id": "fc920cd6f2283d02a9456b457d7ee650d9cad6d855456c684533f63f041af20f",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "53fa71c75de51569e96729770f7a1d4e7d4600b565268be48f14dc0f3e262b41",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "fn",
+      "syntax": []
+    },
+    {
+      "id": "2bc5ea850c607018321e1a4ba2c127fbc8f8ac602025fcdd86851f6b80ceb106",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "fn",
+      "syntax": []
+    },
+    {
+      "id": "6339ff10f5dfda3af32ee7d8fea3b47b90df5580efcd095e38fc4e581ee9cabb",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "76c27b0bf48a1b22d27983dd1620ea6bafc011449a8049b68988b0d02ffe3747",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "d69a68796bc87cf990094b76572567afc73fc373dcabba5db8920bae3e2a3524",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "8c22ceaabe52588bb963efcaf3137d02a0b09751f20b0c27ca9bf1897b50871c",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005"
+      ]
+    },
+    {
+      "id": "a82337ea8a1b0798914896f2b7ed7ca49da1022ffb3f1bfc8db54f1916d08237",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "bd138f8f7583a34847d9afc772df3ff85f70533420ad6b09dab78f05c6d412a5",
+      "before": "fn",
+      "reason": "UnsupportedParameterDecorator",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "d12d80c29340fe5833898d647c5248f4ccf4864a58157ee82279466e036b8af9",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "7f45827c7ecfe378b9227dcf9ff1bd94aabde778b8cef6e63096fb490f368e0c",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "34e66290c900353294f813f3ba8c391efd4851ac9e12a6190d6db314ec9b03fa",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "0bd83e9fb8ede806649dab2c62a0f16ae31bd5c22b76264169f1a160cb82746d",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "tp",
+      "syntax": [
+        "TS1063"
+      ]
+    },
+    {
+      "id": "8b898ed287769918bc5116b9d47af40614c5473fffb8ba1a1e97ed42f35e6fea",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "77a3cb0a5f2cb9a7bb1a6eea07f422b45036758da555a9f1219bcc275e1cdc23",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "fn",
+      "syntax": []
+    },
+    {
+      "id": "9d54b2c68be36029ac898bc95d3ef8b12f5cfce06dbe3a8b791d8f6a5dafab76",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "fabffc82ae5f12736371daa1c506175517afe13ca000284d287451f25cbf08b2",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "accae0c639972dc94024c9856d71dfd45b93bb82145f073c55ce84add452b8f8",
+      "before": "fn",
+      "reason": "ClassMethodHasDeclare",
+      "outcome": "tp",
+      "syntax": [
+        "TS1031"
+      ]
+    },
+    {
+      "id": "dc6ae6d29184ab4305f02beb13608c18bada2e7d8c32f101b80e6b81ddf56370",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "39ee68a10301d4536855ec3eeed4db9c5241b1a9fc6c1029a3b9ee035ebc1e25",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "a96776561426b407ed89cf89d2ddeb622ab2750e69bd03891a7453a917c66e10",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "235a4237486e27bbfc0b7e4b604294be8b4586e80342edfc812369325b9b27f6",
+      "before": "fn",
+      "reason": "InvalidModifiersOrder",
+      "outcome": "tp",
+      "syntax": [
+        "TS1029",
+        "TS1029",
+        "TS1029",
+        "TS1029",
+        "TS1029",
+        "TS1029",
+        "TS1029",
+        "TS1243",
+        "TS1029",
+        "TS1029",
+        "TS1029"
+      ]
+    },
+    {
+      "id": "0033ed521d230c8f5de68621119c7493a645d7b3125429aeb45724ec5a5e0214",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "e31c7fe4b3f7dec9e24a26560a0d99b73a3569551fc1f1b402eae027a5f2d8a8",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "820efc46a46cdb61d23930b6dee5630cd7dec9f5097f715aec56766b1ccdf698",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1109",
+        "TS1110",
+        "TS1005"
+      ]
+    },
+    {
+      "id": "60b481a9d9b8fba455d553b31ba95c9e17be71457dc1eeb8e19c4ad4cb6f0a1c",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1181",
+        "TS1005",
+        "TS1128",
+        "TS1005",
+        "TS1128"
+      ]
+    },
+    {
+      "id": "053925c362bb9f2ef4b8748214d07f248b66a7d1081e18428c82468ddbd49cad",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "4dfffb8ccdf694d9a78cdb51f8a90df7da4693c7374cdc382d9b0b1648e5e795",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "310430c1508186a81f07ea9ec89f217d54864e1b67ddbb4505026c1e87b4a2d6",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "93550367dd5293a5082c9e09b6402673c05159f8e99114ebdaf13bd07be80346",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1110",
+        "TS1146",
+        "TS1109",
+        "TS1005",
+        "TS1005",
+        "TS1128",
+        "TS1110",
+        "TS1146",
+        "TS1109",
+        "TS1005",
+        "TS1005",
+        "TS1128",
+        "TS1110",
+        "TS1146",
+        "TS1109",
+        "TS1005",
+        "TS1005",
+        "TS1128"
+      ]
+    },
+    {
+      "id": "88aa1c1ce65d28463ab930868b29e7b4524f1e00b0e77f6d3081fe6360b0f412",
+      "before": "fn",
+      "reason": "StaticBlockCannotHaveModifier",
+      "outcome": "tp",
+      "syntax": [
+        "TS1184"
+      ]
+    },
+    {
+      "id": "6c52e9b0801ef3397af155ca72c3a55eff75b3354c498d859e51e1f07a385f8d",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "0999c57090119846b42487f45a0b54cab0694edadd79231aec20e863aa07e9fd",
+      "before": "fn",
+      "reason": "EmptyTypeParameters",
+      "outcome": "tp",
+      "syntax": [
+        "TS1094",
+        "TS1098"
+      ]
+    },
+    {
+      "id": "9f0d6f59687e7e136c3b88362a3e2e43bd7b96b44cb6a1ccb13176a5b1e49ec5",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "fn",
+      "syntax": []
+    },
+    {
+      "id": "4fc679908f0f9a0806097360597b52249d33a6cd20f3aa1c3a630b481a745dd4",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005"
+      ]
+    },
+    {
+      "id": "f266684d9b861274ce7bad6613c1387697d0d9d7423aa55085fd9f6dc657837b",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1437"
+      ]
+    },
+    {
+      "id": "1e2f2b6e396e979187225c251eaa53086315cf69665977cc18d2579818daf286",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "3d730146fcf4c2cd741259f070fc23a90ea325d25a75717ffd2cc9aa9dfd8f0f",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "8d7f0c082b5622fc5e2422f043e7db2391fb934fa5eeed49aaf250a9ed8f8686",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "178ddd8ea64b68aed2a12eddade8f4eec36a6bd1310f8f32840fabc008cb957c",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "feb5f49cffdeca893014f93582bd6d520ccbc3345fdd78d20e7756c200f4d0aa",
+      "before": "fn",
+      "reason": "SetAccesorCannotHaveReturnType",
+      "outcome": "tp",
+      "syntax": [
+        "TS1095"
+      ]
+    },
+    {
+      "id": "69ae2b126cd3dd507219a699d00f84d1cbec6d950469e7a7107619b2b21996f3",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "6ad5a4f7793e23e76634d9595da0ce22d118ae32534068b176cb7c5d2ed5fb35",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005",
+        "TS1109"
+      ]
+    },
+    {
+      "id": "2a7aaca88c341a87c9d76e902d4e3763e186e98df7282e948c93f7431a6f0e0c",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1003",
+        "TS1003",
+        "TS1003",
+        "TS1003",
+        "TS1109",
+        "TS1005"
+      ]
+    },
+    {
+      "id": "a533146fbffea7c997d0341d000d5f549bc56f7a5ddc590e185573a1114a56e1",
+      "before": "fn",
+      "reason": "AbstractPropertyHasInitializer",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "1637e2f3dee8f7a24edbce253697c0ed76303df5f92ce99a9dd220562c3844c6",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005"
+      ]
+    },
+    {
+      "id": "100d45c95fef2ee24574541311dd6f2d49e52f25fce1ecff6c8941fcb9e03092",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "2ff3c681e300d1ec0752177e1528ef840f01c083f782ee42901efc9e83574dad",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1121",
+        "TS1005"
+      ]
+    },
+    {
+      "id": "5038a82c69649fbb07136d216638fba0da314b97cf48ca09831c463dcd0a243b",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "tp",
+      "syntax": [
+        "TS2681"
+      ]
+    },
+    {
+      "id": "d2a76d69affda3329385e3f615878e29cf7202354fa888bb845a23dd2a50f674",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "tp",
+      "syntax": [
+        "TS1156"
+      ]
+    },
+    {
+      "id": "6ec1bb55ff1310e0a960babe97fbe97a5762ce7100b51b28feaa7a8ce5eb7326",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "a16272c3cbe6480dfcdbf6f56ae4419d0252004e9ea270fe46e57b65d6f7e735",
+      "before": "fn",
+      "reason": "MissingClassName",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "7ebaf305e696e173c390b6640907c36121a1a34b58e7b1c860c904de0217ea6c",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "6ebe39020c568c8c91a278c774e0b70b85abe6a802b179372f6443a142ef4fc8",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005",
+        "TS1005",
+        "TS1109",
+        "TS1109"
+      ]
+    },
+    {
+      "id": "a6004f80090df93e89617dcd5ea4223fe9b5ec46934440017ab42f2cbc8d6cdf",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005"
+      ]
+    },
+    {
+      "id": "86ee27c7f4fbeef5a205c4b7869188579dc18a910d2cdb585a06bd5c7c4725ed",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "9566de1c020ef25421dad7b088f2d023bfc66e3e2fbdc3e234f574166bc5447c",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "cfc86d0026cbad5835a92f9c86ccb7e7275cb8ab40ab06afbada96a70717a2f9",
+      "before": "fn",
+      "reason": "NonClassMethodPropertyHasAbstractModifier",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "c9e3be5d0b052f65624f24411964979240a31c44e5755f246e054eb9ee03a556",
+      "before": "fn",
+      "reason": "InitializerNotAllowedInAmbientContext",
+      "outcome": "tp",
+      "syntax": [
+        "TS1039",
+        "TS1039",
+        "TS1039",
+        "TS1039",
+        "TS1039"
+      ]
+    },
+    {
+      "id": "3b1c8c144c2bd1e6e30c8b28f0ae45de9deac8025565551d3d22422a3ac486f6",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "b3aaec550b047f8fcd3d1d6a0099d2b39accbc15d28721ed0caf356cd08e8633",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "c13da97825b3c67c3353bf446955767db0e6a2de4ef965d44c7df853c9c7af66",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "dc39f45e1830be9ab3e49e9b0326bb89e2bd10fb8cf5d70d554ef1abfd93e670",
+      "before": "fp",
+      "reason": "JSX source mode",
+      "outcome": "fp",
+      "syntax": [
+        "TS1109",
+        "TS1005"
+      ]
+    },
+    {
+      "id": "22f629fb3eb5a3d2486cb014110e102b74779767ba770598258b1c904336e312",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "7bff12cc65cc7f3ad1e7311018f5fd855692634cdefa1871b54336c2c0bc6223",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "6e575abdf1d4fe45eb725d523298eaa04b807ed30f829f43d061f3ebcae507fa",
+      "before": "fn",
+      "reason": "ConstructorHasTypeParameters",
+      "outcome": "tp",
+      "syntax": [
+        "TS1092",
+        "TS1098",
+        "TS1092"
+      ]
+    },
+    {
+      "id": "526f0fe1982ecac5ba5b32a46bb5e10389e3d7649603a47ce416c03a3063ba76",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1139"
+      ]
+    },
+    {
+      "id": "ecd39e14298d402ad3a54edd200768296dfc1ac44ad6fafdc4bcb348221621e3",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1005",
+        "TS1434",
+        "TS1005",
+        "TS1005",
+        "TS1434"
+      ]
+    },
+    {
+      "id": "bcb1e6d8f04b09338a675f66770727484df541ded6be64bad483e2b90e240a17",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "fa053173a21395964e11f9c8c8a29c3d02e9097862b59cfb97b841410366d2ff",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "f404cc830078a7235d53031942f487bbcc9d9980e5287e1221347df552edd331",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "8c4f33f7677b7e8978b0169a527fc7dc543b9b720a71fa3576ff495752c8ccb7",
+      "before": "fn",
+      "reason": "Contextual compiler or dialect",
+      "outcome": "fn",
+      "syntax": []
+    },
+    {
+      "id": "7a30fd30be992ffdbed178729e0c40aa467cc83c569a2aa22d6f5bf71329ebf6",
+      "before": "fn",
+      "reason": "VarRedeclaration",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "dc44f1a5c45ddc6c83565b0edffb0ff6fe0207d66e8aafb9a7683ce506191ad1",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "1218c3e11ee64905df07a97a67de1a607c056173d23b39a2b7e1cbd3023898c6",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "a0af1c3d84b938713934f63e38af57a67656eba8b7f27add96e4517c82222a58",
+      "before": "fn",
+      "reason": "ImportAliasHasImportType",
+      "outcome": "tp",
+      "syntax": [
+        "syntax"
+      ]
+    },
+    {
+      "id": "f82c7aad7adb4e7e4d3350b2ed5f7df5b311b3d2370bf719ab175fc9b8de2ddb",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1109"
+      ]
+    },
+    {
+      "id": "9489d0324ef4e7a6dd57abf24447909a77b6b4700a7c4fa069a3a4e59c3100f6",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "b959bde293be0582332dcf1fed69d735a5dde97ae78410f29a3e2bb63dba1e33",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "6b87d2e8d6b6b90a5cd8bb10ce1e8bb93ba94dffbb207292f6bd559bcc512f12",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "3d5f814003a82d0e983761ae353e03bf4debb07512d9717b22ac3d8c3de65842",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "f5a155669d69a7a21725aa2d3936490c4f66cc72df36f34b32e9f46715b891e9",
+      "before": "fn",
+      "reason": "StaticBlockCannotHaveModifier",
+      "outcome": "tp",
+      "syntax": [
+        "TS1184"
+      ]
+    },
+    {
+      "id": "ba5dd86500cdb4bb01a61a6c5e9c2bd5aed16f66a028e2f3cfd58e1294059567",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "c3695bbcd8fa4457d785d80d46176d20f851e7a15c0bc46cdc2edfa85b3dd977",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1146",
+        "TS1005",
+        "TS1128"
+      ]
+    },
+    {
+      "id": "5cb12d09bd0febd1170124b637ad0f5ff454af0ec866241eb3092b56d028ada6",
+      "before": "tp",
+      "outcome": "tp",
+      "syntax": [
+        "TS1109",
+        "TS1005",
+        "TS1146",
+        "TS1005",
+        "TS1109",
+        "TS1146",
+        "TS1128",
+        "TS1146",
+        "TS1109",
+        "TS1005",
+        "TS1146",
+        "TS1434",
+        "TS1146",
+        "TS1109",
+        "TS1005",
+        "TS1146",
+        "TS1109",
+        "TS1005",
+        "TS1146",
+        "TS1146",
+        "TS1434",
+        "TS1146",
+        "TS1434",
+        "TS1435",
+        "TS1109",
+        "TS1005",
+        "TS1146",
+        "TS1434",
+        "TS1435"
+      ]
+    },
+    {
+      "id": "3f26212c96931a50a84eab896ab1a41f903c6ad577f01cab1ae5f409122e5532",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    },
+    {
+      "id": "620bb8a0dddb82619f1bb01e1086a2eea9ceab4469fa38277ce5d0cb81878e54",
+      "before": "tn",
+      "outcome": "tn",
+      "syntax": []
+    }
+  ]
+}
