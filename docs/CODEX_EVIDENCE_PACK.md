@@ -1,33 +1,32 @@
-# Codex Evidence Pack
+# Codex evidence pack
 
-This project-local index summarizes the evidence documents kept with the source. Original recordings and private evidence remain outside version control.
+## Verified local history
 
-Supporting documents in this folder expand the same evidence without adding unverified claims. No commits existed before this setup, although the repository had already been initialized on `main`. Setup commits are verifiable in the Git log and summarized in the final completion report.
-## Stage 05 update
+At the start of this evidence review, local `main` and `qa/master-review` pointed to `1841bcd`. The local `origin/main` tracking ref also pointed there. Public repository visibility and hosted CI are **PENDING**.
 
-Codex inspected the route, isolated analysis, implemented verification and authored fixtures. [Stage 05 record](STEP_05_FINAL_REPORT.md).
+| Revision | Git-recorded milestone |
+|---|---|
+| `4da36de` | Final verification, release reproduction and outstanding public approvals |
+| `271a08f` | TypeScript and React format routing and benchmark scripts |
+| `1841bcd` | Production QA, the 1,991-case holdout, CPython and documentation |
 
-## Step 06
+Earlier local history records compiler debugging (`a79030b`), project intake and change review (`23fb6e1`), Chrome and responsive QA (`a940119`), and bounded declaration resolution (`cc48f32`). [Lifecycle record](FINAL_LIFECYCLE.md) / [Test report](TEST_REPORT.md) / [Fix verification analysis](FIX_VERIFICATION_ANALYSIS.md)
 
-Starting at 3957ad1, Codex isolated a compiler regression (a79030b), added project intake and change review (23fb6e1), then automated Chrome and refined responsive styles (a940119). See STEP_06_FINAL_REPORT.md. Historical model and effort settings remain Not Recorded.
+## Codex contribution and model evidence
 
-## Final review
+The project records Codex contributions to compiler analysis, project intake, fix verification, benchmark freezing, and browser QA. Git milestones report work performed. Local JSONL turn context separately verifies model settings. The model record identifies `gpt-6.3-astra`, `gpt-6.1-sol`, and `codex-auto-review`, including the Dec 23 turn around 19:46 IST at low effort. Commit-level model attribution and unlogged rationale remain Not Recorded. The application's optional audit uses `gpt-4o-mini`. [Model and effort evidence](MODEL_SELECTION.md)
 
-See [eight-stage record](FINAL_LIFECYCLE.md), [case review](FIX_VERIFICATION_ANALYSIS.md) and [test report](TEST_REPORT.md). The final brief required keeping hard cases and public approval gates. Codex committed expectations before measuring, checked callers and reran Chrome after correcting contrast. No historical prompts reconstructed.
+## Verified results and capture inventory
 
-## Excellence review
+| Evaluation | F1 | Accuracy | Coverage |
+|---|---:|---:|---:|
+| Original 1,991-case syntax holdout with Lezer | 90.63% | 91.71% | 99.35% |
+| Same cases replayed with CPython 3.14.8 | 92.31% | 93.07% | 99.35% |
 
-The review ideas came from the user’s description of a ChatGPT review. No matching update ZIP or REVIEW_UPDATE.md was present. Codex implemented the structural checks and tested them locally. e574595 froze expectations, 828bd4c implemented compiler and retry work, 1eb6827 integrated UI and cfa1902 tightened eligibility. See [first-run evidence](FRESH_EVALUATION_RESULTS.md). Historical model and effort settings remain Not Recorded. Existing Copilot co-author trailers belong to earlier history.
+Both evaluations returned 1,978 syntax verdicts. Python accuracy on the 397 Python cases rose from 82.37% to 89.17%. The configuration replay is a separate comparison on the same inputs. These figures do not establish runtime or security accuracy. [Original results](reserve-evaluation-results.json) / [CPython comparison](reserve-cpython-comparison.json) / [Analyzer freeze](final-analyzer-freeze.json)
 
-## Competition review · 23 December 2026
+Local Chrome evidence includes `home.png` (1280 × 740) and `project.png`, `health.png`, `verification.png`, `compare.png`, and `timeline.png` (1440 × 900). These PNG files were checked in private evidence storage. The captures reflect local workflows. No hosted screenshot, hosted CI run or public demo URL was verified.
 
-Codex reproduced the independent review at 8a21710, implemented bounded declaration resolution and verification at cc48f32, and corrected a fallback false positive at d5ad600. QA expectations and the matcher were committed at d85ba18. See MODEL_USAGE_LOG.md and EXTERNAL_REVIEW_RESPONSE.md for attribution and limits.
+Private release evidence includes `SlopGuard_Final_Source.zip`, `SlopGuard_Final_Evidence.zip`, `SHA256SUMS.txt` and `RELEASE_MANIFEST.json` under `Final_Submission/20261224T172133Z`. Original captures and session records remain outside Git.
 
-## Ultimate review · 23 December 2026
-
-The [official challenge](https://www.geeksforgeeks.org/build-with-codex-access-code) confirms the five user-supplied categories and weights. The public deliverables include a repository with history and AGENTS.md, lifecycle and model evidence and either a runnable release or hosted URL. See FINAL_LIFECYCLE.md, MODEL_SELECTION.md, ULTIMATE_PROGRESS.md and ULTIMATE_FINAL_REPORT.md. Copilot setup, ChatGPT feedback, Gemini's fetch observation and Claude's earlier review remain distinct from Codex implementation. Attribution follows user records. Current paired evaluation is internal.
-
-
-## December 2026 engineering review
-
-See [the issue register and replay instructions](../docs/MASTER_REVIEW.md). Preserve the frozen matrix. The 512 correlated internal checks measured 93.33% target-rule F1. Independent validation remains pending. Static review sends source to the server. Avoid sensitive inputs.
+[Competition requirements](COMPETITION_REQUIREMENTS.md) / [Manual submission checklist](COMPETITION_GAP_REPORT.md)

@@ -1,17 +1,23 @@
-# Competition requirements record
+# Competition requirements
 
 | Requirement | Status | Evidence |
-| --- | --- | --- |
-| Public GitHub repository | MISSING | No remote or public URL recorded |
-| Commit history | VERIFIED | Baseline commit `c2575c2564811c21be1140df8dcc6ef49037eed6` records the existing source on `main`; setup commits are verifiable in the local Git log |
-| AGENTS.md | VERIFIED | Root `AGENTS.md` preserved and extended |
-| Codex evidence pack | VERIFIED | Existing E: pack inspected; workspace docs mirror verified facts |
-| Live URL or runnable release | PARTIAL | Local Next.js build previously passed. Public URL Not Recorded |
-| Solo project | NOT RECORDED | No independent authorship record available |
-| Eight lifecycle stages | PARTIAL | Provisional mapping in `DEVELOPMENT_TIMELINE.md` |
+|---|---|---|
+| Repository and history | VERIFIED LOCALLY | Before this evidence update, local `main`, `qa/master-review` and the local `origin/main` tracking ref pointed to `1841bcd`. Recent history runs from `4da36de` through `271a08f` to `1841bcd`. |
+| Public repository | PENDING | Public visibility and a submission URL were not verified by inspecting local refs. |
+| Root AGENTS.md | VERIFIED LOCALLY | Present in the workspace. |
+| Lifecycle and Codex evidence | VERIFIED LOCALLY | Lifecycle, Git, benchmark and screenshot evidence is indexed in the [evidence pack](CODEX_EVIDENCE_PACK.md). |
+| Model and effort | PARTIAL | Selected turns are verified. Unlogged choices and rationale remain Not Recorded. [Model record](MODEL_SELECTION.md) |
+| Runnable release | VERIFIED LOCALLY | Source and evidence ZIPs and a SHA-256 manifest are present in private evidence storage. |
+| Hosted demo and hosted CI | PENDING | Verified public demo URL and hosted CI run are Not Recorded. |
+| Participant declaration | Not Recorded | Confirm eligibility and participant details in the submission form. |
 
-The initial repository inspection required a project-specific safe-directory exception because the `.git` owner differed from the current user. The exception was limited to this trusted project, and the commit identity was supplied by the user. Public repository creation remains pending account, visibility, and file confirmation.
+## 100-mark readiness
 
-## Final review
-
-The current brief supplies five categories. Lifecycle coverage (30) maps to FINAL_LIFECYCLE.md, Codex capability (25) to CODEX_EVIDENCE_PACK.md, model discipline (20) to MODEL_SELECTION.md, working result (15) to TEST_REPORT.md, and problem and originality (10) to PROBLEM_STATEMENT.md and ORIGINALITY.md. No score estimated. The configured GitHub remote responded for main. Final publication pending.
+| Category | Marks available | Evidence |
+|---|---:|---|
+| Lifecycle | 30 | Local history, eight-stage record, regression and release evidence |
+| Capabilities | 25 | Implementation, compiler checks, Chrome QA and evaluation artifacts |
+| Model and effort | 20 | Verified settings for selected turns, with historical gaps |
+| Engineering craft | 15 | Local build and QA, strict verification, and measured syntax coverage |
+| Originality | 10 | Working workflow for reviewing proposed fixes and downstream diagnostics |
+| **Total** | **100** | No judged score is estimated. |

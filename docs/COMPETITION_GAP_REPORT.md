@@ -1,34 +1,18 @@
 # Competition gap report
 
-| Judging category | Verified evidence | Missing or remaining evidence | Priority | Status |
-| --- | --- | --- | --- | --- |
-| Lifecycle Coverage and Depth | Timeline, log, stage index, debugging record | Independently timestamped workshop records and public history | High | PARTIAL |
-| Codex Capability Use and Fit | Capability examples and implementation files | Publicly auditable prompt/session archive | High | PARTIAL |
-| Model and Reasoning-Effort Discipline | Model record marks unknowns and separates app model | Historical exact model and reasoning settings | High | NOT RECORDED |
-| Working Result and Engineering Craft | Build, lint, TypeScript, regression and re-audit results | Fresh CI-hosted run and public release | Medium | PARTIAL |
-| Problem Worth Solving and Originality | Problem statement and implemented feature record | External validation and comparative research | Medium | PARTIAL |
+| Category | Local evidence ready | Remaining submission work |
+|---|---|---|
+| Lifecycle (30) | Eight-stage record and Git history | Select lifecycle exhibits. |
+| Capabilities (25) | Compiler, ZIP and strict verification work with Chrome and benchmark evidence | Select shareable, redacted exhibits. Raw logs stay private. |
+| Model and effort (20) | Requested model IDs and low effort recorded. Astra also has high-effort records. | Use the model metadata summary. Earlier unlogged rationale remains Not Recorded. |
+| Engineering craft (15) | Local production QA, runnable archives, frozen holdout and configuration replay | Public repository visibility and hosted CI remain pending. A public demo requires separate deployment approval and verification. |
+| Originality (10) | Working review workflow with downstream diagnostics | Describe the problem, target users and limitations using the verified implementation. |
 
-No competition score is estimated. Public GitHub setup, live URL, and any missing historical model records require manual follow-up.
-## Stage 05 update
+## Manual submission checklist
 
-Local history and validation now available. Browser review, hosted CI and independent validation remain open.
+1. Confirm participant eligibility and review Git author metadata and release files before public sharing. Verify the repository URL and visibility.
+2. Attach the runnable source and evidence ZIPs. If submitting a hosted demo, first verify health, CPython, ZIP and static-only behavior on that host. Verify any hosted CI run before citing it.
+3. Review the final deck and demo script. If submitting narration, select or record a shareable version and review it for private material.
+4. Submit the competition form manually. Public demo URL, hosted CI link and submission receipt are Not Recorded.
 
-## Step 06
-
-Local Chrome coverage now available. Hosted CI, public repository and demo URL, independent evaluation, historical settings and external validation remain open. No paid tests.
-
-## Final review
-
-Synthetic evaluation and an actual Chrome demonstration are now available. External validation, model history, approved public release, hosted checks, live URL and narrated submission remain open. The remote main branch was reachable at 1f35df4.
-
-## Excellence review
-
-The 44-case measurement is internal. Full Python typing, independent evaluation, hosted CI, public demo, author metadata decision, narration and competition submission still need attention. The private recovery and screenshot folders are excluded. No project score is forecast.
-
-## Competition review · 23 December 2026
-
-Full Python typing, process isolation, complete dependency resolution, broader external validation and actual hosted testing remain open. Ten clean holdout controls attracted a style finding. Two safe-looking changes still need manual review. No claim of general accuracy.
-
-## Ultimate review · 23 December 2026
-
-The published role of runnable source is confirmed. Public release awaits consent to existing personal commit metadata. Remaining engineering gaps include aliased Python modules, broad name resolution, runtime behavior and synchronous resource isolation. The latest internal result is in LATEST_EVALUATION_REPORT.md.
+[Requirements](COMPETITION_REQUIREMENTS.md) / [Model record](MODEL_SELECTION.md) / [Evidence pack](CODEX_EVIDENCE_PACK.md)
