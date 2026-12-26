@@ -2,6 +2,7 @@ import {inspectJS,inspectPython} from "./review";
 import {trusted} from "./trusted";
 import {category} from "./diagnostics";
 import {structural,pythonHints} from "./structure";
+import {primitiveAssertionFix} from "./smart-fixes";
 import {classification,semantic} from "./category";
 import ts from "typescript";
 import {lezerPythonVersion,pythonSyntax,pythonSyntaxStatus} from "./python-syntax";
@@ -343,17 +344,6 @@ export function diagnose(files:Sources, file:string, context?:ReviewContext) {
     }
     if(ts.isVariableStatement(statement)&&statement.declarationList.declarations.length===1){
       const decl=statement.declarationList.declarations[0];
-      // Erase only an assertion on a simple, already non-null primitive.
-      if(decl.initializer&&ts.isNonNullExpression(decl.initializer)&&ts.isIdentifier(decl.initializer.expression)){
-        const expression=decl.initializer.expression;
-        const type=checker.getTypeAtLocation(expression);
-        if((type.flags&(ts.TypeFlags.NumberLike|ts.TypeFlags.StringLike|ts.TypeFlags.BooleanLike))&&
-          unit.text.slice(expression.end,decl.initializer.end)==="!"){
-          report("redundant-assertion",expression.end,"Unnecessary non-null assertion","Remove the assertion on this primitive and recheck the inferred type.");
-          alternative=unit.text.slice(0,expression.end)+unit.text.slice(decl.initializer.end);
-          strategy="Remove a redundant non-null assertion";
-        }
-      }
       if(!decl.type||!decl.initializer||!ts.isIdentifier(decl.name)||statement.modifiers?.length)continue;
       const inferred=ts.isStringLiteral(decl.initializer)?"string":ts.isNumericLiteral(decl.initializer)?"number":"";
       if(inferred&&["string","number","any"].includes(decl.type.getText())&&inferred!==decl.type.getText()&&
@@ -363,6 +353,8 @@ export function diagnose(files:Sources, file:string, context?:ReviewContext) {
       }
     }
   }
+  const assertionFix=primitiveAssertionFix(unit,checker,report);
+  if(assertionFix&&!alternative){alternative=assertionFix;strategy="Erase compiler-proven redundant primitive assertions"}
   const {observations,typo}=inspectJS(unit,checker,report);
   if(typo&&!alternative){alternative=typo;strategy="Correct a unique standard member spelling"}
   return {observations,issues,imports,modules,dependents,dependencyGaps,suggestions,alternative,strategy};

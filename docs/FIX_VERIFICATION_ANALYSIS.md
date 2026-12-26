@@ -1,5 +1,11 @@
 # Static verification review
 
+## Release-gate reconciliation
+
+Historical reports in this document record 5/22 strict acceptance. The current reproducible replay of the unchanged 22 positions is 1/22 on `97bd216` and 1/22 on the feature tree, with 20 withheld proposals, one rejected draft and zero introduced diagnostics in each replay. There were no changed decisions between those two snapshots. The separate new internal safely fixable cohort is 8/8 on the feature tree and 1/8 on `97bd216`. It does not replace the original cohort.
+
+The precise historical measurement conditions and cause of the 5/22 versus 1/22 difference are Not Recorded. Preserve both records and their scopes. Do not relax the verifier to recreate an old count. The following sections retain the earlier evidence and are historical unless explicitly identified as a new measurement.
+
 The replay at b3c7c90 uses one-based positions in tests/benchmark.ts. The pass condition requires a changed proposal, passed syntax and types, and no rejection. Static success still appears as PARTIALLY VERIFIED because tests never run on uploaded code. A hold preserves the original and requests manual review. Unsupported Python types overlap with rejections.
 
 | Case | Before | Diagnosis and action | Final |

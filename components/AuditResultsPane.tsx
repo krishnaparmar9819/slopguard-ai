@@ -321,7 +321,17 @@ function Report({ result, original, previous, onApply,onVerify,onJump,onRetry,re
         <p>{v.changed?"Checked revision":"Original source"} · {fixEvidence(v).label}</p>
         <p>{fixEvidence(v).detail}</p>
         <p>Syntax <span className={v.syntax==="PASSED"?"text-emerald-300":"text-rose-200"}>{v.syntax}</span> · Types <span className={v.types==="PASSED"?"text-emerald-300":"text-amber-200"}>{v.types}</span> · Runtime tests {v.tests}</p>
-        <Explanation v={v} result={result}/>
+        {/* Attempt history is rendered once in the Smart Fix panel below. */}
+        <Explanation v={{...v,attempts:undefined}} result={result}/>
+        <section className="space-y-2 rounded-lg border border-cyan-500/20 bg-cyan-950/20 p-3" aria-label="Smart Fix attempts">
+         <h3 className="font-semibold text-cyan-200">Smart Fix Engine</h3>
+         <p>Each distinct candidate passes the same compiler and cross-file checks. Application requires your review. Runtime behavior remains unverified.</p>
+         {v.attempts?.map((attempt,i)=><div key={attempt.candidateId??i} className="border-t border-white/10 pt-2">
+          <p>Attempt {attempt.number??i+1} · {attempt.strategy}</p>
+          <p className={attempt.eligible?"text-emerald-300":"text-amber-200"}>{attempt.outcome}{attempt.eligible?" · Eligible for review":""} · {attempt.resolved??0} resolved · {attempt.remaining} remaining · {attempt.introduced} new</p>
+          <p className="text-xs text-slate-300">{attempt.reason}</p>
+         </div>)}
+        </section>
         {process.env.NEXT_PUBLIC_STATIC_ONLY!=="1"&&<div className="space-y-2">
          <p className="text-xs text-slate-300">Each retry sends the active file after privacy checks and rule references. Charges may apply. Select AI mode and enter your key. Maximum three retries per revision.</p>
          <button className={action} disabled={!retryReady||retryLog.length>=3} onClick={onRetry}>Retry with AI</button>
@@ -367,7 +377,7 @@ export default function AuditResultsPane({ result, original, previous, isLoading
               </div>
             ))}
           </div>
-        ) : result ? <Report onRetry={onRetry} retryLog={retryLog} retryReady={retryReady} onVerify={onVerify} onJump={onJump} result={result} original={original} previous={previous} onApply={onApply} /> : <EmptyState onTry={onTry} />}
+        ) : result ? <Report key={result.verification?.candidateId??result.analyzedAt??original} onRetry={onRetry} retryLog={retryLog} retryReady={retryReady} onVerify={onVerify} onJump={onJump} result={result} original={original} previous={previous} onApply={onApply} /> : <EmptyState onTry={onTry} />}
       </div>
     </section>
   );

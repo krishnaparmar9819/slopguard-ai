@@ -5,6 +5,8 @@ import { demoAudit, parserFor } from "./scanner";
 import { rating } from "./score";
 import { redact } from "../privacy";
 import {collectionFix,checkCollectionFix} from "./python-fix";
+import {createHash} from "node:crypto";
+import {fixEvidence} from "../fixEvidence";
 
 function analyze(files:Sources,file:string,language:SupportedLanguage,extra:AuditIssue[]=[],propose=true,context?:ReviewContext){
   const source=files[file],lines=source.split("\n");
@@ -123,7 +125,7 @@ export function verify(files:Sources,file:string,language:SupportedLanguage,prop
     ?"eligible-for-review":(changed||original.issues.length)?"manual-review-required":"no-change";
   return {...original,mode,isDemoResult:!ai,refactoredCode:candidate,
     summary:original.summary,
-    verification:{status,decision,changed,typeChecker:pythonTypes==="PASSED"?"mypy --strict (generated Python 3.11 draft)":language==="python"?undefined:"TypeScript",
+    verification:{status,decision,changed,candidateId:createHash("sha256").update(JSON.stringify([files,file,candidate])).digest("hex"),typeChecker:pythonTypes==="PASSED"?"mypy --strict (generated Python 3.11 draft)":language==="python"?undefined:"TypeScript",
       compilerDiagnostics:language==="python"?(pythonTypes==="PASSED"?0:undefined):after.issues.filter(i=>i.rule&&/^TS\d+$/.test(i.rule)).length,
       downstreamRegressions:language==="python"&&pythonTypes!=="PASSED"?undefined:regressions.length,
       score:after.slopScore,syntax,types:equivalent&&types==="PASSED"?"NOT RUN":types,tests:"NOT RUN",warning:equivalent?"Only formatting or comments changed. Review manually.":warning,resolved,remaining,unknown,
@@ -131,14 +133,26 @@ export function verify(files:Sources,file:string,language:SupportedLanguage,prop
       introduced:[...regressions,...unmatched.map(i=>i.title)]}};
   }
   let selected:ReturnType<typeof assess>|undefined;
-  for(const [text,label] of candidates){
+  const rank=(r:ReturnType<typeof assess>)=>{
+    const v=r.verification;
+    return [fixEvidence(v).eligible?0:1,v.introduced.length,v.syntax==="PASSED"?0:1,
+      v.types==="PASSED"?0:1,v.remaining.length];
+  };
+  const better=(a:ReturnType<typeof assess>,b:ReturnType<typeof assess>)=>{
+    const x=rank(a),y=rank(b);
+    for(let n=0;n<x.length;n++)if(x[n]!==y[n])return x[n]<y[n];
+    return false;
+  };
+  for(const [text,label] of [...candidates].slice(0,3)){
     const checked=assess(text);
     const v=checked.verification;
     const reason=v.introduced[0]||v.warning|| (v.status==="FAILED"?v.evidence[0]:"")||
       (v.status==="NOT RUN"?"No change needed.":"Review this revision before applying.");
-    attempts.push({strategy:label,outcome:v.status,remaining:v.remaining.length,introduced:v.introduced.length,reason});
-    selected=checked;
-    if(v.status!=="FAILED")break;
+    attempts.push({number:attempts.length+1,candidateId:v.candidateId,strategy:label,outcome:v.status,
+      eligible:fixEvidence(v).eligible,syntax:v.syntax,types:v.types,resolved:v.resolved.length,
+      remaining:v.remaining.length,introduced:v.introduced.length,reason});
+    if(!selected||better(checked,selected))selected=checked;
+    if(fixEvidence(v).eligible)break;
   }
   const result=selected!;
   return {...result,verification:{...result.verification,attempts}};

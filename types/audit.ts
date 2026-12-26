@@ -75,7 +75,9 @@ export interface Verification {
   compilerDiagnostics?:number;
   downstreamRegressions?:number;
   decision?:"manual-review-required"|"eligible-for-review"|"no-change";
-  attempts?:{strategy:string;outcome:string;remaining:number;introduced:number;reason:string}[];
+  candidateId?:string;
+  attempts?:{strategy:string;outcome:string;remaining:number;introduced:number;reason:string;
+    number?:number;candidateId?:string;eligible?:boolean;syntax?:string;types?:string;resolved?:number}[];
   unknown?:string[];
   evidence?:string[];
   status: string;
