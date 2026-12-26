@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import {Eye, EyeOff, KeyRound, ShieldCheck} from "lucide-react";
+import Image from "next/image";
+import {Eye, EyeOff, KeyRound} from "lucide-react";
 export default function Header({apiKey,onKeyChange,mode,onMode,onRun,busy}:{
  apiKey:string;onKeyChange:(v:string)=>void;mode:string;onMode:(v:string)=>void;onRun:()=>void;busy:boolean
 }){
@@ -11,8 +12,8 @@ export default function Header({apiKey,onKeyChange,mode,onMode,onRun,busy}:{
     <header className="border-b border-white/10 bg-[#10141d]">
       <div className="mx-auto flex max-w-[1800px] flex-wrap items-center gap-4 px-4 py-4 sm:px-6 xl:gap-7 xl:px-8">
         <h1 className="flex items-center gap-2 whitespace-nowrap text-xl font-bold tracking-tight">
-          <ShieldCheck className="size-8 text-cyan-300" strokeWidth={2.2} />
-          <span>SlopGuard <span className="text-cyan-300">AI</span></span>
+          <Image src="/logo.png" alt="SlopGuard AI" width={2172} height={724}
+            preload className="h-12 w-[200px] shrink-0 rounded-md object-cover sm:w-[220px]" />
           <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 font-mono text-[11px] font-normal tracking-normal text-slate-400">v1.0</span>
         </h1>
 
