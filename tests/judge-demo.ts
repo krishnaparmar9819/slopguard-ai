@@ -1,0 +1,36 @@
+import assert from "node:assert/strict";
+import {JUDGE_DEMOS,hasUnsavedCode,verificationBadge,fixSafetySummary} from "../lib/judgeDemo";
+import {smartFixCases} from "./smart-fix-cases";
+import {verify} from "../lib/analysis/engine";
+import {fixEvidence} from "../lib/fixEvidence";
+import matrix from "../docs/matrix-freeze.json";
+
+const results=JUDGE_DEMOS.map((d,i)=>{
+ if(i===0)assert.equal(d.code,smartFixCases.find(c=>c.id==="parameter-number")!.code);
+ else assert(matrix.cases.some(c=>c.code===d.code));
+ const result=verify({"example.ts":d.code},"example.ts",d.language);
+ assert.equal(fixEvidence(result.verification).eligible,i===0);
+ assert.equal(verificationBadge(result),i===0?"Safe Deterministic Fix":"Withheld");
+ return result;
+});
+assert.equal(verificationBadge({...results[0],mode:"ai"}),"AI-Assisted Verified");
+assert.equal(verificationBadge({...results[0],mode:undefined}),null);
+assert.equal(verificationBadge(results[0],true),null);
+const rejected=verify({"m.ts":"export function price(value:number){return value * 2}"},"m.ts","typescript","export function price(value:number){return value.missing()}");
+assert.equal(verificationBadge(rejected),"Rejected");
+assert.equal(verificationBadge({...results[0],verification:undefined}),null);
+assert.equal(hasUnsavedCode({"m.ts":"changed"},{"m.ts":"original"}),true);
+assert.equal(hasUnsavedCode({"m.ts":"same"},{"m.ts":"same"}),false);
+assert.equal(hasUnsavedCode({"new.ts":""},{"m.ts":""}),true);
+assert.equal(hasUnsavedCode({},{"m.ts":""}),true);
+console.log("PASS: 2 real fixture analyses; 7 badge checks; 4 unsaved-workspace controls. No paid calls.");
+assert.match(fixSafetySummary(results[0]).title,/passes static/);
+assert.match(fixSafetySummary(results[0]).detail,/0 new downstream diagnostics/);
+assert.match(fixSafetySummary(results[0]).detail,/do not prove arbitrary behavior/);
+assert.match(fixSafetySummary(results[1]).title,/blocked/);
+assert(fixSafetySummary(results[1]).detail.includes(results[1].verification!.warning!));
+assert.match(fixSafetySummary(rejected).detail,/1 new findings/);
+assert.match(fixSafetySummary(results[0],true).detail,/draft changed/);
+assert.match(fixSafetySummary({...results[0],verification:undefined}).detail,/No verification evidence/);
+assert.match(fixSafetySummary({...results[0],verification:{...results[0].verification!,downstreamRegressions:undefined}}).detail,/not measured/);
+console.log("PASS: 9 diff safety explanation assertions; verified, blocked, stale and missing evidence controls.");

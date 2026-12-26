@@ -10,6 +10,7 @@ import Header from "@/components/Header";
 import CodeEditorPane from "@/components/CodeEditorPane";
 import AuditResultsPane from "@/components/AuditResultsPane";
 import {SAMPLE_PRESETS} from "@/lib/samples";
+import {JUDGE_DEMOS,hasUnsavedCode} from "@/lib/judgeDemo";
 import {validFile} from "@/lib/privacy";
 import type {AuditResult,SupportedLanguage} from "@/types/audit";
 
@@ -87,6 +88,7 @@ export default function Home(){
   if(reset){last.current.clear();setVersions({});setSkippedFiles([]);setZipSourceCount(null);original.current=project;setUndo(undefined)}
  }
  function example(index:number){
+  if(hasUnsavedCode(files,original.current)&&!window.confirm("Replace unsaved code with this sample? Cancel to keep your workspace."))return;
   const e=examples[index],name="example."+ext[e.language];
   if(index===9){
    const source={"price.ts":e.code,"order.ts":"import { price } from './price';\nexport const total = price(3);"};
@@ -198,6 +200,10 @@ export default function Home(){
  <div className="flex flex-wrap items-center gap-2 text-xs">
  <select className={button+" max-w-full bg-slate-900"} aria-label="Load example" value="" onChange={e=>example(+e.target.value)}>
  <option disabled value="">Load example</option>{examples.map((x,i)=><option key={i} value={i}>{x.label}</option>)}</select>
+ {JUDGE_DEMOS.map(d=><button key={d.label} className={button} disabled={!!busy} onClick={()=>{
+  if(hasUnsavedCode(files,original.current)&&!window.confirm("Replace unsaved code with this sample? Cancel to keep your workspace."))return;
+  const name="example."+ext[d.language];update({[name]:d.code},name,true);setMode("static");
+ }}>{d.label}</button>)}
  <label className={button+" cursor-pointer focus-within:ring"}>Open files / ZIP<input className="sr-only" type="file" multiple accept=".ts,.tsx,.js,.jsx,.py,.zip" onChange={e=>{void upload(Array.from(e.target.files??[]));e.target.value=""}}/></label>
  <button className={button} disabled={!undo} onClick={()=>{if(undo)update(undo,file in undo?file:Object.keys(undo)[0]);setUndo(undefined)}}>Undo apply</button>
  <button className={button} onClick={()=>update(original.current,Object.keys(original.current)[0],true)}>Restore original</button>
@@ -247,7 +253,7 @@ export default function Home(){
  const next={...files};delete next[file];next[name]=code;update(next,name)
  }}/>
  <AuditResultsPane key={file} result={result??null} original={code} previous={previous} isLoading={!!busy}
- onTry={()=>{const sample=example(0);void run(sample.source,sample.name)}}
+ onTry={()=>{const sample=example(0);if(sample)void run(sample.source,sample.name)}}
  retryLog={aiLog[file]??[]} retryReady={mode!=="static"&&/^sk-\S{8,}$/.test(apiKey.trim())}
  onRetry={()=>void run(files,file,undefined,undefined,true)}
  onJump={jump} onVerify={value=>run(files,file,value)}

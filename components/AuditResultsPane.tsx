@@ -10,6 +10,7 @@ import {revisions} from "@/lib/project";
 import {penalties,scoringExplanation,scoreLabel} from "@/lib/analysis/score";
 import {reportText} from "@/lib/reportText";
 import {fixEvidence} from "@/lib/fixEvidence";
+import {verificationBadge,fixSafetySummary} from "@/lib/judgeDemo";
 import type { AuditIssue, AuditResult, CraftGrade, Severity } from "@/types/audit";
 
 interface ResultsProps {
@@ -265,12 +266,15 @@ function Report({ result, original, previous, onApply,onVerify,onJump,onRetry,re
   const edited=draft!==result.refactoredCode;
   const evidence=fixEvidence(v,edited);
   const allowed=evidence.eligible;
+  const badge=verificationBadge(result,edited);
+  const safety=tab===4?fixSafetySummary(result,edited):undefined;
   const [reviewed,review]=useState(false);
   return (
     <div className="w-full p-3 [overflow-wrap:anywhere] sm:p-5">
       {previous && (
         <div role="status" className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-slate-300 tabular-nums">
           <span className="font-semibold text-slate-100">Re-audit complete</span>
+          <span className="rounded-full border border-cyan-400/40 px-2 py-0.5 font-semibold text-cyan-200">Applied/Re-audited</span>
           <span>Slop Score {previous.slopScore} → <strong className="text-white">{result.slopScore}</strong></span>
           <span>Grade {previous.craftGrade} → <strong className="text-white">{result.craftGrade}</strong></span>
         </div>
@@ -279,6 +283,7 @@ function Report({ result, original, previous, onApply,onVerify,onJump,onRetry,re
         <div className="flex flex-wrap items-center justify-between gap-2"><strong className="text-sm text-cyan-300">SlopGuard Verify</strong>
         <button onClick={()=>setTab(3)} className={"rounded-full border px-2.5 py-1 text-xs font-semibold "+(allowed?"border-emerald-400/40 text-emerald-200":!edited&&v.changed&&v.status==="FAILED"?"border-rose-400/40 text-rose-200":"border-amber-400/40 text-amber-200")}>{evidence.label} ↗</button></div>
         <p role="status" className="mt-2">{evidence.detail}</p>
+        {badge&&<span title="Static verification only; arbitrary runtime behavior is not proven." className={"mt-2 inline-block rounded-full border px-2 py-0.5 font-semibold "+(allowed?"border-emerald-400/40 text-emerald-200":badge==="Rejected"?"border-rose-400/40 text-rose-200":"border-amber-400/40 text-amber-200")}>{badge}</span>}
         {!edited&&<>
         <p className="mt-2">Score {result.slopScore} → {v.score} · {v.resolved.length} resolved · {v.remaining.length} remain · {v.introduced.length} new</p>
         {tab!==3&&<p className="mt-1 text-slate-400">Syntax {v.syntax} · Types {v.types} · {result.mode} review</p>}</>}
@@ -342,7 +347,13 @@ function Report({ result, original, previous, onApply,onVerify,onJump,onRetry,re
         <p className="text-amber-300">{v.warning} Runtime behavior, external packages and AI suggestions are unverified.</p>
         {Object.entries({Resolved:v.resolved,Remaining:v.remaining,New:v.introduced}).map(([label,list])=><section key={label}><h3 className="font-semibold">{label} ({list.length})</h3>{list.map((s,i)=><p key={i}>{s}</p>)}</section>)}</div>}
       {tab===6&&<Suggestions result={result}/>}
-      {tab===4&&<Comparison original={original} cleaned={draft}/>}
+      {tab===4&&<>
+        <section aria-label="Fix safety explanation" className={"mb-3 rounded-lg border p-3 text-xs "+(allowed?"border-emerald-500/30 bg-emerald-950/20 text-emerald-200":"border-amber-500/30 bg-amber-950/20 text-amber-200")}>
+          <h3 className="font-semibold">{safety?.title}</h3>
+          <p className="mt-1 leading-relaxed">{safety?.detail}</p>
+        </section>
+        <Comparison original={original} cleaned={draft}/>
+      </>}
       {tab===5&&<div id="print-report"><button className={action} onClick={()=>exportReport(result,true)}>Export JSON</button> <button className={action} onClick={()=>window.print()}>Print / Save PDF</button><pre className="mt-4 whitespace-pre-wrap text-xs">{reportText(result)}</pre></div>}
     </div>
   );
@@ -366,6 +377,15 @@ export default function AuditResultsPane({ result, original, previous, isLoading
         )}
       </div>
       <div key={isLoading ? "loading" : "results"} className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+        <details className="m-3 shrink-0 rounded-lg border border-slate-700 bg-white/[.025] p-3 text-xs text-slate-300">
+          <summary className="cursor-pointer font-semibold text-cyan-300">Safety &amp; Limitations</summary>
+          <div className="mt-2 space-y-2 leading-relaxed">
+            <p>Source is sent to server-side static analysis in isolated workers with resource limits and deadlines. Uploaded programs are not executed; worker isolation is not proof that a program is safe.</p>
+            <p>Eligible corrections require explicit approval. Unverified corrections cannot auto-apply. Undo apply restores the preceding workspace; Restore original returns to the loaded source snapshot, replacing current edits.</p>
+            <p>Internal safely fixable cohort: 8/8 accepted. Negative controls: 10/10 remained ineligible. Declaration controls: 12/24 accepted. Reproducible original strict benchmark: 1/22 accepted. Historical record: 5/22; discrepancy cause: Not Recorded.</p>
+            <p>Zero introduced diagnostics on tested accepted fixes. These are separate development/replay cohorts, not general accuracy estimates. General correctness and arbitrary runtime behavior remain unproven.</p>
+          </div>
+        </details>
         {isLoading ? (
           <div className="space-y-4 p-5 motion-safe:animate-pulse">
             {[1, 2, 3].map((id) => (
