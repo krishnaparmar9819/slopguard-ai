@@ -1,4 +1,7 @@
 import {spawn} from "node:child_process";
+import {createRequire} from "node:module";
+import {join} from "node:path";
+import {pathToFileURL} from "node:url";
 
 
 export class AnalysisError extends Error {
@@ -12,7 +15,16 @@ export function isolated(input:object,signal:AbortSignal,timeout=20000,
  return new Promise((resolve,reject)=>{
   if(signal.aborted)return reject(new AnalysisError("cancelled"));
   if(running>=2)return reject(new AnalysisError("busy"));
-  const child=spawn(process.execPath,["--max-old-space-size=256","--max-semi-space-size=8","--import","tsx","scripts/isolated-audit.mjs"],{
+  const root=process.cwd();
+  const require=createRequire(join(root,"package.json"));
+  let loader:string;
+  try{loader=pathToFileURL(require.resolve("tsx")).href}
+  catch{
+   console.error("Analysis worker unavailable: loader_missing");
+   return reject(new AnalysisError("exit"));
+  }
+  const child=spawn(process.execPath,["--max-old-space-size=256","--max-semi-space-size=8","--import",loader,join(root,"scripts/isolated-audit.mjs")],{
+   cwd:root,
    env:{NODE_ENV:"production",SystemRoot:process.env.SystemRoot,PATH:process.env.PATH,TSX_DISABLE_CACHE:"1",
     USERPROFILE:process.env.USERPROFILE,LOCALAPPDATA:process.env.LOCALAPPDATA,
     TEMP:process.env.TEMP,TMP:process.env.TMP,
@@ -36,10 +48,20 @@ export function isolated(input:object,signal:AbortSignal,timeout=20000,
    if(child.pid&&child.exitCode===null&&child.signalCode===null)child.kill("SIGKILL");
   }
   signal.addEventListener("abort",cancel,{once:true});
-  child.on("error",()=>finish(new AnalysisError("exit")));
+  child.on("error",()=>{
+   console.error("Analysis worker unavailable: spawn_failed");
+   finish(new AnalysisError("exit"));
+  });
   child.once("close",()=>{
    running--;
-   if(!settled)finish(new AnalysisError(/heap out of memory|allocation failed/i.test(stderrTail)?"limit":"exit"));
+   if(!settled){
+    // Never log child stderr, source, paths or credentials from an audit.
+    const memory=/heap out of memory|allocation failed/i.test(stderrTail);
+    console.error("Analysis worker unavailable: "+(memory?"memory_limit":
+     /ERR_MODULE_NOT_FOUND|Cannot find module/i.test(stderrTail)?"module_missing":
+     /esbuild[\s\S]*(?:platform|binary)|platform[\s\S]*esbuild/i.test(stderrTail)?"transform_binary_missing":"unexpected_exit"));
+    finish(new AnalysisError(memory?"limit":"exit"));
+   }
    if(signal.aborted)reject(new AnalysisError("cancelled"));
    else if(outcome instanceof Error)reject(outcome);
    else resolve(outcome);
