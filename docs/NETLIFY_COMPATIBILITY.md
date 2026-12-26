@@ -38,3 +38,15 @@ After authorized publication, POST controlled JavaScript, TypeScript, React and 
 Private Netlify function-log inspection, deployment and post-deployment language checks remain NOT RUN until authenticated access is available. No public deployment or push was performed by this local preparation.
 
 Tracing configuration follows the installed Next.js output-file-tracing documentation at `node_modules/next/dist/docs/app/api-reference/config/next-config-js/output.md`.
+
+## Combined branding verification
+
+Branch `fix/netlify-branded-audit` starts from `branding/geometric-shield` at `88dcb64` and applies the compatibility change as `05d2b75`. Frozen main remains `8330ef0`. No push or deployment was performed.
+
+The first combined production build found an ICO encoding defect from the branding change. The PNG inside favicon.ico used RGB, while Turbopack's ICO decoder requires RGBA. Re-encoding that payload with an opaque alpha channel preserved every displayed pixel. The navbar logo remains byte-identical to the branding branch. The corrected production build and its TypeScript check passed.
+
+Focused zero-warning ESLint, tests/isolation.ts and tests/verification.ts passed. The tests exercised deadlines, cancellation, consumer diagnostics, conservative transforms and mocked AI outcomes. The existing four-language trace-only packaging check passed using 863 files and 57,370,771 bytes in a temporary directory outside the repository. That test deliberately uses the documented Lezer fallback.
+
+The rebuilt production server started in 669 ms. The homepage and logo, PNG icon and ICO favicon returned 200. Eight local static audit requests passed, with clean and invalid fixtures for each language. Clean cases returned zero findings. Invalid cases returned TS1109 for JavaScript, TS2322 for TypeScript and React, and syntax for Python. All requests returned 200. This production-server run configured CPython 3.14.8 and both Python responses confirmed that parser and version. No uploaded source was executed.
+
+No files in lib/analysis, existing tests, benchmarks, package.json or package-lock.json changed. Private Netlify logs and Linux function execution remain unverified. The local packaging defect is corrected, while a live recovery claim requires a later authorized deployment and public endpoint checks.
