@@ -23,7 +23,7 @@ try{
   await copyFile(source,destination);
   bytes+=(await readFile(source)).length;
  }
- for(const name of ["scripts/isolated-audit.mjs","lib/analysis/engine.ts","tsconfig.json","package-lock.json"]){
+ for(const name of ["scripts/isolated-audit.mjs","lib/analysis/engine.ts","lib/fixEvidence.ts","tsconfig.json","package-lock.json"]){
   assert(traced.has(name),"Deployment trace missing "+name);
  }
  const loader=pathToFileURL(createRequire(join(dir,"package.json")).resolve("tsx")).href;

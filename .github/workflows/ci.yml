@@ -26,3 +26,5 @@ jobs:
       - run: npm run holdout
       - run: npm run latest
       - run: npm run build
+      - name: Verify traced isolated worker (JavaScript, TypeScript, React, Python)
+        run: node scripts/check-worker-package.mjs

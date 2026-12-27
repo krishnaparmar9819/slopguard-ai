@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/audit": [
       "./scripts/isolated-audit.mjs", "./lib/analysis/**/*.ts",
-      "./lib/projectLimits.ts", "./lib/source-format.ts", "./lib/privacy.ts",
+      "./lib/projectLimits.ts", "./lib/source-format.ts", "./lib/privacy.ts", "./lib/fixEvidence.ts",
       "./types/**/*.ts", "./tsconfig.json", "./package.json", "./package-lock.json",
       "./node_modules/tsx/**/*", "./node_modules/esbuild/**/*",
       "./node_modules/@esbuild/**/*", "./node_modules/typescript/**/*",
